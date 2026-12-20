@@ -1,24 +1,23 @@
-# Cybersecurity Career Awareness Toolkit
+# Cybersecurity Career Exploration
 
-Career exploration toolkits for students and advisors, with baseline and high-stakes career assessments.
+A career interest assessment, a career explorer for students and career changers, and a guide for advisors, all matched to the NICE Framework.
 
 **Open the site:** https://jjirik77.github.io/ccaei/
 
 | | |
 |---|---|
-| Audience | Students |
-| Format | Toolkit |
-| Pages | 6 |
-| Last updated | March 2026 |
+| Audience | High school students, college students, career changers and advisors |
+| Format | Assessment, explorer and advisor guide |
+| Pages | 3 |
+| Last updated | December 2026 |
 
 ## Pages
 
-- [CCAEI toolkit](https://jjirik77.github.io/ccaei/toolkit.html)
-- [Career awareness exploration](https://jjirik77.github.io/ccaei/toolkit_1.html)
-- [Student cybersecurity explorer](https://jjirik77.github.io/ccaei/toolkit_student.html)
-- [Explorer for advisors](https://jjirik77.github.io/ccaei/toolkit_advisors.html)
-- [Career assessment: baseline](https://jjirik77.github.io/ccaei/assess_1.html)
-- [Career assessment: high stakes](https://jjirik77.github.io/ccaei/assessment.html)
+- [Career Interest Assessment](https://jjirik77.github.io/ccaei/assessment.html)
+- [Cyber Career Explorer](https://jjirik77.github.io/ccaei/toolkit_student.html)
+- [Advisor Guide](https://jjirik77.github.io/ccaei/toolkit_advisors.html)
+
+Older page addresses (toolkit.html, toolkit_1.html, assess_1.html) redirect to the new pages.
 
 ## How to use
 
