@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CCAEI Cybersecurity Career Interest Assessment — 2026 Edition</title>
+  <meta name="description" content="Explore 29 cybersecurity roles mapped to NIST NICE Framework v2.2.0, DoDM 8140.03 (DCWF) 7 elements, and Holland Codes (RIASEC). Free, private, browser-based assessment." />
+  <meta property="og:title" content="CCAEI Cybersecurity Career Interest Assessment" />
+  <meta property="og:description" content="Match your task interests and work style to real NICE v2.2.0 and DoDM 8140.03 cybersecurity roles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* CCAEI Cybersecurity Career Interest Assessment — Standardized 2026 Theme */
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --line2: #cbd5e1;
+  --ink: #0f172a;
+  --ink2: #334155;
+  --mut: #64748b;
+  --accent: #0369a1;
+  --accent-d: #075985;
+  --accent-l: #f0f9ff;
+  --accent-b: #bae6fd;
+  --safe: #047857;
+  --safe-l: #ecfdf5;
+  --warm: #b45309;
+  --warm-l: #fffbeb;
+  --warm-b: #fde68a;
+  --OG: #0369a1; --DD: #c2410c; --IO: #047857; --PD: #b45309; --IN: #be185d; --DCWF: #4338ca;
+  --tOG: #e0f2fe; --tDD: #ffedd5; --tIO: #d1fae5; --tPD: #fef3c7; --tIN: #fce7f3; --tDCWF: #e0e7ff;
+  --hd: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --r: 12px;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 5.5rem; }
+body {
+  margin: 0;
+  font: 15px/1.55 var(--body);
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+}
+h1, h2, h3, h4 {
+  font-family: var(--hd);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+p { margin: 0; }
+button, select, input, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-d); text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.small { font-size: 13px; color: var(--mut); line-height: 1.45; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 100; background: #fff; border: 1px solid var(--line2); padding: 8px 12px; border-radius: 8px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.eyebrow { font-family: var(--mono); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+
+/* Strict 3-Zone Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in {
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 64px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.tb-left { display: flex; align-items: center; gap: 12px; flex: none; }
+.brand {
+  font-family: var(--hd);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mob-btn {
+  display: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 8px;
+  padding: 7px 9px;
+  cursor: pointer;
+  color: var(--ink2);
+}
+.topnav { display: flex; align-items: center; gap: 28px; }
+.topnav button, .topnav a {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink2);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.topnav button:hover:not(:disabled), .topnav a:hover { color: var(--accent); }
+.topnav button:disabled { opacity: 0.4; cursor: default; }
+.topnav button.active { color: var(--accent); font-weight: 700; }
+.tb-cta {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.tb-cta:hover { background: var(--accent-d); color: #fff; text-decoration: none; }
+
+/* App Shell */
+.shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* Sticky Left Sidebar */
+nav.sidebar {
+  width: 248px;
+  flex: none;
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.prog-box { display: flex; flex-direction: column; gap: 6px; }
+.prog-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mut); }
+.prog-top .mono { color: var(--accent); }
+.prog-track { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.prog-track i { display: block; height: 100%; background: var(--accent); transition: width 250ms ease; }
+.mods { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.mod {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink2);
+  transition: background 140ms ease, color 140ms ease;
+}
+.mod:hover:not(:disabled) { background: #eef2f6; color: var(--ink); }
+.mod:disabled { opacity: 0.45; cursor: default; }
+.mod.cur { background: var(--accent-l); color: #0c4a6e; }
+.mnum { font-family: var(--mono); font-size: 11.5px; color: #94a3b8; flex: none; width: 20px; }
+.mod.cur .mnum { color: var(--accent); font-weight: 600; }
+.mlbl { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mlbl b { font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+.mlbl small { font-size: 11.5px; font-weight: 400; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mchk { width: 15px; height: 15px; color: var(--safe); flex: none; }
+.navfoot { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 9px; }
+.navfoot a { font-size: 13px; font-weight: 600; color: var(--ink2); }
+.navfoot a:hover { color: var(--accent); }
+.navfoot p { font-size: 11.5px; color: #94a3b8; line-height: 1.4; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--mut); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font-size: 12.5px; text-align: left; }
+.linkbtn:hover { color: var(--ink); }
+.mob-scrim { display: none; }
+
+/* Main Content */
+main { flex: 1; min-width: 0; }
+.step-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.step-head h1 { font-size: 30px; font-weight: 800; line-height: 1.15; }
+.step-head p { margin-top: 6px; font-size: 15px; color: var(--ink2); max-width: 68ch; }
+.step-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line2);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.btn:hover:not(:disabled) { background: #f1f5f9; text-decoration: none; color: var(--ink); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.sm { padding: 7px 12px; font-size: 13px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: var(--accent-d); border-color: var(--accent-d); color: #fff; }
+
+/* Cards & Grids */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 24px;
+}
+.start-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 24px;
+  align-items: start;
+}
+.start-hero h1 { font-size: 34px; font-weight: 800; line-height: 1.12; margin-bottom: 12px; }
+.lede { font-size: 16px; color: var(--ink2); line-height: 1.6; max-width: 58ch; margin-bottom: 24px; }
+.field-lbl { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mut); margin-bottom: 10px; display: block; }
+
+.choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+.choice-grid.two { grid-template-columns: repeat(2, 1fr); }
+.choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line2);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.choice-btn:hover { border-color: var(--accent); background: var(--accent-l); }
+.choice-btn[aria-checked="true"], .choice-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-l);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.choice-btn b { font-family: var(--hd); font-size: 14.5px; color: var(--ink); }
+.choice-btn span { font-size: 12.5px; color: var(--ink2); line-height: 1.4; }
+.choice-btn .mono { font-size: 11px; color: var(--accent); font-weight: 600; }
+
+.how-list { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 14px; }
+.how-list li { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.how-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.step-num { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); flex: none; padding-top: 2px; }
+.how-list b { display: block; font-size: 14px; color: var(--ink); }
+.how-list span { display: block; font-size: 13px; color: var(--ink2); margin-top: 2px; }
+
+.science-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.science-box h3 { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.science-box p { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.stat-strip div b { display: block; font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--ink); }
+.stat-strip div span { font-size: 11.5px; color: var(--mut); }
+
+.pfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.pfoot-msg { font-size: 13px; color: var(--mut); flex: 1; text-align: center; }
+
+/* Work Style Sliders */
+.style-list { display: flex; flex-direction: column; gap: 16px; }
+.style-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  background: var(--bg);
+}
+.style-item legend {
+  font-family: var(--hd);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 12px;
+  display: block;
+  width: 100%;
+}
+.style-item fieldset { border: 0; margin: 0; padding: 0; }
+.style-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.sl-side { font-size: 13px; color: var(--ink2); line-height: 1.35; }
+.sl-side.right { text-align: right; }
+.sl-side.picked { color: var(--ink); font-weight: 600; }
+.dots { display: flex; align-items: center; gap: 14px; }
+.dots label { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+.dots input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dot {
+  border-radius: 999px;
+  border: 2px solid var(--line2);
+  background: #fff;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+  display: block;
+}
+.dot.d2 { width: 28px; height: 28px; }
+.dot.d1 { width: 22px; height: 22px; }
+.dot.d0 { width: 18px; height: 18px; }
+.dots label:hover .dot { border-color: var(--accent); transform: scale(1.08); }
+.dots input:checked + .dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 3px var(--accent-l); }
+.dots input:focus-visible + .dot { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dot-lbl { font-size: 10.5px; color: var(--mut); font-family: var(--mono); min-height: 14px; }
+
+/* Activity Cards */
+.prog-inline { display: flex; align-items: center; gap: 12px; }
+.prog-bar { width: 180px; height: 7px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.prog-bar i { display: block; height: 100%; background: var(--accent); transition: width 220ms ease; }
+.act-list { display: flex; flex-direction: column; gap: 14px; }
+.act-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: #fff;
+  transition: border-color 140ms ease;
+}
+.act-item.rated { border-color: var(--accent-b); background: #fbfdff; }
+.act-item fieldset { border: 0; margin: 0; padding: 0; }
+.act-item legend {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 10px;
+}
+.act-num { font-family: var(--mono); font-size: 12px; color: var(--mut); padding-top: 2px; flex: none; }
+.scale {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.scale label { position: relative; cursor: pointer; }
+.scale input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.scale span {
+  display: block;
+  text-align: center;
+  padding: 9px 10px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink2);
+  background: var(--bg);
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+.scale label:hover span { border-color: var(--accent); color: var(--accent); }
+.scale input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.scale input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Results Tabs & Filters */
+.tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #f1f5f9;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px;
+}
+.tabs button {
+  border: 0;
+  background: none;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tabs button[aria-selected="true"] { background: #fff; color: var(--accent); box-shadow: 0 1px 2px rgba(15,23,42,0.06); }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.filter-lbl { font-size: 12px; font-weight: 600; color: var(--mut); margin-right: 4px; }
+.chip {
+  border: 1px solid var(--line2);
+  background: #fff;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink2);
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.notice-bar {
+  border: 1px solid var(--warm-b);
+  background: var(--warm-l);
+  color: #78350f;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.notice-bar b { color: #78350f; }
+
+/* Summary Metrics Strip */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.kpi {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.kpi span { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); }
+.kpi b { display: block; font-family: var(--hd); font-size: 20px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+.kpi .mono { font-family: var(--mono); }
+.kpi small { display: block; font-size: 12px; color: var(--mut); margin-top: 2px; }
+
+/* Role Match Cards */
+.role-grid { display: flex; flex-direction: column; gap: 16px; }
+.rcard {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 22px 24px;
+}
+.rcard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.rank-num { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 2px; display: block; }
+.rcard h3 { font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.rcard-meta { font-family: var(--mono); font-size: 11.5px; color: var(--mut); margin-top: 4px; line-height: 1.5; }
+.fit-box { text-align: right; flex: none; }
+.fit-score { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1; }
+.fit-band { font-size: 12px; font-weight: 700; margin-top: 4px; display: block; }
+.band-S { color: var(--safe); }
+.band-G { color: var(--accent); }
+.band-W { color: var(--warm); }
+.rcard-desc { font-size: 14.5px; color: var(--ink2); line-height: 1.55; margin-bottom: 14px; }
+.rcard-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.rcard-details dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); }
+.rcard-details dd { margin: 2px 0 0; color: var(--ink); font-weight: 500; }
+.why-box { border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 12px; }
+.why-box h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); margin-bottom: 6px; }
+.why-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink2); display: flex; flex-direction: column; gap: 4px; }
+.rcard-links { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+
+/* Also worth a look */
+.more-list { margin-top: 22px; }
+.more-list h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.mrow {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.mrow-btn {
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.mrow-btn:hover { background: var(--bg); }
+.mrow-left { display: flex; align-items: baseline; gap: 10px; min-width: 0; flex: 1; flex-wrap: wrap; }
+.mrow-left b { font-family: var(--hd); font-size: 14.5px; color: var(--ink); }
+.mrow-left .mono { font-size: 11.5px; color: var(--mut); }
+.mrow-body { padding: 0 16px 16px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13.5px; color: var(--ink2); display: flex; flex-direction: column; gap: 8px; }
+
+/* Compare Table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.ctab { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+.ctab th, .ctab td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.ctab thead th { background: #f1f5f9; font-family: var(--hd); font-size: 14px; color: var(--ink); font-weight: 700; }
+.ctab tbody th { width: 170px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); font-weight: 700; background: var(--bg); }
+.ctab tr:last-child th, .ctab tr:last-child td { border-bottom: 0; }
+
+/* RIASEC & Profile Grid */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.radar-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.holland-code {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+.riasec-list { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.riasec-list li { display: grid; grid-template-columns: 118px 1fr 38px; gap: 10px; align-items: center; font-size: 13px; }
+.meter { display: block; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.cat-bars { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 12px; }
+.cat-bars li { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+.cat-bars .cb-top { display: flex; justify-content: space-between; gap: 8px; }
+.cat-bars .cb-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
+.cb-dot { width: 9px; height: 9px; border-radius: 999px; flex: none; }
+
+/* Diverging Work Style Bars */
+.ws-bars { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.ws-row-top { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink2); margin-bottom: 4px; gap: 12px; }
+.ws-row-top b { color: var(--ink); }
+.ws-axis {
+  position: relative;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+.ws-axis::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--line2);
+  transform: translateX(-50%);
+}
+.ws-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+/* Next Steps */
+.next-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+.nx-list { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--ink2); line-height: 1.5; }
+.nx-list b { color: var(--ink); }
+
+/* Footer */
+.site-foot {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--mut);
+}
+.site-foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.toast.on { opacity: 1; transform: translateY(0); }
+
+/* Print Report */
+#printarea { display: none; }
+@media print {
+  @page { margin: 0.55in; }
+  body { background: #fff !important; }
+  .topbar, nav.sidebar, main, .toast, .skip, .mob-scrim { display: none !important; }
+  #printarea { display: block !important; color: #0f172a; font-family: var(--body); }
+  #printarea .rep-head { border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+  #printarea h1 { font-size: 19pt; margin: 0; }
+  #printarea h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; margin: 14px 0 6px; }
+  #printarea .rp { border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-size: 10pt; line-height: 1.45; break-inside: avoid; }
+  #printarea p, #printarea li { font-size: 10pt; line-height: 1.45; }
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .start-grid, .profile-grid, .next-grid { grid-template-columns: 1fr; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .mob-btn { display: inline-flex; }
+  .topnav { display: none; }
+  nav.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 60;
+    background: #fff;
+    padding: 20px 16px;
+    border-right: 1px solid var(--line);
+    transform: translateX(-105%);
+    transition: transform 200ms ease;
+    overflow-y: auto;
+    width: 272px;
+    max-width: 85vw;
+  }
+  body.nav-open nav.sidebar { transform: translateX(0); }
+  body.nav-open .mob-scrim { display: block; position: fixed; inset: 0; background: rgba(15,23,42,0.4); z-index: 55; }
+  .shell { padding: 20px 16px 48px; }
+  .choice-grid, .choice-grid.two, .rcard-details, .stat-strip { grid-template-columns: 1fr; }
+  .style-track { grid-template-columns: 1fr; gap: 10px; }
+  .sl-side.right { text-align: left; }
+  .dots { justify-content: space-between; width: 100%; }
+  .scale { grid-template-columns: repeat(2, 1fr); }
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .riasec-list li { grid-template-columns: 98px 1fr 34px; }
+}
+@media (max-width: 520px) {
+  .kpi-row { grid-template-columns: 1fr; }
+  .scale { grid-template-columns: 1fr; }
+  .rcard-top { flex-direction: column; }
+  .fit-box { text-align: left; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="tb-left">
+        <button id="mob-toggle" class="mob-btn" type="button" aria-label="Open assessment menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="brand" type="button" data-go="start">CCAEI Assessment</button>
+      </div>
+
+      <nav class="topnav" aria-label="Primary">
+        <button type="button" data-go="start">Start</button>
+        <button type="button" data-go="style">Work Style</button>
+        <button type="button" data-go="acts">Tasks</button>
+        <button type="button" data-go="results">Results</button>
+        <a href="./student_cybersecurity_explorer_2026.html">Student Explorer</a>
+      </nav>
+
+      <a class="tb-cta" href="./toolkit_advisors_2026.html">Advisor Guide</a>
+    </div>
+  </header>
+
+  <div id="mob-scrim" class="mob-scrim"></div>
+
+  <div class="shell">
+    <nav class="sidebar" aria-label="Assessment steps">
+      <div id="nav-prog" class="prog-box"></div>
+      <ol class="mods" id="mods"></ol>
+      <div class="navfoot">
+        <a href="./student_cybersecurity_explorer_2026.html">Student Cybersecurity Explorer</a>
+        <a href="./toolkit_advisors_2026.html">Advisor Guide</a>
+        <button class="linkbtn" id="resetAll" type="button">Start over</button>
+        <p>Answers auto-save locally in your browser. Nothing leaves your device.</p>
+      </div>
+    </nav>
+
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <div id="printarea" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+const D = {"verified": "December 2026", "niceVersion": "NICE Framework Components v2.2.0", "categories": {"OG": "Oversight and Governance", "DD": "Design and Development", "IO": "Implementation and Operation", "PD": "Protection and Defense", "IN": "Investigation", "DCWF": "DoD Cyberspace Operations (DCWF)"}, "levels": {"1": "Entry level", "2": "After 1 to 3 years in IT or security", "3": "Experienced role"}, "styles": [{"k": "pace", "q": "What kind of work rhythm suits you?", "l": "Fast, live action: alerts, outages, emergencies", "r": "Long, deep projects I can dig into for weeks"}, {"k": "focus", "q": "What do you want to spend most of your day on?", "l": "Hands-on work with technology", "r": "Working with people, policies and plans"}, {"k": "build", "q": "Which sounds more satisfying?", "l": "Building and protecting systems", "r": "Testing and breaking things to find weaknesses"}, {"k": "structure", "q": "How do you like your problems?", "l": "Clear rules, checklists and standards", "r": "Open-ended puzzles without one right answer"}, {"k": "social", "q": "How much do you want to work with others?", "l": "Heads-down, independent work", "r": "Explaining, teaching and persuading others"}], "scale": ["Not for me", "Maybe", "Sounds interesting", "I'd love this"], "activities": [{"t": "Watch a live dashboard of security alerts and decide which ones are real attacks", "r": ["SOC", "HUNT"], "q": true}, {"t": "Lead the response when a company is hit by ransomware", "r": ["IR", "MGR"], "q": true}, {"t": "Figure out which attacker group is behind an attack and what they want", "r": ["CTI", "CYBEROPS"], "q": true}, {"t": "Search through logs for signs of an attacker nobody has noticed yet", "r": ["HUNT", "SOC", "DATA"], "q": true}, {"t": "Get permission to hack into a company's systems and find weaknesses before criminals do", "r": ["PENTEST"], "q": true}, {"t": "Scan hundreds of computers for missing updates and track them until they are fixed", "r": ["VULN", "SYSADMIN"], "q": true}, {"t": "Recover deleted files from a laptop and document what you found for court", "r": ["FOR", "CCI"], "q": true}, {"t": "Work with police to track down the people behind an online fraud scheme", "r": ["CCI"]}, {"t": "Notice an employee who is quietly copying sensitive files before leaving the company", "r": ["INSIDER", "IAM"]}, {"t": "Configure firewalls so only the right traffic gets through", "r": ["NETSEC"], "q": true}, {"t": "Keep a company's servers running, updated and backed up", "r": ["SYSADMIN"]}, {"t": "Set up and troubleshoot the network that keeps a whole campus connected", "r": ["NETADMIN"]}, {"t": "Lock down a company's cloud accounts in AWS, Azure or Google Cloud", "r": ["CLOUD", "ARCH"]}, {"t": "Decide who gets access to which systems, and set up multi-factor login", "r": ["IAM"]}, {"t": "Write code and find the security bugs in it before it ships", "r": ["APPSEC"], "q": true}, {"t": "Review another developer's code for security mistakes", "r": ["APPSEC", "VULN"]}, {"t": "Draw the blueprint for how a company's systems fit together securely", "r": ["ARCH"], "q": true}, {"t": "Protect the computers that run power plants, water systems or factories", "r": ["OT"], "q": true}, {"t": "Test whether an AI chatbot can be tricked into leaking data", "r": ["AISEC", "PENTEST"], "q": true}, {"t": "Build safeguards into an AI system before it launches", "r": ["AISEC"], "q": true}, {"t": "Check a company against a security standard and write up the gaps", "r": ["GRC", "AUDIT"], "q": true}, {"t": "Interview staff and inspect evidence to see whether security controls really work", "r": ["AUDIT"], "q": true}, {"t": "Make sure an app handles people's personal data the way the law requires", "r": ["PRIV"]}, {"t": "Decide whether a vendor or supplier is safe to do business with", "r": ["SCRM", "GRC"], "q": true}, {"t": "Manage a security team's budget, people and priorities", "r": ["MGR"]}, {"t": "Write the rules (policies) a whole organization follows to stay secure", "r": ["POLICY", "GRC"]}, {"t": "Teach people how to spot phishing and stay safe online", "r": ["TRAIN"], "q": true}, {"t": "Create a course or hands-on lab that teaches cybersecurity skills", "r": ["TRAIN"]}, {"t": "Plan a project's schedule and keep a team on track to finish it securely", "r": ["PM"]}, {"t": "Turn a pile of security data into charts that show leaders what is happening", "r": ["DATA", "MGR"], "q": true}, {"t": "Help people fix their computer and account problems, one ticket at a time", "r": ["SUPPORT", "SYSADMIN"], "q": true}, {"t": "Explain a technical problem to someone who is not technical", "r": ["SUPPORT", "TRAIN", "MGR"]}, {"t": "Write scripts that automate repetitive security tasks", "r": ["SOC", "CLOUD", "SYSADMIN", "APPSEC", "DATA"]}, {"t": "Take apart malicious software to see exactly what it does", "r": ["FOR", "CTI", "IR"]}, {"t": "Plan and carry out cyber operations as part of a military or government mission", "r": ["CYBEROPS"], "q": true}, {"t": "Brief leaders on the latest threats facing the organization", "r": ["CTI", "MGR"]}, {"t": "Respond to an emergency at 2 a.m. and stay on it until it is solved", "r": ["IR", "SOC"]}, {"t": "Research a brand-new technology and figure out how it could be attacked", "r": ["AISEC", "PENTEST", "ARCH"]}, {"t": "Write a clear report that someone else will rely on to make a decision", "r": ["AUDIT", "CTI", "FOR", "POLICY"]}, {"t": "Solve capture-the-flag puzzles in a cybersecurity competition", "r": ["PENTEST", "CTI", "FOR", "CYBEROPS"]}, {"t": "Set up a VPN so employees can work safely from home", "r": ["NETSEC", "NETADMIN"], "q": true}, {"t": "Investigate a strange spike in network traffic in the middle of the night", "r": ["NETSEC", "HUNT", "IR"]}, {"t": "Spot unusual behavior, like someone signing in at 3 a.m. from a new country", "r": ["INSIDER", "IAM", "SOC"], "q": true}, {"t": "Read a new privacy or security law and explain what it means for your organization", "r": ["PRIV", "POLICY"], "q": true}, {"t": "Keep a list of every vendor and the data each one can reach", "r": ["SCRM", "PRIV"], "q": true}, {"t": "Visit a factory floor and learn how the machines are controlled", "r": ["OT"]}, {"t": "Work alongside engineers to keep a production line safe and running", "r": ["OT", "PM"], "q": true}, {"t": "Run weekly meetings and track who is doing what by when", "r": ["PM", "MGR"]}, {"t": "Practice a response plan with a team before a real attack happens", "r": ["IR", "PM"], "q": true}, {"t": "Keep evidence locked in a secure chain of custody so it holds up in court", "r": ["FOR", "CCI", "INSIDER"]}, {"t": "Interview witnesses and build a timeline of what happened", "r": ["CCI", "INSIDER", "FOR"], "q": true}, {"t": "Build a practice lab with virtual machines at home or at school", "r": ["SYSADMIN", "NETADMIN", "CLOUD"], "q": true}, {"t": "Measure whether a training program actually changed people's habits", "r": ["TRAIN", "DATA"]}, {"t": "Turn a long policy into a simple checklist people will actually follow", "r": ["POLICY", "TRAIN"], "q": true}, {"t": "Track known weaknesses across the company and push teams to fix the riskiest first", "r": ["VULN", "GRC"], "q": true}, {"t": "Design how a new cloud app will be secured before anyone writes code", "r": ["ARCH", "CLOUD", "APPSEC"], "q": true}, {"t": "Write a script that finds patterns in thousands of log lines", "r": ["DATA", "HUNT"]}, {"t": "Check whether a weakness in today's security news affects your systems", "r": ["VULN", "CTI"]}, {"t": "Make sure an AI tool used by staff does not leak private information", "r": ["AISEC", "PRIV"]}, {"t": "Train for cyber missions in a military or government exercise", "r": ["CYBEROPS"]}, {"t": "Set up new laptops and accounts for people joining a company", "r": ["SUPPORT", "IAM"], "q": true}, {"t": "Test a backup by restoring it and timing how long it takes", "r": ["SYSADMIN", "IR"]}, {"t": "Follow a threat group's new tricks and warn others before they are hit", "r": ["CTI"], "q": true}, {"t": "Ask a software company how it protects the code it sells you", "r": ["SCRM", "APPSEC"]}, {"t": "Segment a network into separate zones so an attacker cannot jump from guest Wi-Fi to critical servers", "r": ["NETSEC", "NETADMIN"]}, {"t": "Configure switches, routers, and Wi-Fi access points and verify reliable uptime across buildings", "r": ["NETADMIN", "SUPPORT"]}, {"t": "Monitor industrial sensor networks for unexpected changes that could disrupt power or water flow", "r": ["OT", "NETSEC"]}, {"t": "Test physical and digital safety backups on machinery control systems without halting production", "r": ["OT", "AUDIT"]}, {"t": "Sample random user accounts and server logs to prove a company actually removes access when staff leave", "r": ["AUDIT", "IAM"]}, {"t": "Review security questionnaires and breach-notification terms before signing a new cloud vendor contract", "r": ["SCRM", "POLICY"]}, {"t": "Help a new hire spot a suspicious text message and reset their account safely", "r": ["SUPPORT", "TRAIN"]}, {"t": "Trace cryptocurrency or payment records to connect online scams to real-world suspects", "r": ["CCI", "FOR"]}, {"t": "Verify whether a third-party hardware or software update was tampered with before rolling it out", "r": ["SCRM", "VULN"]}, {"t": "Document an independent audit finding in plain English with realistic fix deadlines for leadership", "r": ["AUDIT", "GRC"]}], "roles": [{"id": "SOC", "name": "SOC Analyst", "nice": "PD-WRL-001", "niceName": "Defensive Cybersecurity", "cat": "PD", "style": [-2, -1, -1, -1, -1], "desc": "Watches security alerts around the clock, separates real attacks from noise, and escalates incidents.", "entry": "One of the most common entry-level security jobs.", "path": "IT support or networking, then SOC Tier 1, then Tier 2.", "certs": ["CompTIA Security+", "CompTIA CySA+", "Splunk Core Certified User"], "try": ["https://jjirik77.github.io/ring_ai/soc.html", "Night Shift: work a shift in a security operations center"], "lvl": 1, "first": "SOC analyst (Tier 1) or IT help desk", "dcwf": [["511", "Cyber Defense Analyst"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/defensive-cybersecurity", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1212.00", "My Next Move: Information Security Analysts (pay, outlook, education)"]], "riasec": ["I", "R", "C"], "dcwfElement": "Cybersecurity", "coding": "Light scripting"}, {"id": "IR", "name": "Incident Responder", "nice": "PD-WRL-003", "niceName": "Incident Response", "cat": "PD", "style": [-2, -1, -1, 0, 0], "desc": "Takes charge when an attack is confirmed: contains it, removes it, restores systems and reports what happened.", "entry": "Usually after one to three years in a SOC or IT role.", "path": "SOC analyst, then incident responder.", "certs": ["CompTIA CySA+", "GIAC GCIH"], "try": ["https://jjirik77.github.io/ring_ai/soc.html", "Night Shift: contain an infected laptop"], "lvl": 2, "first": "SOC analyst", "dcwf": [["531", "Cyber Defense Incident Responder"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/incident-response", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1212.00", "My Next Move: Information Security Analysts (pay, outlook, education)"]], "riasec": ["I", "E", "R"], "dcwfElement": "Cybersecurity", "coding": "Light scripting"}, {"id": "CTI", "name": "Threat Intelligence Analyst", "nice": "PD-WRL-006", "niceName": "Threat Analysis", "cat": "PD", "style": [1, 0, 0, 2, 1], "desc": "Studies attackers, their tools and their motives, and turns that into warnings and briefings.", "entry": "Usually after experience in a SOC, in IT or in intelligence work.", "path": "SOC or IT role, then threat intelligence.", "certs": ["CompTIA CySA+", "GIAC GCTI"], "lvl": 2, "first": "SOC analyst or IT role", "try": ["https://attack.mitre.org/groups/", "MITRE ATT&CK: read how real attacker groups work"], "dcwf": [], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/threat-analysis", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1212.00", "My Next Move: Information Security Analysts (pay, outlook, education)"]], "riasec": ["I", "C", "E"], "dcwfElement": "Cyber Intelligence", "coding": "None / minimal"}, {"id": "HUNT", "name": "Threat Hunter", "nice": "PD-WRL-001", "niceName": "Defensive Cybersecurity", "cat": "PD", "style": [0, -2, 0, 2, -1], "desc": "Searches proactively for attackers who slipped past existing defenses.", "entry": "Usually after two or more years in a SOC.", "path": "SOC analyst, then threat hunting.", "certs": ["CompTIA CySA+", "GIAC GCFA"], "try": ["https://jjirik77.github.io/ring_ai/soc.html", "Night Shift: hunt through real-looking logs"], "lvl": 3, "first": "SOC analyst", "dcwf": [["511", "Cyber Defense Analyst"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/defensive-cybersecurity", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1212.00", "My Next Move: Information Security Analysts (pay, outlook, education)"]], "riasec": ["I", "R", "C"], "dcwfElement": "Cybersecurity", "coding": "Light scripting"}, {"id": "PENTEST", "name": "Penetration Tester", "nice": "PD-WRL-007", "niceName": "Vulnerability Analysis", "cat": "PD", "style": [0, -2, 2, 1, 0], "desc": "Is hired to attack systems legally, find weaknesses, and show the owner how to fix them.", "entry": "Usually after two or more years in IT, networking or security.", "path": "Systems or network role, then vulnerability work, then penetration testing.", "certs": ["CompTIA PenTest+", "EC-Council CEH", "OffSec OSCP"], "lvl": 3, "first": "IT support, systems or network role", "try": ["https://cylabacademy.org/", "CyLab Security Academy (formerly picoCTF): free hacking challenges for students"], "dcwf": [["551", "Red Team Specialist"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/vulnerability-analysis", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1299.04", "My Next Move: Penetration Testers (pay, outlook, education)"]], "riasec": ["I", "R", "A"], "dcwfElement": "Cyber Effects", "coding": "Regular coding"}, {"id": "VULN", "name": "Vulnerability Management Analyst", "nice": "PD-WRL-007", "niceName": "Vulnerability Analysis", "cat": "PD", "style": [1, -1, 1, -1, 0], "desc": "Finds missing patches and weak settings across an organization and tracks them until they are fixed.", "entry": "Often entry-level to early career.", "path": "IT support or systems administration, then vulnerability management.", "certs": ["CompTIA Security+", "CompTIA CySA+"], "lvl": 1, "first": "IT support or junior vulnerability analyst", "try": ["https://jjirik77.github.io/sec_code/interactive.html", "Build It Right: find and fix security flaws"], "dcwf": [["541", "Vulnerability Assessment Analyst"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/vulnerability-analysis", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1212.00", "My Next Move: Information Security Analysts (pay, outlook, education)"]], "riasec": ["C", "I", "R"], "dcwfElement": "Cybersecurity", "coding": "Light scripting"}, {"id": "FOR", "name": "Digital Forensics Analyst", "nice": "PD-WRL-002", "niceName": "Digital Forensics", "cat": "PD", "style": [1, -2, 0, 0, -1], "desc": "Recovers and analyzes evidence from computers and phones after an incident or a crime.", "entry": "Often after IT or law enforcement experience; some labs hire at entry level.", "path": "Forensics coursework or IT, then a forensic lab or incident response team.", "certs": ["GIAC GCFE", "GIAC GCFA"], "lvl": 2, "first": "IT support or forensic technician", "try": ["https://cylabacademy.org/", "CyLab Security Academy (formerly picoCTF): free forensics challenges"], "dcwf": [["212", "Cyber Defense Forensics Analyst"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/digital-forensics", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1299.06", "My Next Move: Digital Forensics Analysts (pay, outlook, education)"]], "riasec": ["I", "C", "R"], "dcwfElement": "Cybersecurity", "coding": "Light scripting"}, {"id": "CCI", "name": "Cybercrime Investigator", "nice": "IN-WRL-001", "niceName": "Cybercrime Investigation", "cat": "IN", "style": [1, 0, 0, 1, 1], "desc": "Investigates online crimes, often with or for law enforcement, and builds cases that hold up in court.", "entry": "Usually through law enforcement, a criminal justice program or digital forensics.", "path": "Criminal justice or forensics program, then an investigative unit.", "certs": ["IACIS CFCE", "GIAC GCFE"], "lvl": 2, "first": "Law enforcement, criminal justice or digital forensics role", "try": ["https://jjirik77.github.io/azure/provenance.html", "The Label: check where an image really came from"], "dcwf": [["221", "Cyber Crime Investigator"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/cybercrime-investigation", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1299.06", "My Next Move: Digital Forensics Analysts (pay, outlook, education)"]], "riasec": ["I", "S", "C"], "dcwfElement": "Cyber Intelligence", "coding": "None / minimal"}, {"id": "INSIDER", "name": "Insider Threat Analyst", "nice": "PD-WRL-005", "niceName": "Insider Threat Analysis", "cat": "PD", "style": [0, 0, 0, 1, 0], "desc": "Detects and investigates risky behavior by people inside an organization.", "entry": "Usually after security operations or investigations experience.", "path": "SOC or investigations, then insider threat program.", "certs": ["CompTIA Security+", "CompTIA CySA+"], "lvl": 2, "first": "SOC analyst or investigations role", "try": ["https://www.cisa.gov/topics/physical-security/insider-threat-mitigation", "CISA: how organizations spot insider threats"], "dcwf": [], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/insider-threat-analysis", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1212.00", "My Next Move: Information Security Analysts (pay, outlook, education)"]], "riasec": ["I", "S", "C"], "dcwfElement": "Cyber Intelligence", "coding": "None / minimal"}, {"id": "NETSEC", "name": "Network Security Specialist", "nice": "PD-WRL-004", "niceName": "Infrastructure Support", "cat": "PD", "style": [-2, -2, -1, -1, -1], "desc": "Installs and tunes firewalls, VPNs and other defenses that protect the network.", "entry": "Early career, often after network administration.", "path": "Network administration, then network security.", "certs": ["CompTIA Network+", "CompTIA Security+", "Cisco CCNA"], "try": ["https://www.skillsforall.com/", "Cisco Skills for All: free networking courses with Packet Tracer"], "lvl": 2, "first": "Network technician or administrator", "dcwf": [["521", "Cyber Defense Infrastructure Support Specialist"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/infrastructure-support", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1212.00", "My Next Move: Information Security Analysts (pay, outlook, education)"]], "riasec": ["R", "I", "C"], "dcwfElement": "Cybersecurity", "coding": "Light scripting"}, {"id": "SYSADMIN", "name": "Systems Administrator", "nice": "IO-WRL-005", "niceName": "Systems Administration", "cat": "IO", "style": [-1, -2, -2, -1, -1], "desc": "Keeps servers and computers running, patched, backed up and secure.", "entry": "A common entry point into IT and security.", "path": "IT support, then systems administration.", "certs": ["CompTIA A+", "CompTIA Linux+", "Microsoft Azure Administrator (AZ-104)"], "try": ["https://overthewire.org/wargames/bandit/", "OverTheWire Bandit: learn the Linux command line by playing"], "lvl": 1, "first": "IT help desk, then junior systems administrator", "dcwf": [["451", "System Administrator"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/systems-administration", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1244.00", "My Next Move: Network and Computer Systems Administrators (pay, outlook, education)"]], "riasec": ["R", "C", "I"], "dcwfElement": "Cyberspace IT", "coding": "Light scripting"}, {"id": "NETADMIN", "name": "Network Administrator", "nice": "IO-WRL-004", "niceName": "Network Operations", "cat": "IO", "style": [-1, -2, -2, -1, -1], "desc": "Builds and runs the networks everything else depends on.", "entry": "Entry-level to early career.", "path": "IT support or a networking program, then network administration.", "certs": ["CompTIA Network+", "Cisco CCNA"], "try": ["https://jjirik77.github.io/linux/chapter_14.html", "Linux+ lab: network settings"], "lvl": 1, "first": "Network technician", "dcwf": [["441", "Network Operations Specialist"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/network-operations", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1244.00", "My Next Move: Network and Computer Systems Administrators (pay, outlook, education)"]], "riasec": ["R", "C", "I"], "dcwfElement": "Cyberspace IT", "coding": "Light scripting"}, {"id": "CLOUD", "name": "Cloud Security Engineer", "nice": "IO-WRL-006", "niceName": "Systems Security Analysis", "cat": "IO", "style": [0, -2, -2, 0, -1], "desc": "Secures cloud accounts, workloads and data in AWS, Azure or Google Cloud.", "entry": "Usually after two or more years in systems or networking.", "path": "Systems or cloud administration, then cloud security.", "certs": ["CompTIA Security+", "Microsoft exam SC-500 (cloud and AI security)", "AWS Certified Security – Specialty"], "try": ["https://jjirik77.github.io/linux/chapter_18.html", "Linux+ lab: virtualization and cloud"], "lvl": 3, "first": "Systems or cloud administrator", "dcwf": [["628", "Software/Cloud Architect"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/systems-security-analysis", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1299.08", "My Next Move: Computer Systems Engineers/Architects (pay, outlook, education)"]], "riasec": ["I", "R", "A"], "dcwfElement": "Software Engineering", "coding": "Regular coding"}, {"id": "IAM", "name": "Identity and Access Analyst", "nice": "IO-WRL-006", "niceName": "Systems Security Analysis", "cat": "IO", "style": [0, -1, -2, -1, 0], "desc": "Controls who can access what: accounts, single sign-on, multi-factor login and permissions.", "entry": "Early career, often from systems administration or the help desk.", "path": "Help desk or systems administration, then identity and access.", "certs": ["CompTIA Security+", "Identity platform certifications (Microsoft, Okta)"], "lvl": 2, "first": "IT help desk with account administration", "try": ["https://jjirik77.github.io/sec_code/privacy.html", "Ship It Safely: protect logins and passwords"], "dcwf": [["461", "Systems Security Analyst"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/systems-security-analysis", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1212.00", "My Next Move: Information Security Analysts (pay, outlook, education)"]], "riasec": ["C", "R", "S"], "dcwfElement": "Cybersecurity", "coding": "Light scripting"}, {"id": "APPSEC", "name": "Application Security Engineer", "nice": "DD-WRL-003", "niceName": "Secure Software Development", "cat": "DD", "style": [1, -2, -1, 1, -1], "desc": "Builds security into software and finds bugs in code before attackers do.", "entry": "Usually after experience as a software developer.", "path": "Software developer, then application security.", "certs": ["ISC2 CSSLP", "GIAC GWEB"], "try": ["https://jjirik77.github.io/sec_code/interactive.html", "Build It Right: secure coding principles"], "lvl": 3, "first": "Software developer", "dcwf": [["622", "Secure Software Assessor"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/secure-software-development", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1299.05", "My Next Move: Information Security Engineers (pay, outlook, education)"]], "riasec": ["I", "R", "A"], "dcwfElement": "Software Engineering", "coding": "Regular coding"}, {"id": "ARCH", "name": "Security Architect", "nice": "DD-WRL-001", "niceName": "Cybersecurity Architecture", "cat": "DD", "style": [2, -1, -2, 1, 1], "desc": "Designs how systems, networks and cloud services fit together securely.", "entry": "A senior role, often after seven or more years of experience.", "path": "Systems, network or security engineering, then architecture.", "certs": ["ISC2 CISSP", "CompTIA SecurityX"], "lvl": 3, "first": "Systems, network or security engineer", "try": ["https://jjirik77.github.io/sec_code/interactive.html", "Build It Right: design security in from the start"], "dcwf": [["652", "Security Architect"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/cybersecurity-architecture", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1241.00", "My Next Move: Computer Network Architects (pay, outlook, education)"]], "riasec": ["I", "A", "E"], "dcwfElement": "Cybersecurity", "coding": "Light scripting"}, {"id": "OT", "name": "OT / Industrial Control Systems Security Specialist", "nice": "DD-WRL-009", "niceName": "Operational Technology (OT) Cybersecurity Engineering", "cat": "DD", "style": [1, -1, -2, -1, 0], "desc": "Protects the control systems behind power, water, manufacturing and transportation.", "entry": "Often from engineering, industrial IT or networking.", "path": "Industrial technology or networking, then OT security.", "certs": ["GIAC GICSP", "ISA/IEC 62443 Cybersecurity Fundamentals Specialist"], "lvl": 2, "first": "Industrial technician, engineer or network role", "try": ["https://ics-training.inl.gov/", "CISA industrial control systems training (free)"], "dcwf": [["462", "Control Systems Security Specialist"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/operational-technology-ot-cybersecurity-engineering", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1299.05", "My Next Move: Information Security Engineers (pay, outlook, education)"]], "riasec": ["R", "I", "C"], "dcwfElement": "Cyberspace IT", "coding": "Light scripting"}, {"id": "AISEC", "name": "AI Security Specialist", "nice": "DD-WRL-008", "niceName": "Technology Research and Development", "cat": "DD", "style": [2, -2, 0, 2, 0], "desc": "Tests and protects AI systems against attacks such as prompt injection and data poisoning.", "entry": "An emerging field; usually after security, software or data science experience. NICE has no AI security work role yet, but it added an AI Security competency area; the closest work role is shown.", "path": "Security or data science role, then AI security.", "certs": ["CompTIA Security+", "AI and machine learning coursework"], "lvl": 3, "first": "Security analyst, developer or data scientist", "try": ["https://gandalf.lakera.ai/", "Gandalf: try to trick an AI into revealing a password"], "dcwf": [["733", "AI Risk and Ethics Specialist"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/technology-research-and-development", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1299.05", "My Next Move: Information Security Engineers (pay, outlook, education)"]], "riasec": ["I", "A", "E"], "dcwfElement": "Data/AI", "coding": "Regular coding"}, {"id": "GRC", "name": "Governance, Risk and Compliance Analyst", "nice": "OG-WRL-012", "niceName": "Security Control Assessment", "cat": "OG", "style": [2, 2, -1, -2, 1], "desc": "Checks that an organization meets security standards and laws, and tracks risks until they are fixed.", "entry": "Entry-level to early career; a common path from business or IT.", "path": "Business, IT or compliance role, then GRC.", "certs": ["ISC2 CC", "CompTIA Security+", "ISACA CRISC"], "try": ["https://www.nist.gov/cyberframework/quick-start-guides", "NIST Cybersecurity Framework quick-start guides"], "lvl": 1, "first": "Junior GRC or compliance analyst", "dcwf": [["612", "Security Control Assessor"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/security-control-assessment", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/13-1041.00", "My Next Move: Compliance Officers (pay, outlook, education)"]], "riasec": ["C", "E", "S"], "dcwfElement": "Cyber Enablers", "coding": "None / minimal"}, {"id": "AUDIT", "name": "IT Auditor", "nice": "OG-WRL-016", "niceName": "Technology Program Auditing", "cat": "OG", "style": [2, 1, 1, -2, 1], "desc": "Independently tests whether security controls work and reports findings to leadership.", "entry": "Early career, often from accounting, business or IT.", "path": "Accounting, business or IT, then IT audit.", "certs": ["ISACA CISA"], "try": ["https://www.cisecurity.org/controls", "CIS Controls: the checklist auditors test against"], "lvl": 2, "first": "Staff IT auditor (often from accounting or IT)", "dcwf": [["805", "IT Program Auditor"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/technology-program-auditing", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/13-2011.00", "My Next Move: Accountants and Auditors (pay, outlook, education)"]], "riasec": ["C", "I", "E"], "dcwfElement": "Cyber Enablers", "coding": "None / minimal"}, {"id": "PRIV", "name": "Privacy Analyst", "nice": "OG-WRL-008", "niceName": "Privacy Compliance", "cat": "OG", "style": [2, 2, -1, -2, 1], "desc": "Makes sure personal data is collected, used and protected the way laws require.", "entry": "Early career, from law, compliance or IT.", "path": "Compliance, legal or IT, then privacy.", "certs": ["IAPP CIPP/US", "IAPP CIPT", "ISACA CDPSE"], "try": ["https://jjirik77.github.io/sec_code/privacy.html", "Ship It Safely: app security and privacy"], "lvl": 2, "first": "Compliance assistant or junior privacy analyst", "dcwf": [["732", "Privacy Compliance Manager"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/privacy-compliance", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/13-1041.00", "My Next Move: Compliance Officers (pay, outlook, education)"]], "riasec": ["C", "S", "I"], "dcwfElement": "Cyber Enablers", "coding": "None / minimal"}, {"id": "SCRM", "name": "Third-Party and Supply Chain Risk Analyst", "nice": "OG-WRL-017", "niceName": "Cybersecurity Supply Chain Risk Management", "cat": "OG", "style": [2, 1, 0, -1, 1], "desc": "Assesses the security risk of vendors, suppliers and the software an organization buys.", "entry": "Early career, often from GRC.", "path": "GRC or procurement, then third-party risk.", "certs": ["ISACA CRISC", "Shared Assessments CTPRP"], "lvl": 2, "first": "GRC or procurement analyst", "try": ["https://www.nist.gov/cyberframework/quick-start-guides", "NIST quick-start guide on supply chain risk"], "dcwf": [], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/cybersecurity-supply-chain-risk-management", "NICE work role: tasks, knowledge and skills (NICCS)"]], "riasec": ["C", "E", "I"], "dcwfElement": "Cyber Enablers", "coding": "None / minimal"}, {"id": "MGR", "name": "Security Manager", "nice": "OG-WRL-014", "niceName": "Systems Security Management", "cat": "OG", "style": [0, 2, -1, 0, 2], "desc": "Leads a security team: people, budget, priorities and reporting to executives.", "entry": "A senior role, usually after five or more years in security.", "path": "Technical or GRC role, then team lead, then manager.", "certs": ["ISC2 CISSP", "ISACA CISM"], "lvl": 3, "first": "Technical or GRC role, then team lead", "try": ["https://jjirik77.github.io/ring_ai/soc.html", "Night Shift: write the shift handoff report"], "dcwf": [["722", "Information Systems Security Manager"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/systems-security-management", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/11-3021.00", "My Next Move: Computer and Information Systems Managers (pay, outlook, education)"]], "riasec": ["E", "S", "C"], "dcwfElement": "Cyber Enablers", "coding": "None / minimal"}, {"id": "POLICY", "name": "Cybersecurity Policy Analyst", "nice": "OG-WRL-002", "niceName": "Cybersecurity Policy and Planning", "cat": "OG", "style": [2, 2, -1, -1, 1], "desc": "Writes and updates the security policies, plans and standards an organization follows.", "entry": "Early to mid career.", "path": "GRC, IT or public policy, then policy and planning.", "certs": ["ISC2 CC", "ISACA CISM"], "lvl": 2, "first": "GRC analyst or IT role", "try": ["https://www.sans.org/information-security-policy/", "SANS: free security policy templates"], "dcwf": [["752", "Cyber Policy and Strategy Planner"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/cybersecurity-policy-and-planning", "NICE work role: tasks, knowledge and skills (NICCS)"]], "riasec": ["E", "I", "S"], "dcwfElement": "Cyber Enablers", "coding": "None / minimal"}, {"id": "TRAIN", "name": "Cybersecurity Instructor and Awareness Trainer", "nice": "OG-WRL-005", "niceName": "Cybersecurity Instruction", "cat": "OG", "style": [1, 2, -1, 0, 2], "desc": "Teaches security skills, from phishing awareness for staff to technical courses for students.", "entry": "Varies; usually a teaching or technical background plus security knowledge.", "path": "Teaching or a technical role, then security instruction.", "certs": ["CompTIA Security+", "A teaching credential or license"], "lvl": 2, "first": "Help desk, teaching or technical role", "try": ["https://cyber.org/", "CYBER.ORG: free cybersecurity lessons for schools"], "dcwf": [["712", "Cyber Instructor"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/cybersecurity-instruction", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/13-1151.00", "My Next Move: Training and Development Specialists (pay, outlook, education)"]], "riasec": ["S", "E", "A"], "dcwfElement": "Cyber Enablers", "coding": "None / minimal"}, {"id": "PM", "name": "Cybersecurity Project Manager", "nice": "OG-WRL-011", "niceName": "Secure Project Management", "cat": "OG", "style": [1, 2, -1, -1, 2], "desc": "Plans and runs security projects so they finish on time, on budget and secure.", "entry": "Early to mid career.", "path": "Project coordinator or technical role, then project management.", "certs": ["CompTIA Project+", "PMI PMP"], "lvl": 2, "first": "Project coordinator", "try": ["https://www.uscyberpatriot.org/", "CyberPatriot: join or help organize a team"], "dcwf": [["802", "IT Project Manager"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/secure-project-management", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1299.09", "My Next Move: Information Technology Project Managers (pay, outlook, education)"]], "riasec": ["E", "C", "S"], "dcwfElement": "Cyber Enablers", "coding": "None / minimal"}, {"id": "DATA", "name": "Security Data Analyst", "nice": "IO-WRL-001", "niceName": "Data Analysis", "cat": "IO", "style": [1, -1, 0, 1, 0], "desc": "Turns security and IT data into insight, dashboards and alerts.", "entry": "Entry-level to early career.", "path": "Data or IT coursework, then security analytics.", "certs": ["CompTIA Data+", "Splunk Core Certified User"], "lvl": 1, "first": "Junior data or security analyst", "try": ["https://www.kaggle.com/learn", "Kaggle Learn: free data analysis courses"], "dcwf": [["422", "Data Analyst"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/data-analysis", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-2051.00", "My Next Move: Data Scientists (pay, outlook, education)"]], "riasec": ["I", "C", "R"], "dcwfElement": "Data/AI", "coding": "Regular coding"}, {"id": "SUPPORT", "name": "IT Support Specialist", "nice": "IO-WRL-007", "niceName": "Technical Support", "cat": "IO", "style": [-1, 0, -1, -1, 1], "desc": "Solves people's technical problems, and is often the first to spot a security issue.", "entry": "The most common entry point into IT and security.", "path": "A+ or an IT program, then the help desk, then a specialty.", "certs": ["CompTIA A+", "ISC2 CC"], "lvl": 1, "first": "IT help desk technician", "try": ["https://www.professormesser.com/", "Professor Messer: free CompTIA A+ videos"], "dcwf": [["411", "Technical Support Specialist"]], "more": [["https://niccs.cisa.gov/tools/nice-framework/work-role/technical-support", "NICE work role: tasks, knowledge and skills (NICCS)"], ["https://www.mynextmove.org/profile/summary/15-1232.00", "My Next Move: Computer User Support Specialists (pay, outlook, education)"]], "riasec": ["S", "R", "C"], "dcwfElement": "Cyberspace IT", "coding": "None / minimal"}, {"id": "CYBEROPS", "name": "Cyberspace Operations Specialist (military and government)", "nice": "", "niceName": "", "cat": "DCWF", "style": [0, -2, 2, 0, -1], "desc": "Plans and conducts cyberspace operations for military or government missions.", "entry": "Usually through military service or a government agency. These roles left the NICE Framework in 2025 and are now defined in the DoD Cyber Workforce Framework.", "path": "Military or agency training pipeline.", "certs": ["Set by the agency or service branch"], "lvl": 2, "first": "Military or government agency training", "try": ["https://nsa-codebreaker.org/", "NSA Codebreaker Challenge (free, for students)"], "dcwf": [["321", "Access Network Operator"], ["332", "Cyber Operations Planner"]], "more": [["https://dl.dod.cyber.mil/wp-content/uploads/8140/pdf/(U)%202025-12-01_CWFMgtIntro.pdf", "DoD cyber workforce guide (PDF)"]], "riasec": ["I", "R", "E"], "dcwfElement": "Cyber Effects", "coding": "Regular coding"}]};
+
+/* CCAEI Cybersecurity Career Interest Assessment — Standardized 2026 Edition */
+const KEY = 'ccaei-career-v5';   // shared with Student Explorer & Advisor Guide
+const SHRINK = 1.2;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const TRACKS = [
+  ['hs', 'High school student', 'Dual credit, clubs, first IT steps'],
+  ['college', 'College student', 'Majors, labs, internships & certs'],
+  ['adult', 'Career changer', 'Transferable skills & entry ramps']
+];
+
+const STEPS = [
+  {k:'start',   n:'01', t:'Start',      c:'Track & mode'},
+  {k:'style',   n:'02', t:'Work Style', c:'5 preference sliders'},
+  {k:'acts',    n:'03', t:'Tasks',      c:'Rate real cyber work'},
+  {k:'results', n:'04', t:'Results',    c:'Matches & RIASEC'}
+];
+
+const CATT = {
+  OG:   ['#0369a1', '#e0f2fe', 'Oversight and Governance'],
+  DD:   ['#c2410c', '#ffedd5', 'Design and Development'],
+  IO:   ['#047857', '#d1fae5', 'Implementation and Operation'],
+  PD:   ['#b45309', '#fef3c7', 'Protection and Defense'],
+  IN:   ['#be185d', '#fce7f3', 'Investigation'],
+  DCWF: ['#4338ca', '#e0e7ff', 'DoD Cyberspace Ops (DCWF)']
+};
+
+const RIASEC_INFO = {
+  R: ['Realistic',     'Hands-on work with systems, networks, hardware, and real infrastructure.'],
+  I: ['Investigative', 'Analyzing logs, hunting patterns, researching threats, and solving puzzles.'],
+  A: ['Artistic',      'Designing architectures, creative testing, novel defenses, and original solutions.'],
+  S: ['Social',        'Helping users, teaching teams, interviewing witnesses, and translating tech.'],
+  E: ['Enterprising',  'Leading responses, advising executives, managing risk, and coordinating projects.'],
+  C: ['Conventional',  'Standards, checklists, audits, compliance controls, and reliable documentation.']
+};
+const RIASEC_ORDER = ['R', 'I', 'A', 'S', 'E', 'C'];
+const RIASEC_WEIGHTS = [1.0, 0.65, 0.35];
+
+const NEXT = {
+  hs: [
+    '<b>Try one hands-on activity this month:</b> Use the free “Try it” link on your #1 match card to test-drive that type of work.',
+    '<b>Join or start a cyber club:</b> CyberPatriot, NCL (National Cyber League), or PicoCTF build real experience before graduation.',
+    '<b>Ask about IT &amp; dual-credit classes:</b> Networking, Linux, Python, or AP Computer Science give you an early head start.',
+    '<b>Bring your report to a counselor or advisor:</b> Pick one affordable pathway (community college, CAE university, or apprenticeship).'
+  ],
+  college: [
+    '<b>Compare your top matches against your major:</b> Check whether IT, CS, cybersecurity, data, or business/law fits best.',
+    '<b>Build one portfolio project per semester:</b> Document a home lab, firewall build, Python script, or risk assessment on GitHub.',
+    '<b>Target one starter certification:</b> Match your goal to CompTIA A+, Network+, Security+, or ISC2 CC.',
+    '<b>Apply for internships and scholarships early:</b> Look at SFS, DoD CSA, CAE programs, and campus SOC/help-desk student jobs.'
+  ],
+  adult: [
+    '<b>Map your past experience first:</b> Teaching, compliance, customer support, project management, and law transfer directly into cyber roles.',
+    '<b>Aim for the realistic first job:</b> Review the “First job toward it” line on your top matches rather than jumping straight to mid-career titles.',
+    '<b>Run a focused 90-day skill sprint:</b> Pair one free hands-on lab path with one recognized starter credential.',
+    '<b>Talk to two people in the role:</b> Ask what their day looks like and what they look for when hiring career changers.'
+  ]
+};
+
+const FILTERS = [
+  ['all',     'All roles'],
+  ['entry',   'Entry-level'],
+  ['nocode',  'Low / no coding'],
+  ['nice',    'Civilian (NICE)'],
+  ['dcwf',    'Defense (DCWF 8140)']
+];
+
+let S = load(), TAB = 'top', FILTER = 'all', OPEN = null;
+
+function fresh() {
+  return {track:null, mode:null, style:Array(D.styles.length).fill(null), act:{}, page:0, step:'start'};
+}
+function load() {
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY));
+    if (o && o.a) {
+      const s = Object.assign(fresh(), o.a);
+      if (!Array.isArray(s.style) || s.style.length !== D.styles.length) s.style = Array(D.styles.length).fill(null);
+      if (!s.act || typeof s.act !== 'object') s.act = {};
+      return s;
+    }
+  } catch(e) {}
+  return fresh();
+}
+function save() {
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+    o.a = S;
+    if (done()) o.results = resultsObj();
+    localStorage.setItem(KEY, JSON.stringify(o));
+  } catch(e) {}
+}
+
+const perPage = () => S.mode === 'full' ? 8 : 6;
+const acts = () => D.activities.map((a,i) => ({...a, i})).filter(a => S.mode === 'full' || a.q);
+const styleDone = () => S.style.every(v => v !== null);
+const actsDone = () => Boolean(S.mode) && acts().every(a => S.act[a.i] !== undefined);
+const done = () => Boolean(S.track && S.mode && styleDone() && actsDone());
+
+function can(k) {
+  if (k === 'start') return true;
+  if (!S.track || !S.mode) return false;
+  if (k === 'style') return true;
+  if (k === 'acts') return styleDone();
+  return done();
+}
+
+function lvlText(r) { return D.levels[String(r.lvl)] || 'Varies'; }
+
+/* ---------- Improved Confidence-Weighted Scoring ---------- */
+function profileDiagnostics() {
+  const L = acts().filter(a => S.act[a.i] !== undefined);
+  const vals = L.map(a => S.act[a.i]);
+  const n = vals.length;
+  const meanRaw = n ? vals.reduce((s,v) => s + v, 0) / n : 0;
+  const variance = n ? vals.reduce((s,v) => s + Math.pow(v - meanRaw, 2), 0) / n : 0;
+  const std = Math.sqrt(variance);
+  const activeAxes = S.style.filter(v => v !== null && v !== 0).length;
+
+  const notes = [];
+  if (activeAxes <= 1) {
+    notes.push('Most work-style sliders were left neutral, so rankings rely mainly on your task ratings.');
+  }
+  if (n >= 10 && std < 0.55) {
+    notes.push('Your ratings are closely clustered (low spread). Focus on relative rank order rather than the exact percentage.');
+  } else if (n >= 10 && meanRaw < 0.75) {
+    notes.push('You rated most tasks cautiously (“Not for me” or “Maybe”). Percentages are lower overall, so your top ranks still show what stood out most.');
+  } else if (n >= 10 && meanRaw > 2.35) {
+    notes.push('You rated many tasks very highly. Focus on the top 3 order and coding/entry filters to narrow down your best starting point.');
+  }
+  return {meanRaw, meanNorm: meanRaw / 3, std, activeAxes, notes};
+}
+
+function score() {
+  const L = acts().filter(a => S.act[a.i] !== undefined);
+  const diag = profileDiagnostics();
+  const mu = diag.meanNorm;
+  // Confidence-weighted work-style contribution: 0% if all sliders are neutral, up to 25% if all 5 express a preference
+  const styleWeight = 0.25 * (diag.activeAxes / D.styles.length);
+  const interestWeight = 1 - styleWeight;
+
+  return D.roles.map(r => {
+    const mine = L.filter(a => a.r.includes(r.id));
+    const interest = (mine.reduce((s,a) => s + S.act[a.i] / 3, 0) + SHRINK * mu) / (mine.length + SHRINK);
+
+    let styleScore = 0.5;
+    if (diag.activeAxes > 0) {
+      // Compare only across axes where the student expressed a non-neutral preference
+      let sum = 0, cnt = 0;
+      r.style.forEach((rv, i) => {
+        const sv = S.style[i];
+        if (sv !== null && sv !== 0) {
+          sum += 1 - Math.abs(rv - sv) / 4;
+          cnt++;
+        }
+      });
+      styleScore = cnt ? sum / cnt : 0.5;
+    }
+
+    const fit = interestWeight * interest + styleWeight * styleScore;
+    const loved = mine
+      .filter(a => S.act[a.i] >= 2)
+      .sort((a,b) => S.act[b.i] - S.act[a.i])
+      .map(a => a.t);
+
+    const alignedStyles = [];
+    D.styles.forEach((st, i) => {
+      const sv = S.style[i];
+      if (sv !== null && sv !== 0 && Math.abs(sv - r.style[i]) <= 1) {
+        alignedStyles.push(sv < 0 ? st.l.split(':')[0] : st.r.split(':')[0]);
+      }
+    });
+
+    return {r, fit, interest, styleScore, loved, alignedStyles, band: band(fit), diag, count: mine.length};
+  }).sort((a,b) => b.fit - a.fit || a.r.lvl - b.r.lvl || a.r.name.localeCompare(b.r.name));
+}
+
+function band(f) { return f >= 0.72 ? 'Strong fit' : f >= 0.55 ? 'Good fit' : 'Worth exploring'; }
+function bandCls(b) { return b === 'Strong fit' ? 'band-S' : b === 'Good fit' ? 'band-G' : 'band-W'; }
+
+function cats(res) {
+  const by = {};
+  res.forEach(x => (by[x.r.cat] ||= []).push(x.interest));
+  return Object.entries(by)
+    .map(([k,v]) => ({k, name: D.categories[k] || k, v: v.reduce((a,b) => a+b, 0) / v.length}))
+    .sort((a,b) => b.v - a.v);
+}
+
+function computeRiasec(res) {
+  const totals = {R:0, I:0, A:0, S:0, E:0, C:0};
+  const weights = {R:0, I:0, A:0, S:0, E:0, C:0};
+  res.forEach(x => {
+    (x.r.riasec || []).forEach((code, idx) => {
+      const w = RIASEC_WEIGHTS[idx] || 0.25;
+      totals[code] += x.interest * w;
+      weights[code] += w;
+    });
+  });
+  const scores = RIASEC_ORDER.map(code => ({
+    code,
+    name: RIASEC_INFO[code][0],
+    desc: RIASEC_INFO[code][1],
+    val: weights[code] ? Math.round((totals[code] / weights[code]) * 100) : 0
+  }));
+  const top3 = [...scores].sort((a,b) => b.val - a.val).slice(0, 3);
+  return {
+    scores,
+    top3,
+    hollandCode: top3.map(x => x.code).join('-')
+  };
+}
+
+function resultsObj() {
+  const res = score();
+  const ria = computeRiasec(res);
+  const diag = profileDiagnostics();
+  return {
+    format: 'ccaei-career-results',
+    version: 5,
+    date: new Date().toISOString(),
+    track: S.track,
+    mode: S.mode,
+    framework: D.niceVersion,
+    hollandCode: ria.hollandCode,
+    riasec: ria.scores.map(s => ({code:s.code, name:s.name, score:s.val})),
+    top: res.slice(0, 3).map(x => ({
+      id: x.r.id,
+      role: x.r.name,
+      band: x.band,
+      first: x.r.first,
+      nice: x.r.nice || 'DCWF',
+      dcwfElement: x.r.dcwfElement,
+      coding: x.r.coding,
+      riasec: (x.r.riasec || []).join(''),
+      fit: Math.round(x.fit * 100)
+    })),
+    next: res.slice(3, 8).map(x => ({id:x.r.id, role:x.r.name, band:x.band})),
+    areas: cats(res).map(c => ({area:c.name, interest:Math.round(c.v * 100)})),
+    workStyle: D.styles.map((s,i) => ({question:s.q, left:s.l, right:s.r, answer:S.style[i]})),
+    profileNote: diag.notes.join(' ')
+  };
+}
+
+function filterResults(res) {
+  if (FILTER === 'entry') return res.filter(x => x.r.lvl === 1);
+  if (FILTER === 'nocode') return res.filter(x => x.r.coding === 'None / minimal');
+  if (FILTER === 'nice') return res.filter(x => Boolean(x.r.nice));
+  if (FILTER === 'dcwf') return res.filter(x => (x.r.dcwf && x.r.dcwf.length > 0) || x.r.cat === 'DCWF');
+  return res;
+}
+
+/* ---------- SVG Helpers ---------- */
+function checkSvg() {
+  return '<svg class="mchk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+}
+
+function riasecRadarSvg(scores) {
+  const size = 280, cx = size / 2, cy = size / 2, R = 96;
+  const maxVal = Math.max(100, ...scores.map(s => s.val));
+  const minFloor = 0;
+  const angleFor = i => (-Math.PI / 2) + (i * 2 * Math.PI / 6);
+  const pt = (i, frac) => [cx + Math.cos(angleFor(i)) * R * frac, cy + Math.sin(angleFor(i)) * R * frac];
+
+  const rings = [0.25, 0.5, 0.75, 1].map(frac => {
+    const pts = scores.map((_, i) => pt(i, frac).map(n => n.toFixed(1)).join(',')).join(' ');
+    return `<polygon points="${pts}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+  }).join('');
+
+  const axes = scores.map((s, i) => {
+    const [x, y] = pt(i, 1);
+    const [lx, ly] = pt(i, 1.24);
+    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">${s.name}</text>
+      <text x="${lx.toFixed(1)}" y="${(ly + 10).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#64748b">${s.code} · ${s.val}</text>`;
+  }).join('');
+
+  const polyPts = scores.map((s, i) => {
+    const frac = Math.max(0.08, (s.val - minFloor) / (maxVal - minFloor));
+    return pt(i, frac).map(n => n.toFixed(1)).join(',');
+  }).join(' ');
+
+  const dots = scores.map((s, i) => {
+    const frac = Math.max(0.08, (s.val - minFloor) / (maxVal - minFloor));
+    const [x, y] = pt(i, frac);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#0369a1" stroke="#fff" stroke-width="1.5"/>`;
+  }).join('');
+
+  return `<svg viewBox="0 0 ${size} ${size}" width="280" height="280" role="img" aria-label="Holland Code RIASEC interest profile radar chart" style="max-width:100%;height:auto">
+    ${rings}${axes}
+    <polygon points="${polyPts}" fill="rgba(3,105,161,0.18)" stroke="#0369a1" stroke-width="2"/>
+    ${dots}
+  </svg>`;
+}
+
+/* ---------- Shell & Nav ---------- */
+function stepDone(k) {
+  if (k === 'start') return Boolean(S.track && S.mode);
+  if (k === 'style') return styleDone();
+  if (k === 'acts') return actsDone();
+  if (k === 'results') return S.step === 'results' && done();
+  return false;
+}
+
+function drawNav() {
+  const completed = STEPS.filter(s => stepDone(s.k)).length;
+  const pct = Math.round((completed / STEPS.length) * 100);
+  $('#nav-prog').innerHTML = `<div class="prog-top"><span>Progress</span><span class="mono">${completed} / ${STEPS.length}</span></div><div class="prog-track"><i style="width:${pct}%"></i></div>`;
+
+  $('#mods').innerHTML = STEPS.map(s => {
+    const ok = stepDone(s.k), cur = S.step === s.k;
+    return `<li><button type="button" class="mod ${cur ? 'cur' : ''}" data-go="${s.k}" ${can(s.k) ? '' : 'disabled'} ${cur ? 'aria-current="step"' : ''}>
+      <span class="mnum">${s.n}</span>
+      <span class="mlbl"><b>${s.t}</b><small>${s.c}</small></span>
+      ${ok ? checkSvg() : ''}
+    </button></li>`;
+  }).join('');
+
+  document.querySelectorAll('.topnav button[data-go]').forEach(btn => {
+    const k = btn.dataset.go;
+    btn.disabled = !can(k);
+    btn.classList.toggle('active', S.step === k);
+  });
+}
+
+function footerHtml() {
+  return `<footer class="site-foot">
+    <span>CCAEI Cybersecurity Career Interest Assessment · ${esc(D.niceVersion)} &amp; DoDM 8140.03 (DCWF) · Verified ${esc(D.verified)}</span>
+    <span class="site-foot-links">
+      <a href="./student_cybersecurity_explorer_2026.html">Student Explorer</a>
+      <a href="./toolkit_advisors_2026.html">Advisor Guide</a>
+    </span>
+  </footer>`;
+}
+
+/* ---------- Views ---------- */
+function vStart() {
+  const nq = D.activities.filter(a => a.q).length;
+  const ready = Boolean(S.track && S.mode);
+  return `
+    <div class="start-grid">
+      <section class="card start-hero">
+        <div class="eyebrow">CCAEI Career Suite · Tool 03</div>
+        <h1>Find the cybersecurity roles that match what you enjoy</h1>
+        <p class="lede">No prior cybersecurity experience required. Rate real job tasks and continuous work-style preferences to get ranked matches across <strong>${D.roles.length} verified roles</strong> tied to NIST NICE v2.2.0 and DoDM 8140.03 (DCWF).</p>
+
+        <span class="field-lbl">1. Who are you?</span>
+        <div class="choice-grid" role="radiogroup" aria-label="Select your pathway">
+          ${TRACKS.map(([k, lbl, sub]) => `
+            <button type="button" class="choice-btn" role="radio" aria-checked="${S.track === k}" data-track="${k}">
+              <b>${esc(lbl)}</b>
+              <span>${esc(sub)}</span>
+            </button>`).join('')}
+        </div>
+
+        <span class="field-lbl">2. Choose your assessment length</span>
+        <div class="choice-grid two" role="radiogroup" aria-label="Select version">
+          <button type="button" class="choice-btn" aria-pressed="${S.mode === 'quick'}" data-mode="quick">
+            <span class="mono">~5 MINUTES · ${nq} TASKS</span>
+            <b>Quick Check</b>
+            <span>5 work-style sliders + ${nq} balanced tasks (at least 2 per role). Best for a first advising session or class warm-up.</span>
+          </button>
+          <button type="button" class="choice-btn" aria-pressed="${S.mode === 'full'}" data-mode="full">
+            <span class="mono">~10 MINUTES · ${D.activities.length} TASKS</span>
+            <b>Full Assessment</b>
+            <span>5 work-style sliders + all ${D.activities.length} tasks (4+ per role). Sharper differentiation across specialized paths.</span>
+          </button>
+        </div>
+
+        <div class="pfoot" style="justify-content:space-between">
+          <span class="small">${ready ? 'Ready to begin — your progress auto-saves locally.' : 'Select who you are and an assessment length to start.'}</span>
+          <button type="button" class="btn primary" data-go="style" ${ready ? '' : 'disabled'}>Start Assessment →</button>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2 style="font-size:19px;font-weight:800;margin-bottom:14px">How it works</h2>
+        <ol class="how-list">
+          <li><span class="step-num">01</span><div><b>Work-style spectrums</b><span>5 continuous either-or sliders covering pace, focus, problem style, structure, and collaboration.</span></div></li>
+          <li><span class="step-num">02</span><div><b>Real task ratings</b><span>Rate how much you would enjoy tasks pulled directly from NICE v2.2.0 and DCWF roles—no skill test.</span></div></li>
+          <li><span class="step-num">03</span><div><b>Matches &amp; RIASEC profile</b><span>Compare top roles, coding level, DCWF 7-element mapping, first jobs, free “Try it” links, and a Holland Code chart.</span></div></li>
+        </ol>
+
+        <div class="science-box">
+          <h3>Why not a 4-letter personality quiz (MBTI)?</h3>
+          <p>Research shows binary personality types shift frequently between sittings and weakly predict job fit. This tool anchors on <strong>Holland Codes (RIASEC)</strong>—the same evidence-based model used by the U.S. O*NET Interest Profiler—paired with continuous work-style preferences rather than rigid labels.</p>
+        </div>
+
+        <div class="stat-strip">
+          <div><b>${D.roles.length}</b><span>Cyber roles mapped</span></div>
+          <div><b>${D.activities.length}</b><span>Balanced tasks</span></div>
+          <div><b>0</b><span>Data sent to servers</span></div>
+        </div>
+      </aside>
+    </div>
+    ${footerHtml()}`;
+}
+
+function vStyle() {
+  const answered = S.style.filter(v => v !== null).length;
+  const labels = ['Strongly left', 'Lean left', 'Neutral', 'Lean right', 'Strongly right'];
+  return `
+    <div class="step-head">
+      <div>
+        <div class="eyebrow">Step 02 of 04</div>
+        <h1>How do you prefer to work?</h1>
+        <p>Pick the point along each spectrum that fits you best. The center dot means both sides appeal equally; leaving most neutral shifts ranking weight onto your task ratings.</p>
+      </div>
+      <div class="prog-inline">
+        <span class="mono small">${answered} / ${D.styles.length}</span>
+        <div class="prog-bar" aria-hidden="true"><i style="width:${answered / D.styles.length * 100}%"></i></div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="style-list">
+        ${D.styles.map((s, i) => {
+          const cur = S.style[i];
+          return `
+            <div class="style-item">
+              <fieldset>
+                <legend>${i + 1}. ${esc(s.q)}</legend>
+                <div class="style-track">
+                  <span class="sl-side ${cur !== null && cur < 0 ? 'picked' : ''}">${esc(s.l)}</span>
+                  <span class="dots">
+                    ${[-2, -1, 0, 1, 2].map(v => {
+                      const sz = Math.abs(v) === 2 ? 'd2' : Math.abs(v) === 1 ? 'd1' : 'd0';
+                      const shortLbl = v === -2 ? 'Left' : v === 0 ? 'Mid' : v === 2 ? 'Right' : '';
+                      return `<label>
+                        <input type="radio" name="s${i}" value="${v}" ${cur === v ? 'checked' : ''}>
+                        <span class="dot ${sz}"></span>
+                        <span class="dot-lbl">${shortLbl}</span>
+                        <span class="vh">${labels[v + 2]}</span>
+                      </label>`;
+                    }).join('')}
+                  </span>
+                  <span class="sl-side right ${cur !== null && cur > 0 ? 'picked' : ''}">${esc(s.r)}</span>
+                </div>
+              </fieldset>
+            </div>`;
+        }).join('')}
+      </div>
+
+      <div class="pfoot">
+        <button type="button" class="btn" data-go="start">← Back</button>
+        <span class="pfoot-msg">${answered} of ${D.styles.length} work-style preferences selected</span>
+        <button type="button" class="btn primary" data-go="acts" ${styleDone() ? '' : 'disabled'}>Next: Rate Tasks →</button>
+      </div>
+    </section>
+    ${footerHtml()}`;
+}
+
+function vActs() {
+  const L = acts();
+  const per = perPage();
+  const pages = Math.ceil(L.length / per);
+  S.page = Math.max(0, Math.min(S.page, pages - 1));
+  const startIdx = S.page * per;
+  const chunk = L.slice(startIdx, startIdx + per);
+  const answered = L.filter(a => S.act[a.i] !== undefined).length;
+  const pageDone = chunk.every(a => S.act[a.i] !== undefined);
+  const last = S.page === pages - 1;
+
+  return `
+    <div class="step-head">
+      <div>
+        <div class="eyebrow">Step 03 of 04 · ${S.mode === 'full' ? 'Full Assessment' : 'Quick Check'}</div>
+        <h1>Would you enjoy doing this task?</h1>
+        <p>Don't worry about whether you already know how. Rate how interesting each activity sounds once you have learned the skill.</p>
+      </div>
+      <div class="prog-inline">
+        <span class="mono small">${answered} / ${L.length}</span>
+        <div class="prog-bar" aria-hidden="true"><i style="width:${answered / L.length * 100}%"></i></div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="act-list">
+        ${chunk.map((a, idx) => {
+          const rated = S.act[a.i] !== undefined;
+          return `
+            <div class="act-item ${rated ? 'rated' : ''}">
+              <fieldset>
+                <legend><span class="act-num">${String(startIdx + idx + 1).padStart(2, '0')}</span><span>${esc(a.t)}</span></legend>
+                <span class="scale">
+                  ${D.scale.map((lbl, v) => `
+                    <label>
+                      <input type="radio" name="a${a.i}" value="${v}" ${S.act[a.i] === v ? 'checked' : ''}>
+                      <span>${esc(lbl)}</span>
+                    </label>`).join('')}
+                </span>
+              </fieldset>
+            </div>`;
+        }).join('')}
+      </div>
+
+      <div class="pfoot">
+        <button type="button" class="btn" data-page="${S.page - 1}">← Back</button>
+        <span class="pfoot-msg">Page ${S.page + 1} of ${pages} · ${answered} of ${L.length} rated</span>
+        ${last
+          ? `<button type="button" class="btn primary" data-go="results" ${actsDone() ? '' : 'disabled'}>See My Matches →</button>`
+          : `<button type="button" class="btn primary" data-page="${S.page + 1}" ${pageDone ? '' : 'disabled'}>Next Page →</button>`}
+      </div>
+    </section>
+    ${footerHtml()}`;
+}
+
+function renderRoleCard(x, rank) {
+  const r = x.r;
+  const dcwfCode = r.dcwf && r.dcwf.length ? r.dcwf.map(d => d[0] + ' ' + d[1]).join('; ') : '—';
+  const catColor = CATT[r.cat] ? CATT[r.cat][0] : '#0369a1';
+  return `
+    <article class="rcard">
+      <div class="rcard-top">
+        <div>
+          <span class="rank-num" style="color:${catColor}">MATCH #${rank} · ${esc(CATT[r.cat] ? CATT[r.cat][2] : r.cat)}</span>
+          <h3>${esc(r.name)}</h3>
+          <div class="rcard-meta">
+            ${r.nice ? `NICE v2.2: ${esc(r.nice)} (${esc(r.niceName)})` : 'DoD Cyberspace Ops (DCWF)'}
+            · DCWF Element: ${esc(r.dcwfElement)} (${esc(dcwfCode)})
+            · RIASEC: ${esc((r.riasec || []).join('-'))}
+          </div>
+        </div>
+        <div class="fit-box">
+          <div class="fit-score">${Math.round(x.fit * 100)}%</div>
+          <span class="fit-band ${bandCls(x.band)}">${esc(x.band)}</span>
+        </div>
+      </div>
+
+      <p class="rcard-desc">${esc(r.desc)}</p>
+
+      <dl class="rcard-details">
+        <div><dt>First job toward it</dt><dd>${esc(r.first)}</dd></div>
+        <div><dt>Experience &amp; Coding</dt><dd>${esc(lvlText(r))} · ${esc(r.coding)}</dd></div>
+        <div><dt>Common certifications</dt><dd>${r.certs.map(esc).join(', ')}</dd></div>
+      </dl>
+
+      <div class="why-box">
+        <h4>Why this matched you</h4>
+        <ul>
+          ${x.loved.length
+            ? `<li><strong>Enjoyed tasks:</strong> ${esc(x.loved.slice(0, 2).join(' · '))}</li>`
+            : `<li>Ranked near the top based on your overall pattern of ratings and work style.</li>`}
+          ${x.alignedStyles.length
+            ? `<li><strong>Aligned work style:</strong> ${esc(x.alignedStyles.slice(0, 3).join('; '))}</li>`
+            : ''}
+        </ul>
+      </div>
+
+      <div class="rcard-links">
+        ${r.try ? `<a href="${esc(r.try[0])}" target="_blank" rel="noopener noreferrer">Try it: ${esc(r.try[1])} ↗</a>` : ''}
+        ${(r.more || []).map(([url, lbl]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(lbl)} ↗</a>`).join('')}
+      </div>
+    </article>`;
+}
+
+function vResults() {
+  const res = score();
+  const diag = res[0].diag;
+  const ria = computeRiasec(res);
+  const filtered = filterResults(res);
+  const top3 = filtered.slice(0, 3);
+  const next5 = filtered.slice(3, 8);
+  const catScores = cats(res);
+  const topCat = catScores[0];
+  const trackLabel = TRACKS.find(t => t[0] === S.track)?.[1] || '';
+
+  let body = '';
+
+  if (TAB === 'top') {
+    body = `
+      <div class="filter-bar" role="group" aria-label="Filter role matches">
+        <span class="filter-lbl">Filter:</span>
+        ${FILTERS.map(([k, lbl]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="${FILTER === k}">${esc(lbl)}</button>`).join('')}
+      </div>
+
+      ${diag.notes.length ? `<div class="notice-bar"><strong>Reading note:</strong> ${diag.notes.map(esc).join(' ')}</div>` : ''}
+
+      ${top3.length
+        ? `<div class="role-grid">${top3.map((x, i) => renderRoleCard(x, i + 1)).join('')}</div>`
+        : `<div class="card"><p class="small">No roles match this filter. Try “All roles”.</p></div>`}
+
+      ${next5.length ? `
+        <div class="more-list">
+          <h3>Also worth a look (#4–#${3 + next5.length} in current view)</h3>
+          ${next5.map((x, idx) => {
+            const isOpen = OPEN === x.r.id;
+            return `<div class="mrow">
+              <button type="button" class="mrow-btn" data-open="${x.r.id}" aria-expanded="${isOpen}">
+                <span class="mrow-left">
+                  <span class="mono">#${idx + 4}</span>
+                  <b>${esc(x.r.name)}</b>
+                  <span class="mono">${esc(x.r.nice || 'DCWF')} · ${esc(x.r.coding)}</span>
+                </span>
+                <span class="mono" style="font-weight:600;color:var(--ink)">${Math.round(x.fit * 100)}%</span>
+              </button>
+              ${isOpen ? `<div class="mrow-body">
+                <p>${esc(x.r.desc)}</p>
+                <p><strong>First job:</strong> ${esc(x.r.first)} · <strong>DCWF Element:</strong> ${esc(x.r.dcwfElement)} · <strong>Certs:</strong> ${x.r.certs.map(esc).join(', ')}</p>
+                ${x.r.try ? `<a href="${esc(x.r.try[0])}" target="_blank" rel="noopener noreferrer">Try it: ${esc(x.r.try[1])} ↗</a>` : ''}
+              </div>` : ''}
+            </div>`;
+          }).join('')}
+        </div>` : ''}`;
+  } else if (TAB === 'compare') {
+    const cmp = filtered.slice(0, 3);
+    body = cmp.length ? `
+      <p class="small" style="margin-bottom:14px">Compare your top 3 matches side by side. Change the filter inside “Top Matches” to compare entry-level or low-coding paths.</p>
+      <div class="table-wrap">
+        <table class="ctab">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              ${cmp.map((x, i) => `<th>#${i + 1} ${esc(x.r.name)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>Match Score</th>${cmp.map(x => `<td class="mono"><b>${Math.round(x.fit * 100)}%</b> (${esc(x.band)})</td>`).join('')}</tr>
+            <tr><th>NICE v2.2 Category</th>${cmp.map(x => `<td>${esc(CATT[x.r.cat] ? CATT[x.r.cat][2] : x.r.cat)}</td>`).join('')}</tr>
+            <tr><th>NICE Work Role</th>${cmp.map(x => `<td class="mono">${x.r.nice ? esc(x.r.nice + ' · ' + x.r.niceName) : 'DoD DCWF only'}</td>`).join('')}</tr>
+            <tr><th>DCWF 8140 Element</th>${cmp.map(x => `<td>${esc(x.r.dcwfElement)}${x.r.dcwf && x.r.dcwf.length ? `<div class="mono small">${esc(x.r.dcwf.map(d => d[0]).join(', '))}</div>` : ''}</td>`).join('')}</tr>
+            <tr><th>Holland Code</th>${cmp.map(x => `<td class="mono">${esc((x.r.riasec || []).join('-'))}</td>`).join('')}</tr>
+            <tr><th>Coding Level</th>${cmp.map(x => `<td>${esc(x.r.coding)}</td>`).join('')}</tr>
+            <tr><th>Experience Needed</th>${cmp.map(x => `<td>${esc(lvlText(x.r))}</td>`).join('')}</tr>
+            <tr><th>First Job Toward It</th>${cmp.map(x => `<td>${esc(x.r.first)}</td>`).join('')}</tr>
+            <tr><th>Starter Certs</th>${cmp.map(x => `<td>${x.r.certs.map(esc).join(', ')}</td>`).join('')}</tr>
+          </tbody>
+        </table>
+      </div>` : `<div class="card"><p class="small">Not enough roles match this filter.</p></div>`;
+  } else if (TAB === 'profile') {
+    body = `
+      <div class="profile-grid">
+        <section class="card">
+          <div class="eyebrow">Holland Code (RIASEC)</div>
+          <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">Your Interest Profile</h2>
+          <p class="small">Estimated from your ratings across real cybersecurity tasks.</p>
+          <div class="radar-wrap" style="margin-top:12px">
+            <div class="holland-code">${esc(ria.hollandCode)}</div>
+            ${riasecRadarSvg(ria.scores)}
+          </div>
+          <ul class="riasec-list">
+            ${ria.scores.map(s => `
+              <li>
+                <span><strong>${s.code}</strong> · ${esc(s.name)}</span>
+                <span class="meter"><i style="width:${s.val}%"></i></span>
+                <span class="mono" style="text-align:right;font-weight:600">${s.val}</span>
+              </li>`).join('')}
+          </ul>
+          <div class="science-box">
+            <h3>What your top 3 letters mean</h3>
+            <p>${ria.top3.map(s => `<strong>${s.name} (${s.code}):</strong> ${esc(s.desc)}`).join(' ')}</p>
+          </div>
+        </section>
+
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <section class="card">
+            <div class="eyebrow">NIST NICE v2.2.0 &amp; DCWF</div>
+            <h2 style="font-size:19px;font-weight:800">Interest by Category</h2>
+            <ul class="cat-bars">
+              ${catScores.map(c => {
+                const col = CATT[c.k] ? CATT[c.k][0] : '#0369a1';
+                const pct = Math.round(c.v * 100);
+                return `<li>
+                  <div class="cb-top">
+                    <span class="cb-name"><i class="cb-dot" style="background:${col}"></i>${esc(c.k)} · ${esc(c.name)}</span>
+                    <span class="mono" style="font-weight:600">${pct}%</span>
+                  </div>
+                  <span class="meter"><i style="width:${pct}%;background:${col}"></i></span>
+                </li>`;
+              }).join('')}
+            </ul>
+          </section>
+
+          <section class="card">
+            <div class="eyebrow">Continuous Preferences</div>
+            <h2 style="font-size:19px;font-weight:800">Your Work Style</h2>
+            <div class="ws-bars">
+              ${D.styles.map((s, i) => {
+                const v = S.style[i] ?? 0;
+                const leftPct = v < 0 ? 50 + (v / 2) * 50 : 50;
+                const widthPct = Math.abs(v / 2) * 50;
+                const label = v === 0 ? 'Balanced / neutral' : (Math.abs(v) === 2 ? 'Strong: ' : 'Lean: ') + (v < 0 ? s.l.split(':')[0] : s.r.split(':')[0]);
+                return `<div>
+                  <div class="ws-row-top"><span>${esc(s.l.split(':')[0])}</span><b>${esc(label)}</b><span>${esc(s.r.split(':')[0])}</span></div>
+                  <div class="ws-axis"><span class="ws-fill" style="left:${leftPct}%;width:${Math.max(widthPct, 2)}%"></span></div>
+                </div>`;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      </div>`;
+  } else {
+    body = `
+      <div class="next-grid">
+        <section class="card">
+          <div class="eyebrow">Pathway: ${esc(trackLabel)}</div>
+          <h2 style="font-size:20px;font-weight:800">Your Recommended Next Steps</h2>
+          <ol class="nx-list">${NEXT[S.track || 'hs'].map(t => `<li>${t}</li>`).join('')}</ol>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+            <a class="btn primary" href="./student_cybersecurity_explorer_2026.html">Build Your Plan in Student Explorer →</a>
+            <a class="btn" href="./toolkit_advisors_2026.html">Open Advisor Guide</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="eyebrow">Advising Prep</div>
+          <h2 style="font-size:20px;font-weight:800">Questions to Bring to Your Advisor</h2>
+          <ul class="nx-list">
+            <li>Which of my top 3 matches surprised me—and what task made it rise?</li>
+            <li>What is the realistic first job toward my #1 match in our local area?</li>
+            <li>Does a low-coding or hands-on IT entry ramp fit me better right now?</li>
+            <li>Which class, certification, scholarship, or competition should I tackle next semester?</li>
+          </ul>
+          <p class="small" style="margin-top:16px">Use <strong>Save JSON</strong> to export your results file. The companion <strong>Advisor Guide</strong> reads this exact file format locally in the browser.</p>
+        </section>
+      </div>`;
+  }
+
+  return `
+    <div class="step-head">
+      <div>
+        <div class="eyebrow">Step 04 of 04 · ${esc(trackLabel)} · ${S.mode === 'full' ? 'Full Assessment' : 'Quick Check'}</div>
+        <h1>Your Cybersecurity Matches</h1>
+        <p>Saved locally in this browser. Share the JSON file with your advisor or print a crisp 1-page summary.</p>
+      </div>
+      <div class="step-actions">
+        <button type="button" class="btn sm" id="copy">Copy Summary</button>
+        <button type="button" class="btn sm" id="file">Save JSON</button>
+        <button type="button" class="btn sm primary" id="print">Print Report</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><span>#1 Match</span><b style="font-size:17px">${esc(res[0].r.name)}</b><small class="mono">${Math.round(res[0].fit * 100)}% · ${esc(res[0].band)}</small></div>
+      <div class="kpi"><span>Holland Code</span><b class="mono">${esc(ria.hollandCode)}</b><small>${esc(ria.top3.map(s => s.name).join(' · '))}</small></div>
+      <div class="kpi"><span>Strongest Area</span><b style="font-size:17px">${esc(topCat.k)} · ${esc(topCat.name)}</b><small class="mono">${Math.round(topCat.v * 100)}% task interest</small></div>
+      <div class="kpi"><span>Active Style Axes</span><b class="mono">${diag.activeAxes} / ${D.styles.length}</b><small>${diag.activeAxes <= 1 ? 'Weighted mostly to tasks' : 'Balanced tasks + style'}</small></div>
+    </div>
+
+    <div class="tabs-row">
+      <div class="tabs" role="tablist" aria-label="Results views">
+        <button type="button" role="tab" id="t-top" data-tab="top" aria-selected="${TAB === 'top'}">Top Matches</button>
+        <button type="button" role="tab" id="t-compare" data-tab="compare" aria-selected="${TAB === 'compare'}">Compare Top 3</button>
+        <button type="button" role="tab" id="t-profile" data-tab="profile" aria-selected="${TAB === 'profile'}">Interest &amp; RIASEC</button>
+        <button type="button" role="tab" id="t-next" data-tab="next" aria-selected="${TAB === 'next'}">Next Steps</button>
+      </div>
+      <button type="button" class="linkbtn" data-go="acts">Revise task ratings</button>
+    </div>
+
+    ${body}
+    ${footerHtml()}`;
+}
+
+/* ---------- Print Report & Summary ---------- */
+function reportHtml() {
+  const res = score(), ria = computeRiasec(res), r = resultsObj();
+  const trackLabel = TRACKS.find(t => t[0] === S.track)?.[1] || '';
+  return `<div class="rep">
+    <div class="rep-head">
+      <div>
+        <h1>Cybersecurity Career Interest Assessment</h1>
+        <p class="small">${new Date().toLocaleDateString()} · ${esc(trackLabel)} · ${S.mode === 'full' ? 'Full Assessment' : 'Quick Check'}</p>
+      </div>
+      <div style="text-align:right">
+        <strong style="font-family:var(--mono);font-size:14pt;color:#0369a1">${esc(ria.hollandCode)}</strong><br>
+        <span class="small">Holland Code (RIASEC)</span>
+      </div>
+    </div>
+    <h2>Top 3 Role Matches</h2>
+    ${res.slice(0, 3).map((x, i) => `
+      <div class="rp">
+        <b>${i + 1}. ${esc(x.r.name)}</b> — ${Math.round(x.fit * 100)}% (${esc(x.band)})<br>
+        ${esc(x.r.desc)}<br>
+        <b>First job toward it:</b> ${esc(x.r.first)} · <b>Experience:</b> ${esc(lvlText(x.r))} · <b>Coding:</b> ${esc(x.r.coding)}<br>
+        <b>NICE v2.2:</b> ${esc(x.r.nice ? x.r.nice + ' ' + x.r.niceName : 'DoD DCWF')} · <b>DCWF 8140 Element:</b> ${esc(x.r.dcwfElement)}<br>
+        <b>Certifications:</b> ${x.r.certs.map(esc).join(', ')}
+      </div>`).join('')}
+    <h2>Also Worth Exploring</h2>
+    <p>${res.slice(3, 8).map(x => `${esc(x.r.name)} (${Math.round(x.fit * 100)}%)`).join(' · ')}</p>
+    <h2>Interest by NICE v2.2 Category</h2>
+    <p>${r.areas.map(a => `${esc(a.area)}: ${a.interest}%`).join(' · ')}</p>
+    <h2>Next Steps</h2>
+    <ol>${NEXT[S.track || 'hs'].map(t => `<li>${t}</li>`).join('')}</ol>
+    <p class="small" style="margin-top:12px">Interest inventory, not an aptitude test. Roles aligned to ${esc(D.niceVersion)} and DoDM 8140.03 (DCWF).</p>
+  </div>`;
+}
+
+function summaryText() {
+  const res = score(), ria = computeRiasec(res);
+  return [
+    `CCAEI Cybersecurity Career Interest Assessment (${S.mode}), ${new Date().toLocaleDateString()}`,
+    `Holland Code (RIASEC): ${ria.hollandCode} (${ria.top3.map(s => s.name).join(', ')})`,
+    '',
+    'Top 3 Matches:',
+    ...res.slice(0, 3).map((x, i) => `${i + 1}. ${x.r.name} — ${Math.round(x.fit * 100)}% (${x.band}). First job: ${x.r.first}. Coding: ${x.r.coding}.`),
+    '',
+    'Also worth a look: ' + res.slice(3, 8).map(x => x.r.name).join(', '),
+    'Strongest areas: ' + cats(res).slice(0, 2).map(c => `${c.k} (${c.name})`).join(', ')
+  ].join('\n');
+}
+
+/* ---------- Helpers ---------- */
+function toast(msg) {
+  const e = $('#toast');
+  e.textContent = msg;
+  e.classList.add('on');
+  setTimeout(() => e.classList.remove('on'), 2200);
+}
+
+function downloadFile(name, body, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([body], {type}));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+function doPrint() {
+  $('#printarea').innerHTML = reportHtml();
+  try { window.print(); } catch(e) { toast('Print blocked by browser preview.'); }
+}
+
+function render(scrollTop) {
+  drawNav();
+  $('#main').innerHTML = {start: vStart, style: vStyle, acts: vActs, results: vResults}[S.step]();
+  if (scrollTop) window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function go(k) {
+  if (!can(k)) return;
+  document.body.classList.remove('nav-open');
+  S.step = k;
+  if (k === 'results') TAB = 'top';
+  save();
+  render(true);
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', e => {
+  const mob = e.target.closest('#mob-toggle');
+  if (mob) { document.body.classList.toggle('nav-open'); return; }
+  if (e.target.id === 'mob-scrim') { document.body.classList.remove('nav-open'); return; }
+
+  const b = e.target.closest('button');
+  if (!b) return;
+
+  if (b.dataset.track) { S.track = b.dataset.track; save(); render(false); }
+  else if (b.dataset.mode) { S.mode = b.dataset.mode; S.page = 0; save(); render(false); }
+  else if (b.dataset.go) go(b.dataset.go);
+  else if (b.dataset.page !== undefined) {
+    const p = +b.dataset.page;
+    if (p < 0) go('style');
+    else { S.page = p; save(); render(true); }
+  }
+  else if (b.dataset.tab) { TAB = b.dataset.tab; render(false); const el = $('#t-' + TAB); if (el) el.focus(); }
+  else if (b.dataset.filter) { FILTER = b.dataset.filter; OPEN = null; render(false); }
+  else if (b.dataset.open) { OPEN = OPEN === b.dataset.open ? null : b.dataset.open; render(false); }
+  else if (b.id === 'print') doPrint();
+  else if (b.id === 'file') {
+    downloadFile('career-results.json', JSON.stringify(resultsObj(), null, 2), 'application/json');
+    toast('Saved career-results.json');
+  }
+  else if (b.id === 'copy') {
+    navigator.clipboard.writeText(summaryText())
+      .then(() => toast('Summary copied to clipboard'))
+      .catch(() => toast('Copy unavailable — use Print or Save JSON.'));
+  }
+  else if (b.id === 'resetAll') {
+    S = fresh();
+    TAB = 'top';
+    FILTER = 'all';
+    OPEN = null;
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || '{}');
+      delete o.a;
+      delete o.results;
+      localStorage.setItem(KEY, JSON.stringify(o));
+    } catch(err) {}
+    document.body.classList.remove('nav-open');
+    render(true);
+    toast('Assessment reset');
+  }
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.type !== 'radio') return;
+  if (t.name[0] === 's') S.style[+t.name.slice(1)] = +t.value;
+  else if (t.name[0] === 'a') S.act[+t.name.slice(1)] = +t.value;
+  save();
+  const id = t.name, val = t.value;
+  const scrollY = window.scrollY;
+  render(false);
+  window.scrollTo(0, scrollY);
+  const el = document.querySelector(`input[name="${id}"][value="${val}"]`);
+  if (el) el.focus({preventScroll: true});
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.body.classList.remove('nav-open');
+  const t = e.target;
+  if (t && t.getAttribute && t.getAttribute('role') === 'tab') {
+    const list = [...document.querySelectorAll('[role=tab]')];
+    const i = list.indexOf(t);
+    const n = e.key === 'ArrowRight' ? (i + 1) % list.length : e.key === 'ArrowLeft' ? (i - 1 + list.length) % list.length : -1;
+    if (n >= 0) { e.preventDefault(); list[n].click(); }
+  }
+});
+
+if (S.step !== 'start' && !can(S.step)) S.step = 'start';
+render(false);
+window.__ca = { get S(){ return S; }, score, resultsObj, computeRiasec, set S(v){ S = v; } };
+  </script>
+</body>
+</html>
