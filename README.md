@@ -17,7 +17,6 @@ A career interest assessment, a career explorer for students and career changers
 - [Cyber Career Explorer](https://jjirik77.github.io/ccaei/toolkit_student.html)
 - [Advisor Guide](https://jjirik77.github.io/ccaei/toolkit_advisors.html)
 
-Older page addresses (toolkit.html, toolkit_1.html, assess_1.html) redirect to the new pages.
 
 ## How to use
 
