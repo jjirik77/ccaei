@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Art and Design Pathway Planner</title>
+<meta name="claude:search" content="An interactive academic and career planner for Moraine Valley Community College art and design students. Students pick industries, choose creative careers, choose a track (Digital Art/Design, A.F.A., A.A. for art education or art therapy, or career development), then plan classes, certifications, transfer, portfolio and internship, and print the plan for advising. Styled like a step-by-step pathway map with a dark progress rail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Next:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F5FB;--surface:#FFFFFF;--surface-2:#EEEAF6;--ink:#1D1630;--ink-2:#544B6B;--line:#DAD3E8;--ctl:#81779A;
+  --navy:#5B2BC4;--green:#0B7A55;--green-b:#12A672;--on:#FFFFFF;--amber:#9A4E00;--violet:#B8246E;--red:#C62B3A;--teal:#0F7C8A;--rose:#C2255C;
+  --term-bg:#1C1430;--term-2:#281D44;--term-ink:#E6E0F5;
+  --shadow:0 1px 2px rgba(29,22,48,.06),0 8px 24px -12px rgba(29,22,48,.2);
+  --display:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#130F1F;--surface:#1D1730;--surface-2:#271F40;--ink:#ECE7F7;--ink-2:#ADA3C6;--line:#372D55;--ctl:#7F74A3;
+  --navy:#B39BFF;--green:#3BD79F;--green-b:#3BD79F;--amber:#F3B154;--violet:#FF8AC2;--red:#FF7A86;--teal:#62D3E0;--rose:#FF8AA8;--on:#130F1F;
+  --term-bg:#0D0918;--term-2:#18112B;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#130F1F;--surface:#1D1730;--surface-2:#271F40;--ink:#ECE7F7;--ink-2:#ADA3C6;--line:#372D55;--ctl:#7F74A3;
+  --navy:#B39BFF;--green:#3BD79F;--green-b:#3BD79F;--amber:#F3B154;--violet:#FF8AC2;--red:#FF7A86;--teal:#62D3E0;--rose:#FF8AA8;--on:#130F1F;
+  --term-bg:#0D0918;--term-2:#18112B;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+h1,h2,h3,h4,h5{font-family:var(--display);line-height:1.2;margin:0;letter-spacing:0}
+p{margin:0 0 1em}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.brand{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{display:flex;align-items:center}
+.brand-mark i{width:9px;height:9px;border-radius:50%;display:block;border:2px solid var(--surface)}
+.brand-mark i+i{margin-left:-2px}
+.brand-mark i:nth-child(1){background:var(--navy)}.brand-mark i:nth-child(2){background:var(--rose)}.brand-mark i:nth-child(3){background:var(--amber)}.brand-mark i:nth-child(4){background:var(--teal)}
+.meter{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2)}
+.meter-bar{width:150px;height:8px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+.meter-bar span{display:block;height:100%;width:0;background:var(--green);transition:width .5s ease}
+.theme-btn{display:flex;align-items:center;gap:8px;border:1px solid var(--ctl);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px}
+.theme-btn .knob{width:30px;height:18px;border-radius:9px;background:var(--surface-2);position:relative;border:1px solid var(--line)}
+.theme-btn .knob::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--amber);transition:transform .25s}
+[data-theme="dark"] .theme-btn .knob::after{transform:translateX(12px);background:var(--navy)}
+
+/* buttons */
+.btn{border:1px solid transparent;border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;background:var(--navy);color:var(--on);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;border-color:var(--ctl);color:var(--ink)}
+.btn.go{background:var(--green-b);color:#04261A}
+.btn.small{padding:6px 12px;font-size:13.5px;border-radius:8px}
+.btn:hover{filter:brightness(1.07)}
+
+/* hero */
+.hero{max-width:1240px;margin:0 auto;padding:52px 20px 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;line-height:1.12}
+.hero-sub{font-size:19px;color:var(--ink-2);max-width:34em;margin:20px 0 26px}
+.who{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;max-width:560px}
+.who h2{grid-column:1/-1;font-size:18px}
+.fld label,.fld .lbl{display:block;font-size:13.5px;font-weight:700;margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--ctl);background:var(--bg);border-radius:10px;padding:9px 11px;font-size:16px}
+.fld textarea{min-height:84px;resize:vertical}
+.fld.full{grid-column:1/-1}
+.who .hint{grid-column:1/-1;font-size:13.5px;color:var(--ink-2);margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+/* pathway rail */
+.rail{background:var(--term-bg);color:var(--term-ink);border-radius:20px;padding:22px 24px 18px;box-shadow:var(--shadow);position:relative}
+.rail h2{font-size:20px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rail h2 span{font:600 13px var(--body);color:#B3A8D1}
+.rail ol{list-style:none;margin:18px 0 6px;padding:0;position:relative}
+.rail ol::before{content:"";position:absolute;left:15px;top:14px;bottom:30px;width:4px;border-radius:2px;background:#33275A}
+.stop{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:0 0 14px;position:relative}
+.stop a{grid-column:2;color:inherit;text-decoration:none;display:block;border-radius:10px;padding:4px 10px 6px;margin:-4px -10px 0}
+.stop a:hover{background:var(--term-2)}
+.node{width:34px;height:34px;border-radius:50%;background:var(--term-bg);border:3px solid #7F74A3;display:grid;place-items:center;font:700 14px var(--mono);color:#E6E0F5;position:relative;z-index:1;transition:.35s}
+.stop.ok .node{border-color:#3BD79F;background:#3BD79F;color:#120B22}
+.stop.ok + .stop::before{content:"";position:absolute;left:15px;top:-14px;height:16px;width:4px;background:#3BD79F}
+.stop b{display:block;font:700 16px var(--display);color:#fff}
+.stop .sv{display:block;font-size:14px;color:#B3A8D1;line-height:1.45}
+.stop .sv em{font-style:normal;color:#ECE7F7}
+.stop.goal .node{border-radius:9px}
+.rail-foot{border-top:1px dashed #3A2F5E;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:#B3A8D1;flex-wrap:wrap}
+.rail-foot .btn.ghost{color:#ECE7F7;border-color:#7F74A3}
+.rail :focus-visible{outline-color:#D9CCFF}
+
+/* layout */
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);align-self:start}
+.side nav ol{list-style:none;margin:0;padding:0}
+.side a{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;text-decoration:none;color:var(--ink-2);font-size:15px}
+.side a .n{font:600 13px var(--mono);color:var(--sk)}
+.side a .c{font-size:13px;font-family:var(--mono)}
+.side a.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.side a.done .c{color:var(--green)}
+.side-note{margin-top:20px;font-size:13.5px;color:var(--ink-2);padding:12px;border-left:3px solid var(--line)}
+main{min-width:0}
+section.mod{padding:56px 0 8px;border-top:1px solid var(--line)}
+section.mod:first-child{border-top:0;padding-top:12px}
+.mod-head{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;margin-bottom:22px}
+.mod-num{font:800 60px/0.95 var(--display);color:var(--k)}
+.mod-head h2{font-size:clamp(30px,3.6vw,42px);font-weight:800}
+.mod-head p{color:var(--ink-2);margin:10px 0 0;max-width:42em}
+#industry{--k:var(--teal)}#roles{--k:var(--rose)}#track{--k:var(--navy)}#credentials{--k:var(--green)}#certs{--k:var(--violet)}#transfer{--k:var(--navy)}#portfolio{--k:var(--amber)}#internship{--k:var(--red)}#review{--k:var(--ink)}
+.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:4px 12px 12px 4px;padding:12px 18px;margin:0 0 20px;font-size:15.5px}
+.status b{font-family:var(--display);font-size:20px;color:var(--k)}
+.status .pill{margin-left:auto}
+.pill{font:700 12.5px var(--body);padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.pill.ok{background:var(--green-b);border-color:var(--green-b);color:#04261A}
+.callout{border-radius:12px;padding:14px 18px;background:var(--surface-2);margin:18px 0;max-width:46em;font-size:15.5px}
+.callout strong{color:var(--ink)}
+.block-h{font-size:22px;font-weight:800;margin:34px 0 12px}
+.block-h small{display:block;font:400 15px/1.5 var(--body);color:var(--ink-2);margin-top:6px;letter-spacing:0}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chipf{border:1px solid var(--ctl);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;min-height:36px}
+.chipf i{width:10px;height:10px;border-radius:3px;background:var(--tc,var(--ink-2))}
+.chipf[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search,.sel{border:1px solid var(--ctl);background:var(--surface);border-radius:999px;padding:7px 16px;font-size:16px;min-height:40px}
+.search{flex:1;min-width:200px}
+.sel{border-radius:10px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%}
+.frow .lab{font-weight:700;font-size:14.5px;margin-right:2px}
+.path-h{font-size:21px;font-weight:800;margin:26px 0 10px}
+.path-h small{display:block;font:400 14.5px/1.5 var(--body);color:var(--ink-2)}
+.path-h:first-child{margin-top:6px}
+.mv{font-size:15px;margin:0 0 12px;max-width:52em;border-left:3px solid var(--k);padding:2px 0 2px 12px}
+.filters{align-items:end}
+.fsel{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:0}
+.fsel label{font-weight:700;font-size:14px}
+.fsel .sel,.fsel .search{width:100%;min-width:0;border-radius:10px;padding:8px 12px;min-height:44px}
+.filters .chipf{min-height:40px}
+
+/* selectable cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:12px}
+.pick{position:relative;text-align:left;background:var(--surface);border:1.5px solid var(--ctl);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background .2s}
+.pick:hover{border-color:var(--k)}
+.pick[aria-pressed="true"]{border-color:var(--k);background:color-mix(in srgb,var(--k) 9%,var(--surface));box-shadow:inset 4px 0 0 var(--k)}
+.pick .tick{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:7px;border:2px solid var(--ctl);display:grid;place-items:center;font:700 13px var(--mono);color:transparent;background:var(--bg)}
+.pick[aria-pressed="true"] .tick{background:var(--k);border-color:var(--k);color:var(--on)}
+.pick .id{font:600 13px var(--body);color:var(--ink-2);display:flex;gap:6px;align-items:center;padding-right:30px}
+.pick .id i{width:10px;height:10px;border-radius:3px;background:var(--catc);flex:none}
+.pick h4{font-size:17px;padding-right:30px}
+.pick p{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.45}
+.pick .edu{font-size:13.5px;color:var(--ink)}
+.pick .il{font-size:13px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+.pick .il b{color:var(--ink)}
+.figs{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-size:13.5px;border-top:1px dashed var(--ctl);padding-top:7px;margin-top:2px;line-height:1.4}
+.figs span:nth-child(odd){color:var(--ink-2)}.src{color:var(--ink-2);font-size:13px}
+.pick .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.tagc{font:600 13px var(--body);padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.tagc.st{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ctl);background:transparent}
+.tagc.match{background:var(--k);color:var(--on)}
+
+/* track */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:10px}
+.works .opt{min-width:0}
+.pages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 24px;font-size:15.5px}
+.pages a{display:inline-block;padding:5px 0}
+.pick .big{font:800 30px/1 var(--display);color:var(--k);margin:2px 0}
+.pick .big small{display:block;font:400 14px/1.4 var(--body);color:var(--ink-2);margin-top:4px}
+.tracks .pick{padding:18px}
+.tracks .kind{font:700 12.5px var(--body);color:var(--k)}
+.cmp{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface);border:1px solid var(--line)}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+.cmp thead th{font-size:14px;color:var(--ink-2)}
+.pick dl{margin:0;display:grid;gap:4px;font-size:14.5px;line-height:1.45}.pick dt{font-weight:700;display:inline}.pick dd{margin:0;display:inline}
+.plinks{font-size:14.5px;margin:10px 0 0}
+
+/* credentials */
+.stack{display:flex;gap:6px;align-items:center;margin:16px 0 4px;font-size:14px;color:var(--ink-2);flex-wrap:wrap}
+.stack span{padding:4px 10px;border-radius:8px;background:var(--surface-2);font-weight:700;color:var(--ink)}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.plan.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.plan.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sem{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.sem-h{padding:12px 14px;background:var(--surface-2);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sem-h h4{font-size:16px}
+.sem-h span{font:600 12.5px var(--mono);color:var(--ink-2)}
+.course{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:start;padding:9px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35;cursor:pointer}
+.course input{margin-top:3px;accent-color:var(--green-b);width:16px;height:16px}
+.course .cc{font:600 13px var(--mono);color:var(--ink-2);display:block}
+.course .cr{font:600 13px var(--mono);color:var(--ink-2)}
+.course.done .ct{text-decoration:line-through;color:var(--ink-2)}
+.course .pre{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.course .bd{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.course .bd i{font:700 12px var(--mono);font-style:normal;padding:1px 6px;border-radius:5px;background:var(--surface-2);color:var(--ink-2)}
+.milestone{margin-top:auto;padding:10px 14px;border-top:2px dashed var(--green-b);background:var(--surface);font-size:14px;font-weight:700;color:var(--green)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--ink-2)}
+.prog-bars{display:grid;gap:8px;margin-top:14px;max-width:46em}
+.pbar{display:grid;grid-template-columns:minmax(0,260px) 1fr auto;gap:12px;align-items:center;font-size:14.5px}
+.pbar .tr{height:8px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+.pbar .tr span{display:block;height:100%;background:var(--green);transition:width .4s}
+.pbar .nums{font:600 12.5px var(--mono);color:var(--ink-2)}
+
+/* certs */
+.lvl-h{font:700 15px var(--body);color:var(--ink-2);margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.lvl-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.recs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.rec{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ctl);background:var(--surface);border-radius:999px;padding:6px 8px 6px 14px;font-weight:700;font-size:14.5px;min-height:40px}
+.rec .ct{font:700 13px var(--mono);background:var(--violet);color:var(--on);border-radius:999px;padding:2px 8px}
+.rec[aria-pressed="true"]{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 10%,var(--surface))}
+
+/* segmented choices */
+.choice{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.opt{border:1.5px solid var(--ctl);background:var(--surface);border-radius:12px;padding:12px 18px;font-weight:700;text-align:left;min-width:170px}
+.opt small{display:block;font-weight:400;font-size:13.5px;color:var(--ink-2)}
+.opt[aria-pressed="true"]{border-color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--surface));box-shadow:inset 0 -3px 0 var(--k)}
+.form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;max-width:46em;margin-bottom:18px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.duo .callout{margin:0;max-width:none}.labs{margin:0 0 16px}.labs p{margin:4px 0 0}.labs ul{margin:8px 0 6px;padding-left:20px}.labs li{margin:3px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.clash{border:2px solid var(--red);border-radius:12px;background:var(--surface);padding:12px 16px;margin:0 0 18px;max-width:46em;font-size:15.5px}
+.clash p{margin:0}.clash p+p{margin-top:10px}.clash b{color:var(--red)}.clash a{color:var(--navy);font-weight:700}
+select[aria-invalid="true"]{border:2px solid var(--red)!important}
+.pill.fix{background:var(--surface);border-color:var(--red);color:var(--red)}
+.saveset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.saveset>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.saveset h3{font:800 18px/1.25 var(--display);margin:0 0 4px}.saveset p{margin:0 0 12px;font-size:15px;color:var(--ink-2)}
+.saveset .actions{margin:0}.saveset .after{margin:12px 0 0;color:var(--ink)}
+.ck{display:flex;align-items:center;gap:8px;border:1px solid var(--ctl);background:var(--surface);border-radius:10px;padding:7px 12px;font-size:14.5px;cursor:pointer;min-height:40px}
+.ck input{accent-color:var(--k)}
+.ck:has(input:checked){border-color:var(--k)}
+
+/* transfer */
+.tg{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.tg span{font:700 13px var(--body);padding:2px 7px;border-radius:6px;background:var(--surface-2);color:var(--ink-2)}
+.tg .sD{background:color-mix(in srgb,#5B2BC4 18%,var(--surface));color:var(--ink)}
+.tg .sR{color:var(--ink);text-decoration:underline}
+.key{display:flex;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--ink-2);margin:8px 0 14px}
+
+/* review */
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.notes{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;max-width:50em}
+.notes li{border-left:4px solid var(--amber);background:var(--surface);padding:10px 14px;border-radius:4px 10px 10px 4px;font-size:15.5px}
+.notes li.good{border-left-color:var(--green-b)}
+.notes li.info{border-left-color:var(--navy)}
+.missing{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.missing a{font-size:14px;font-weight:700;background:var(--surface);border:1px dashed var(--red);color:var(--red);border-radius:999px;padding:4px 12px;text-decoration:none}
+.report{background:#fff;color:#1D1630;border:1px solid var(--line);border-radius:16px;padding:34px 38px;box-shadow:var(--shadow);font-size:15px;line-height:1.5}
+.report h3{font:800 30px/1.1 var(--display);margin:0 0 4px}
+.report h4{font:800 18px var(--display);margin:24px 0 8px;padding-bottom:4px;border-bottom:2px solid #5B2BC4;color:#5B2BC4}
+.report .sub{color:#544B6B;margin:0}
+.report table{border-collapse:collapse;width:100%;margin:4px 0}
+.report th,.report td{text-align:left;padding:6px 8px;border-bottom:1px solid #DAD3E8;vertical-align:top}
+.report th{font-size:12.5px;color:#544B6B}
+.report .none{color:#6B6183;font-style:italic}
+.report .kv{display:grid;grid-template-columns:200px 1fr;gap:4px 14px}
+.report .kv dt{font-weight:700;color:#544B6B}.report .kv dd{margin:0}
+.report .sig{display:grid;grid-template-columns:2fr 2fr 1fr;gap:24px;margin-top:40px}
+.report .sig div{border-top:1px solid #1D1630;padding-top:4px;font-size:13px;color:#544B6B}
+.report .rp-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.report .rp-terms h5{margin:0 0 4px;font:700 14px var(--body)}
+.report .disc{font-size:12.5px;color:#544B6B;margin-top:22px}
+.tbl{overflow-x:auto}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;transition:.35s;z-index:80;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.next-step{margin-top:26px;display:flex;justify-content:flex-end}
+footer{max-width:1240px;margin:0 auto;padding:30px 20px 50px;color:var(--ink-2);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0 0 .6em}
+
+@media (max-width:1140px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.plan,.plan.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:34px;gap:30px}
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{min-width:0;position:static;margin:0 -20px 10px;overflow-x:auto;border-bottom:1px solid var(--line)}
+  .side nav ol{display:flex;gap:4px;padding:8px 14px}
+  .side a{white-space:nowrap;grid-template-columns:auto auto auto}
+  .side-note{display:none}
+  .meter-bar{width:70px}.meter .pct-l{display:none}
+}
+@media (max-width:900px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.duo,.saveset{grid-template-columns:1fr}}
+@media (max-width:640px){.g3,.pages,.plan,.plan.n3,.plan.n2,.form2,.who{grid-template-columns:1fr}.mod-head{grid-template-columns:1fr;gap:6px}.mod-num{font-size:44px}.theme-btn{padding:6px 8px}.theme-btn .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.brand{font-size:16px;white-space:normal;line-height:1.1}.meter-bar,.meter .pct-l{display:none}.top-in{gap:10px}.report{padding:22px 18px}.report .kv{grid-template-columns:1fr}.report .rp-terms{grid-template-columns:1fr}.pbar{grid-template-columns:1fr auto}.pbar .tr{grid-column:1/-1;grid-row:2}}
+
+@media print{
+  @page{margin:.6in}
+  body{background:#fff}
+  body::before,.top,.hero,.side,.mod:not(#review),#review .mod-head,#review .saveset,#clash-review,#review .notes-wrap,#review .missing,#review .reset,footer,.toast{display:none!important}
+  .wrap{display:block;padding:0}
+  section.mod{border:0;padding:0}
+  .report{border:0;box-shadow:none;padding:0}
+  .report h4{break-after:avoid}
+  .report tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Art and Design Pathway Planner</a>
+    <div class="meter" aria-label="Plan progress"><span class="pct-l">Plan</span><div class="meter-bar"><span id="meterFill"></span></div><span id="meterPct">0%</span></div>
+    <button class="theme-btn" id="themeBtn"><span class="knob" aria-hidden="true"></span><span class="tl">Dark mode</span></button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div>
+    <h1>Plan the route from your first class to a creative career.</h1>
+    <p class="hero-sub">Start with the industries that interest you, then narrow to careers, a track, and the classes, portfolio, and experience that get you there. Bring the finished plan to your advising appointment at Moraine Valley.</p>
+    <div class="who" id="who">
+      <h2>About you</h2>
+      <div class="fld"><label for="stName">Your name</label><input id="stName" autocomplete="name"></div>
+      <div class="fld"><label for="stEmail">Email (optional)</label><input id="stEmail" type="email" autocomplete="email"></div>
+      <div class="fld"><label for="stStart">First semester in the program</label><select id="stStart"></select></div>
+      <div class="fld"><label for="stLoad">Enrollment</label><select id="stLoad"><option value="full">Full-time (12+ credits)</option><option value="part">Part-time (fewer than 12 credits)</option></select></div>
+      <p class="hint">Your answers save automatically in this browser. Nothing is sent anywhere.</p>
+    </div>
+    <div class="cta"><a class="btn" href="#industry">Start with industries</a><a class="btn ghost" href="#review">See my plan</a></div>
+  </div>
+  <div class="rail" aria-label="Your pathway so far">
+    <h2>Your pathway <span id="railName"></span></h2>
+    <ol id="railList"></ol>
+    <div class="rail-foot"><span id="railSaved">Not saved yet</span><a class="btn ghost small" href="#review">Review and print</a></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="side">
+    <nav aria-label="Planning steps"><ol id="sideNav"></ol></nav>
+    <p class="side-note">Start wide and narrow as you go. Industries point to careers, careers point to a track, and your track sets your classes.</p>
+  </aside>
+
+  <main>
+  <!-- 1 INDUSTRY -->
+  <section class="mod" id="industry">
+    <div class="mod-head"><div class="mod-num" aria-hidden="true">01</div><div><h2>Pick the industries</h2><p>Creative work happens almost everywhere. An industry is the kind of business or organization the work is for. Choose as many as you like. The next section shows careers that are common in them.</p></div></div>
+    <div class="status" id="indStatus"></div>
+    <div class="grid" id="indGrid"></div>
+    <div class="fld" id="indOtherBox" style="max-width:46em;margin-top:14px" hidden><label for="indOther">What other industry or interest do you have in mind? (optional)</label><input id="indOther"></div>
+    <h3 class="block-h" id="workH">How would you like to work?<small>The same career can look very different depending on who you work for. Choose any that appeal to you.</small></h3>
+    <div class="works" id="workGrid" role="group" aria-labelledby="workH"></div>
+    <div class="next-step"><a class="btn" href="#roles">Next: careers</a></div>
+  </section>
+
+  <!-- 2 ROLES -->
+  <section class="mod" id="roles">
+    <div class="mod-head"><div class="mod-num" aria-hidden="true">02</div><div><h2>Choose 3 to 8 careers</h2><p>Pick the work that sounds like something you’d enjoy. Careers are grouped into eight pathways, and some fit more than one.</p></div></div>
+    <div class="status" id="roleStatus"></div>
+    <div class="callout"><strong>Career stage and education are different things.</strong> “First job” means people often start there. It doesn’t mean the job is open to every degree, so check “Usual preparation” too. Stages are a general guide, not a rule.</div>
+    <div class="filters" id="roleFilters"></div>
+    <p class="plinks" id="roleCount" role="status"></p>
+    <div id="roleGrid"></div>
+    <div class="duo">
+    <div class="callout"><strong>About the pathway names:</strong> pathways and career fields are this planner’s own groups. The line under each pathway gives the official name from the National Career Clusters Framework, which schools and colleges share.</div>
+    <div class="callout"><strong>About the numbers:</strong> pay and job outlook are estimates for a whole occupation, not promises, and several careers here share one occupation’s figures. Entry-level pay is the average of the lowest-paid third of workers. Openings include replacing people who leave. “Not published” means the state or federal source gives no figure, and “not confirmed” means we couldn’t verify one. Checked December 27, 2026. Sources: Illinois Department of Employment Security (Illinois pay, 2025), Illinois workNet (Cook County pay), Projections Central through O*NET (Illinois outlook, rounded), and the U.S. Bureau of Labor Statistics (U.S. outlook).</div>
+    </div>
+    <div class="next-step"><a class="btn" href="#track">Next: choose your track</a></div>
+  </section>
+
+  <!-- 3 TRACK -->
+  <section class="mod" id="track">
+    <div class="mod-head"><div class="mod-num" aria-hidden="true">03</div><div><h2>Choose your track</h2><p>Pick the one that matches where you want to be after Moraine Valley. The three Digital Art/Design programs build on each other, so choose the highest one you plan to finish. You can change it later.</p></div></div>
+    <div class="status" id="trackStatus"></div>
+    <div class="clash" id="clash-track" hidden></div>
+    <div class="g3 tracks" id="trackGrid"></div>
+    <div class="callout" id="trackNote" hidden></div>
+    <h3 class="block-h">Other Moraine Valley programs<small>Add any you want to ask about. They will show on your printed plan. If one of these is your main plan, you can add it and skip the tracks above.</small></h3>
+    <div class="g3" id="progGrid"></div>
+    <h3 class="block-h">Not sure which design program fits?<small>Moraine Valley has three areas with “design” or “graphics” in the name. This is what each one teaches, from the 2026–2027 catalog.</small></h3>
+    <div class="tbl"><table class="cmp"><thead><tr><th scope="col">Area</th><th scope="col">What you spend your time on</th><th scope="col">Choose it if you want to</th></tr></thead><tbody>
+      <tr><th scope="row">Digital Art/Design</th><td>Studio design: drawing out ideas, type, color, layout, illustration, photography, printmaking, and critique</td><td>Design brands, publications, packaging, and interfaces</td></tr>
+      <tr><th scope="row">Computer Graphics Imagery</th><td>3D modeling, animation, visual effects, and a game engine</td><td>Make 3D animation, game art, or building and product images</td></tr>
+      <tr><th scope="row">Computer Information Systems certificates</th><td>Adobe software, web pages, video editing, and code</td><td>Learn specific software or build websites</td></tr>
+    </tbody></table></div>
+    <h3 class="block-h" id="pagesH">Explore the program pages</h3>
+    <ul class="pages" id="progLinks" aria-labelledby="pagesH"></ul>
+    <div class="next-step"><a class="btn" href="#credentials">Next: your classes</a></div>
+  </section>
+
+  <!-- 4 CREDENTIALS -->
+  <section class="mod" id="credentials">
+    <div class="mod-head"><div class="mod-num" aria-hidden="true">04</div><div><h2 id="credTitle">Your classes</h2><p id="credIntro">Your semester-by-semester plan appears below.</p></div></div>
+    <div class="status" id="credStatus"></div>
+    <p class="plinks" id="credLinks"></p>
+    <p class="stack" id="credStack"></p>
+    <h3 class="block-h" id="planH">Your classes by semester<small>Check off classes you’ve already passed. If your plan earns more than one credential, badges show which ones each class counts toward.</small></h3>
+    <div id="planBox"></div>
+    <div class="prog-bars" id="credBars"></div>
+    <div class="callout" id="regNote"><strong>Before you register:</strong> this is a suggested sequence built around the classes that usually run in only one term. The schedule can change with enrollment, so check the class search and confirm with your advisor each semester.<span id="partNote"></span></div>
+    <div class="next-step"><a class="btn" href="#certs">Next: certifications</a></div>
+  </section>
+
+  <!-- 5 CERTS -->
+  <section class="mod" id="certs">
+    <div class="mod-head"><div class="mod-num" aria-hidden="true">05</div><div><h2>Additional certifications and licenses</h2><p>A few creative careers ask for a certification or license. For most, a certification is a bonus that shows you know an industry tool. Each card says whether it is a certification exam, a course certificate, a safety card, or a license. Start with the recommendations for your careers.</p></div></div>
+    <div class="status" id="certStatus"></div>
+    <div class="clash" id="clash-certs" hidden></div>
+    <div class="callout"><strong>Good to know:</strong> Moraine Valley does not currently host Adobe certification exams on campus. Adobe exams are taken online or at a testing center through Certiport and usually cost about $150.</div>
+    <h3 class="block-h" style="margin-top:6px">Recommended for your careers<small>The number shows how many of your careers list it.</small></h3>
+    <div class="recs" id="certRecs"></div>
+    <div id="certGroups"></div>
+    <p class="plinks" id="certLinks"></p>
+    <div class="callout"><strong>Vinyl cutters, laser cutters, and studio art:</strong> we found no industry certification for Silhouette, Cricut, Glowforge, or xTool machines, or for painting, drawing, sculpture, ceramics, or printmaking. Bambu Lab’s online 3D printing courses give a certificate of completion, not a certification. For this work, finished pieces in your portfolio matter most. You can use cutters and 3D printers on campus in the <a href="https://mvcc-dad.weebly.com/facilities-equipment.html" target="_blank" rel="noopener">design lab</a>, if you’re in a design class, or in the library’s <a href="https://lib.morainevalley.edu/sms1/" target="_blank" rel="noopener">Student Maker Studio</a>, open to all students. Checked December 27, 2026.</div>
+    <label class="ck" style="margin-top:18px;max-width:max-content"><input type="checkbox" id="certNone">I’m not planning any certifications for now</label>
+    <div class="next-step"><a class="btn" href="#transfer">Next: 4-year degree</a></div>
+  </section>
+
+  <!-- 6 TRANSFER -->
+  <section class="mod" id="transfer">
+    <div class="mod-head"><div class="mod-num" aria-hidden="true">06</div><div><h2 id="trTitle">Will you continue to a 4-year degree?</h2><p id="trIntro">Many design careers ask for a bachelor’s degree. If you plan to transfer, choose the schools you’re considering.</p></div></div>
+    <div class="status" id="trStatus"></div>
+    <div class="clash" id="clash-transfer" hidden></div>
+    <div class="choice" id="trPlan" role="group" aria-label="Transfer plan"></div>
+    <div id="trMore">
+      <div class="form2">
+        <div class="fld"><label for="trLevel">Highest degree you’re aiming for</label><select id="trLevel"><option value="">Choose one</option><option>Bachelor of Fine Arts (B.F.A.)</option><option>Bachelor of Arts or Science (B.A. or B.S.)</option><option>Master’s degree (M.F.A., M.A. or M.Ed.)</option><option>Doctorate</option></select></div>
+        <div class="fld"><label for="trTiming">When you plan to start</label><select id="trTiming"><option value="">Choose one</option><option>Right after Moraine Valley</option><option>While working full-time</option><option>After a few years of work experience</option><option>Not sure yet</option></select></div>
+        <div class="fld full"><label for="trMajor">Intended major or program</label><input id="trMajor" placeholder="For example: Graphic Design, Studio Art, Animation, Art Education"></div>
+      </div>
+      <h3 class="block-h" style="margin-top:6px">Schools you’re considering<small>Choose as many as you like. Each card shows how the art classes in your plan transferred, from Moraine Valley’s art and design transfer guide.</small></h3>
+      <div class="key" id="tgKey"></div>
+      <div class="grid" id="schoolGrid"></div>
+      <div class="form2" style="margin-top:14px"><div class="fld full"><label for="trOther">Another school not listed</label><input id="trOther" placeholder="School name"></div></div>
+      <div class="callout"><strong>Transfer tip:</strong> the equivalencies shown were collected in summer 2021, and receiving schools decide what transfers. Check each school’s current transfer guide, get decisions in writing, and meet with your advisor and art faculty every semester.</div>
+    </div>
+    <div class="next-step"><a class="btn" href="#portfolio">Next: portfolio</a></div>
+  </section>
+
+  <!-- 7 PORTFOLIO -->
+  <section class="mod" id="portfolio">
+    <div class="mod-head"><div class="mod-num" aria-hidden="true">07</div><div><h2>Plan your portfolio</h2><p>In art and design, your portfolio does the talking. Employers hire from it, and most four-year art programs review it for admission and scholarships. Start collecting your best work now.</p></div></div>
+    <div class="status" id="pfStatus"></div>
+    <div class="clash" id="clash-portfolio" hidden></div>
+    <div class="callout" id="pfTrackNote"></div>
+    <h3 class="block-h" style="margin-top:6px">What is it for?</h3>
+    <div class="choice" id="pfPurpose" role="group" aria-label="Portfolio purpose"></div>
+    <div class="form2">
+      <div class="fld"><label for="pfPieces">How many pieces you’re aiming for</label><select id="pfPieces"><option value="">Choose one</option><option>10 to 12</option><option>12 to 15</option><option>15 to 20</option><option>More than 20</option></select></div>
+      <div class="fld"><label for="pfLink">Link to your portfolio, if you have one</label><input id="pfLink" placeholder="For example: a website or Behance page"></div>
+    </div>
+    <h3 class="block-h" id="pfFormatsH">Formats you’ll use</h3>
+    <div class="checks" id="pfFormats" role="group" aria-labelledby="pfFormatsH"></div>
+    <h3 class="block-h" id="pfMediumsH">Work you want to show<small>Include both course work and personal work.</small></h3>
+    <div class="checks" id="pfMediums" role="group" aria-labelledby="pfMediumsH"></div>
+    <h3 class="block-h" id="pfStepsH">Portfolio milestones you’ll plan for</h3>
+    <div class="checks" id="pfSteps" role="group" aria-labelledby="pfStepsH"></div>
+    <p class="plinks" style="max-width:46em">Need help with your résumé, cover letter, or interview skills? Visit the campus <a href="https://www.morainevalley.edu/student-resources/job-resource-center/" target="_blank" rel="noopener">Job Resource Center (JRC)</a> in Building S, Room S202.</p>
+    <h3 class="block-h"><label for="pfNotes">Notes for your advisor or faculty</label></h3>
+    <div class="fld" style="max-width:46em"><textarea id="pfNotes" placeholder="For example: I need help photographing my paintings."></textarea></div>
+    <div class="next-step"><a class="btn" href="#internship">Next: real-world experience</a></div>
+  </section>
+
+  <!-- 8 INTERNSHIP -->
+  <section class="mod" id="internship">
+    <div class="mod-head"><div class="mod-num" aria-hidden="true">08</div><div><h2 id="inTitle">Plan real-world experience</h2><p id="inIntro">An internship lets you work on real projects. It is often what turns a portfolio into a job offer.</p></div></div>
+    <div class="status" id="inStatus"></div>
+    <div class="choice" id="inPlan" role="group" aria-label="Internship plan"></div>
+    <div id="inMore">
+      <div class="form2">
+        <div class="fld"><label for="inTerm">Preferred semester</label><select id="inTerm"></select></div>
+        <div class="fld"><label for="inHours">Hours available each week</label><select id="inHours" aria-describedby="inHoursNote"></select></div>
+        <div class="fld"><label for="inMode">Work setting</label><select id="inMode"><option value="">Choose one</option><option>On-site</option><option>Hybrid</option><option>Remote</option><option>Freelance (approved by the internship coordinator)</option><option>Any</option></select></div>
+        <div class="fld"><label for="inDrive">How far can you travel?</label><select id="inDrive"><option value="">Choose one</option><option>Southwest suburbs only</option><option>Anywhere in the Chicago area</option><option>Remote only</option></select></div>
+      </div>
+      <div class="clash" id="clash-internship" hidden></div>
+      <p class="plinks" id="inHoursNote" style="max-width:46em;margin:-6px 0 0"><b>About hours:</b> ART-230 Digital Art/Design: Internship takes 150 hours in the semester, so plan on at least 10 hours a week. Students can’t work more than 20 hours a week.</p>
+      <h3 class="block-h" id="inSupportH">What support would help you prepare?<small>Select all that apply. (Optional)</small></h3>
+      <div class="checks" id="inSupport" role="group" aria-labelledby="inSupportH"></div>
+      <div class="fld" style="max-width:46em;margin-top:16px"><label for="inNotes">Anything your advisor should know</label><textarea id="inNotes" placeholder="For example: I work weekends, or I’m interested in a specific studio."></textarea></div>
+    </div>
+    <div class="next-step"><a class="btn" href="#review">Next: review and print</a></div>
+  </section>
+
+  <!-- 9 REVIEW -->
+  <section class="mod" id="review">
+    <div class="mod-head"><div class="mod-num" aria-hidden="true">09</div><div><h2>Review, save, and print</h2><p>This is the plan you’ll bring to advising. Print or download a copy to bring with you, and save it so you can keep working later.</p></div></div>
+    <div class="missing" id="missing"></div>
+    <div class="clash" id="clash-review" hidden></div>
+    <div class="saveset">
+      <div><h3>Print or share it</h3><p>Bring this copy to advising, or email it. It holds your whole plan, but you can’t change it.</p>
+        <div class="actions"><button class="btn" id="dlPdf" aria-describedby="pdfNote">Download PDF</button><button class="btn ghost" id="printBtn">Print</button><button class="btn ghost" id="dlHtml">Download as a web page</button></div>
+        <p class="after" id="pdfNote"><b>Downloading the PDF?</b> A PDF can’t be opened in this planner again. To change your plan later, also download the plan file.</p></div>
+      <div><h3>Keep working on it later</h3><p>Your answers stay in this browser. To use another computer or keep a backup, download the plan file, then open it here. It ends in .json, and only this planner can read it.</p>
+        <div class="actions"><button class="btn go" id="saveBtn">Save in this browser</button><button class="btn ghost" id="dlJson">Download plan file</button><button class="btn ghost" id="loadBtn">Open a plan file</button></div>
+        <input type="file" id="loadFile" accept=".json,application/json" hidden></div>
+    </div>
+    <div class="notes-wrap"><h3 class="block-h" style="margin-top:0">Advisor notes<small>Generated from your answers. Talk these through at your appointment.</small></h3><ul class="notes" id="notes"></ul></div>
+    <div class="report" id="report"></div>
+    <p class="reset" style="margin-top:28px"><button class="btn ghost small" id="resetAll">Start a new plan</button></p>
+  </section>
+  </main>
+</div>
+<footer>
+  <p>Art and Design Pathway Planner for the Moraine Valley Community College art and design programs. Course sequences follow the Moraine Valley Catalog 2026–2027 and are a planning aid; the official catalog and your advisor have the final word.</p>
+  <p>Official cluster and sub-cluster names come from the National Career Clusters Framework, Advance CTE. Pathway and field names are this planner’s own. Job figures were checked December 27, 2026; section 2 lists the sources. Transfer equivalencies: Moraine Valley Art and Design Transfer Guide, collected summer 2021.</p>
+</footer>
+<div class="sr" id="clashLive" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+/* ================= DATA (edit here) ================= */
+
+/* Career pathways. n is this planner's own label. cl and sub are the official cluster and sub-cluster names in the
+   National Career Clusters Framework (Advance CTE, 2024). mv = what Moraine Valley offers. */
+const AED='Arts, Entertainment, & Design';
+/* Where students can use equipment. The design lab is for students in a design class; the library's studio is for all students and staff. */
+const LABS=`<div class="duo labs"><div class="callout"><strong>Design lab: Digital Art/Design Studio, Room F216</strong><p>For students in a design class.</p><ul>
+<li><b>Computers and tablets:</b> Mac workstations, Wacom drawing tablets, iPads</li>
+<li><b>Photo and video:</b> digital cameras, photo booth, mobile video station</li>
+<li><b>Printing:</b> archival inkjet and color laser printers, scanner</li>
+<li><b>Cutting and pressing:</b> Glowforge laser cutter, vinyl cutters, heat press</li>
+<li><b>3D printing:</b> Bambu Lab 3D printer, in Room F252</li></ul><p><a href="https://mvcc-dad.weebly.com/facilities-equipment.html" target="_blank" rel="noopener">See all the design lab equipment</a></p></div>
+<div class="callout"><strong>Library: Student Maker Studio, Room L235</strong><p>For all students and staff, at any skill level. Machines and materials are free.</p><ul>
+<li><b>3D printing:</b> several 3D printers, one with multicolor printing</li>
+<li><b>Cutting:</b> Cricut cutter and laser cutter</li>
+<li><b>Printing:</b> sublimation printer, for fabric and blank items</li></ul><p><a href="https://lib.morainevalley.edu/sms1/" target="_blank" rel="noopener">See the Student Maker Studio page</a></p></div></div>`;
+const PATHS={
+ ED:{n:'Art Education',cl:'Education',sub:'Teaching, Training & Facilitation',mv:''},
+ TH:{n:'Art Therapy',cl:'Healthcare & Human Services',sub:'Behavioral & Mental Health',mv:''},
+ DD:{n:'Design & Digital Arts',cl:AED,sub:'Design & Digital Arts',mv:'Section 3 lists the design programs. For the technical side of product design and fabrication, the national framework has a separate Advanced Manufacturing cluster, and Moraine Valley has an <a href="https://www.morainevalley.edu/program/additive-manufacturing-specialist/" target="_blank" rel="noopener">Additive Manufacturing Specialist certificate</a> (9 credits).',labs:true},
+ FT:{n:'Fashion, Textiles & Interiors',cl:AED,sub:'Fashion & Interiors',mv:'There is no credit program in fashion or interiors. BUS-155 Display & Visual Merchandising is the closest credit class, and drawing, design, and digital illustration classes help you build a portfolio.'},
+ FA:{n:'Fine Arts',cl:AED,sub:'Fine Arts',mv:''},
+ LS:{n:'Lighting, Sound & Production Technology',cl:AED,sub:'Lighting & Sound Technology',mv:'There is no credit program in lighting or sound. THE-125 Stagecraft covers backstage work, and MUS-113 Music Technology I covers digital recording.'},
+ MP:{n:'Media Production & Broadcasting',cl:AED,sub:'Media Production & Broadcasting',mv:''},
+ TP:{n:'Theater & Performance Design',cl:AED,sub:'Performing Arts',mv:'Theater is a transfer major under the Associate in Arts. THE-125 Stagecraft teaches building scenery and props, scene painting, and backstage safety.'}};
+
+/* Career fields are this planner's own labels, not national names: n = name, c = swatch color, p = pathway */
+const CATS={
+ ED:{n:'Schools and colleges',c:'#5C940D',p:'ED'},CO:{n:'Museum and community education',c:'#2F855A',p:'ED'},IS:{n:'Instructional design',c:'#0E7490',p:'ED'},
+ AT:{n:'Art therapy',c:'#087F5B',p:'TH'},
+ GB:{n:'Graphic and brand design',c:'#D6336C',p:'DD'},UX:{n:'Digital, UX, and web',c:'#4263EB',p:'DD'},IL:{n:'Illustration and concept art',c:'#C2570C',p:'DD'},
+ TY:{n:'Type and lettering',c:'#6B7280',p:'DD'},IN:{n:'Information design',c:'#2B79C2',p:'DD'},PR:{n:'Print and sign production',c:'#A8620A',p:'DD'},
+ PD:{n:'Product design and digital fabrication',c:'#B7472A',p:'DD'},EX:{n:'Environmental and experiential design',c:'#3F7D58',p:'DD'},
+ AN:{n:'Animation and special effects',c:'#7950F2',p:'DD'},GA:{n:'Game design and CGI',c:'#0B7285',p:'DD'},PH:{n:'Photography',c:'#0C8599',p:'DD'},
+ FS:{n:'Fashion and apparel',c:'#C2417A',p:'FT'},TX:{n:'Textiles and surface design',c:'#9C4DCC',p:'FT'},IR:{n:'Interiors and display',c:'#8A6D3B',p:'FT'},
+ FA:{n:'Studio art and murals',c:'#E03131',p:'FA'},CR:{n:'Ceramics and material-based art',c:'#2B8A3E',p:'FA'},MU:{n:'Art history, museums, and cultural heritage',c:'#B4506E',p:'FA'},TA:{n:'Tattoo',c:'#AE3EC9',p:'FA'},
+ LI:{n:'Lighting and sound',c:'#B7791F',p:'LS'},AV:{n:'Live events and audiovisual',c:'#4C6EF5',p:'LS'},
+ VI:{n:'Photo and video production',c:'#C2410C',p:'MP'},ES:{n:'Editorial and visual storytelling',c:'#5F6FB2',p:'MP'},
+ SS:{n:'Sets, scenery, and props',c:'#7C6F2E',p:'TP'},TC:{n:'Costume and makeup',c:'#C0398B',p:'TP'}};
+
+/* Job figures by federal occupation code (SOC). Checked December 27, 2026. null = not published or not confirmed.
+   m,e = Illinois median and entry-level annual pay, 2025 (IDES). c = Cook County median (Illinois workNet).
+   g,o = Illinois change and yearly openings, 2024-34, rounded (Projections Central, on O*NET). u,uo = U.S. change and yearly openings, 2025-35 (BLS). */
+const FIG={
+ gd:{n:'Graphic designers',soc:'27-1024',m:64311,e:42333,c:69982,g:-2,o:640,u:-1.7,uo:16000},
+ ad:{n:'Art directors',soc:'27-1011',m:106449,e:74416,c:107317,g:0,o:530,u:4.2,uo:12200},
+ prepress:{n:'Prepress technicians',soc:'51-5111',m:50578,e:41537,c:50999,g:-23,o:110,u:-15.4,uo:2100},
+ layout:{n:'Desktop publishers',soc:'43-9031',m:62802,e:46976,c:70712,g:-5,o:20,u:-14,uo:300},
+ web:{n:'Web and digital interface designers',soc:'15-1255',m:88109,e:61731,c:99378,g:1,o:150,u:6,uo:8300},
+ webdev:{n:'Web developers',soc:'15-1254',m:87194,e:70284,c:101014,g:4,o:200,u:3.8,uo:5300},
+ anim:{n:'Special effects artists and animators',soc:'27-1014',m:83452,e:66655,c:88477,g:null,o:null,u:-0.3,uo:4200},
+ fine:{n:'Fine artists, including illustrators',soc:'27-1013',m:55357,e:41695,c:56529,g:null,o:null,u:-2.9,uo:2200},
+ craft:{n:'Craft artists',soc:'27-1012',m:44245,e:34006,c:null,g:null,o:null,u:2,uo:1000},
+ photo:{n:'Photographers',soc:'27-4021',m:37594,e:32772,c:37629,g:2,o:430,u:-0.7,uo:10700},
+ cam:{n:'Camera operators for TV, video, and film',soc:'27-4031',m:102974,e:55707,c:89800,g:-6,o:70,u:1.3,uo:2500},
+ edit:{n:'Film and video editors',soc:'27-4032',m:74488,e:53312,c:80403,g:-2,o:50,u:3.7,uo:3100},
+ jewel:{n:'Jewelers and metal workers',soc:'51-9071',m:56245,e:39419,c:56244,g:-7,o:150,u:-3,uo:3700},
+ hs:{n:'High school teachers, all subjects',soc:'25-2031',m:82229,e:57023,c:102894,g:2,o:3040,u:-0.2,uo:63500},
+ enrich:{n:'Self-enrichment teachers, all subjects',soc:'25-3021',m:45468,e:34633,c:48414,g:5,o:1980,u:3.5,uo:50000},
+ college:{n:'College art, drama, and music teachers',soc:'25-1121',m:64722,e:38467,c:64029,g:2,o:330,u:2.2,uo:8000},
+ curator:{n:'Curators',soc:'25-4012',m:64825,e:43155,c:64822,g:5,o:70,u:4.9,uo:1600},
+ museumtech:{n:'Museum technicians and conservators',soc:'25-4013',m:58308,e:42693,c:60578,g:4,o:70,u:3.6,uo:1600},
+ exhibit:{n:'Set and exhibit designers',soc:'27-1027',m:null,e:null,c:null,g:-5,o:50,u:1.4,uo:2200},
+ indus:{n:'Commercial and industrial designers',soc:'27-1021',m:null,e:null,c:null,g:0,o:20,u:2.4,uo:2800},
+ model:{n:'Metal and plastic model makers',soc:'51-4061',m:70462,e:43347,c:null,g:null,o:null,u:-17,uo:200},
+ press:{n:'Printing press operators',soc:'51-5112',m:47316,e:35236,c:47873,g:-15,o:830,u:-9,uo:12100},
+ fashion:{n:'Fashion designers',soc:'27-1022',m:null,e:null,c:null,g:null,o:null,gx:'Only about 40 jobs statewide, so growth figures are not reliable',u:0.1,uo:2500},
+ pattern:{n:'Fabric and apparel patternmakers',soc:'51-6092',m:null,e:null,c:null,g:null,o:null,u:-15,uo:200},
+ interior:{n:'Interior designers',soc:'27-1025',m:78426,e:51770,c:79026,g:2,o:280,u:2.7,uo:7700},
+ display:{n:'Merchandise displayers and window trimmers',soc:'27-1026',m:41397,e:36638,c:44975,g:-1,o:410,u:2.7,uo:17200},
+ light:{n:'Lighting technicians',soc:'27-4015',m:null,e:null,c:null,g:-6,o:20,u:-4.8,uo:600},
+ sound:{n:'Sound engineering technicians',soc:'27-4014',m:75177,e:36463,c:75181,g:-4,o:50,u:-3.1,uo:1000},
+ av:{n:'Audio and video technicians',soc:'27-4011',m:62440,e:38180,c:62012,g:2,o:190,u:3.9,uo:6600},
+ producer:{n:'Producers and directors',soc:'27-2012',m:83350,e:49745,c:86211,g:1,o:240,u:4,uo:12100},
+ news:{n:'News analysts, reporters, and journalists',soc:'27-3023',m:62286,e:40380,c:81806,g:-1,o:140,u:-5.9,uo:3400},
+ instr:{n:'Instructional coordinators',soc:'25-9031',m:78179,e:50248,c:78389,g:4,o:930,u:1.6,uo:23100},
+ wardrobe:{n:'Costume attendants',soc:'39-3092',m:50415,e:36779,c:50438,g:7,o:60,u:6,uo:1700},
+ makeup:{n:'Theatrical and performance makeup artists',soc:'39-5091',m:null,e:null,c:null,g:null,o:null,u:6,uo:600}};
+
+/* Career stage and usual preparation are separate on purpose: a first job can still ask for a bachelor's degree. */
+const STAGES={first:'First job',exp:'With experience',lead:'Leadership'};
+const PREPS={N:'No set degree',C:'Certificate or associate degree',B:'Bachelor’s degree',G:'Graduate degree',A:'Apprenticeship'};
+
+/* Careers: [id, field, name, description, stage, usual preparation, figures key, preparation note, certifications] */
+const ROLES=[
+ ['gd','GB','Graphic Designer','Designs logos, ads, packaging, and layouts for print and screen.','first','B','gd','A bachelor’s is typical. Some employers hire from a strong A.A.S. portfolio.',['ps','ai','id','vd']],
+ ['prod','GB','Production Artist','Prepares final files to spec, resizes campaigns, and checks type and color before release.','first','C','gd','Certificate or A.A.S. plus a portfolio.',['ps','ai','id']],
+ ['pre','PR','Prepress Technician','Checks files and makes proofs and plates before a job goes to press.','first','C','prepress','Certificate or formal training program.',['id','ps']],
+ ['pub','GB','Publication and Layout Designer','Lays out magazines, books, reports, and catalogs.','first','C','layout','Associate degree plus on-the-job training.',['id','ps']],
+ ['social','GB','Social Media and Marketing Designer','Makes posts, ads, and short videos for brands and organizations.','first','C','gd','Certificate or A.A.S. plus a portfolio. Larger employers may ask for a bachelor’s.',['ps','ai','pr','ae']],
+ ['brand','GB','Brand and Logo Designer','Creates logos and the brand systems that keep a company’s look consistent.','exp','B','gd','Bachelor’s or a strong freelance portfolio.',['ai','ps','vd']],
+ ['pack','GB','Packaging Designer','Designs the boxes, labels, and displays that sell products.','exp','B','gd','Bachelor’s is typical.',['ai','ps']],
+ ['ad','GB','Art Director','Leads the look of campaigns and publications and directs other designers.','lead','B','ad','Bachelor’s plus several years of design experience.',['vd']],
+ ['web','UX','Web Designer','Designs websites that look good and work on every screen.','first','B','web','Bachelor’s is typical, but some start with a certificate and real projects.',['dw','ps','gux']],
+ ['ui','UX','UI Designer','Designs the screens, buttons, and visual system of apps and sites.','first','B','web','Bachelor’s or a strong case-study portfolio.',['gux','ai','ps']],
+ ['ux','UX','UX Designer','Researches how people use a product and designs it to be easier to use.','exp','B','web','Bachelor’s or a strong case-study portfolio.',['gux']],
+ ['webdev','UX','Front-End Web Developer','Writes the code that turns a design into a working website.','first','B','webdev','Bachelor’s is typical, but some start with a certificate and a body of coded work.',[]],
+ ['illus','IL','Illustrator','Creates drawings for books, products, editorial, and advertising.','first','B','fine','Bachelor’s is common, but the portfolio decides.',['ai','ps']],
+ ['comic','IL','Comic and Graphic Novel Artist','Writes and draws comics, webcomics, and graphic novels.','first','N',null,'No set path. Drawing skill and a published body of work matter most.',['ps','ai']],
+ ['concept','IL','Concept Artist','Designs characters, worlds, and props for games, film, and animation.','exp','B','anim','Bachelor’s is typical, and strong drawing is essential.',['ps','maya']],
+ ['story','IL','Storyboard Artist','Draws shot-by-shot plans for films, ads, animation, and games.','exp','B','anim','Bachelor’s is typical.',['ps']],
+ ['sciill','IL','Medical and Scientific Illustrator','Illustrates anatomy, science, and medical procedures.','first','G','fine','Often a master’s in medical or scientific illustration.',['ps','ai']],
+ ['letter','TY','Lettering and Sign Artist','Hand-letters signs, windows, murals, and products.','first','N','gd','Portfolio and practice. Many are self-employed.',['ai']],
+ ['type','TY','Type and Font Designer','Designs typefaces and custom lettering for brands and publishers.','exp','B','gd','Graphic design background plus specialized type-design study.',['ai']],
+ ['anim2d','AN','2D Animator','Brings drawings and characters to life frame by frame.','first','B','anim','Bachelor’s is typical, along with a demo reel.',['an','ae']],
+ ['motion','AN','Motion Graphics Designer','Animates type and graphics for video, ads, and social media.','first','B','anim','Bachelor’s or a strong demo reel.',['ae','pr']],
+ ['vfx','AN','Visual Effects and Compositing Artist','Combines live footage and digital effects for film and TV.','exp','B','anim','Bachelor’s is typical.',['ae','maya']],
+ ['anim3d','GA','3D Modeler and Animator','Builds and animates 3D characters, objects, and scenes.','first','B','anim','Bachelor’s is typical, along with a demo reel.',['maya','max']],
+ ['gameart','GA','Game Artist','Creates characters, props, and textures for video games.','first','B','anim','Bachelor’s is typical, along with a game-art portfolio.',['unity','maya']],
+ ['envart','GA','Game Environment Artist','Builds the 3D worlds, buildings, and landscapes that players move through.','first','B','anim','Bachelor’s is typical, along with finished scenes in a game engine.',['maya','max','unity']],
+ ['gamedes','GA','Video Game Designer','Plans a game’s levels, rules, and player experience.','exp','B','web','Bachelor’s plus finished games or related experience.',['unity']],
+ ['archviz','GA','Architectural and Product Visualization Artist','Makes realistic 3D images and walkthroughs of buildings and products before they are built.','first','B','anim','Bachelor’s is typical. 3D software skill and a portfolio count.',['max','maya']],
+ ['portrait','PH','Portrait and Event Photographer','Photographs people, weddings, schools, and events.','first','N','photo','High school diploma plus training. Many are self-employed.',['cpp','ps']],
+ ['commph','PH','Commercial and Product Photographer','Shoots products, food, and spaces for brands and catalogs.','first','N','photo','A certificate or degree helps, but the portfolio decides.',['ps','cpp']],
+ ['retouch','PH','Photo Retoucher and Editor','Corrects, retouches, and prepares images for print and web.','first','C','photo','Certificate or A.A.S. plus a portfolio.',['ps']],
+ ['drone','PH','Drone and Aerial Photographer','Captures aerial photos and video for real estate, events, and media.','first','N','photo','FAA certification is required for commercial drone work.',['p107','ps']],
+ ['photoj','PH','Photojournalist','Tells news and feature stories with photographs.','first','B','photo','Bachelor’s in photojournalism or a related field is common.',['ps']],
+ ['videog','VI','Videographer and Camera Operator','Shoots video for events, businesses, film, and TV.','first','B','cam','Bachelor’s is typical, along with a reel.',['pr','p107']],
+ ['editor','VI','Video Editor','Cuts footage, sound, and graphics into finished videos.','first','B','edit','Bachelor’s is typical, along with a reel.',['pr','ae']],
+ ['creator','VI','Content Creator','Makes short-form video and posts for brands or your own channel.','first','N',null,'No set path. Most work is freelance.',['pr','ps']],
+ ['studio','FA','Mixed Media Artist','Combines painting, drawing, sculpture, found objects, or digital work in finished pieces.','first','B','fine','B.F.A. is common.',[]],
+ ['printm','FA','Printmaker','Makes limited-edition prints by hand, such as etchings, woodcuts, and screen prints.','first','N','fine','No set path. Studio printmaking experience matters most.',[]],
+ ['mural','FA','Muralist and Public Artist','Designs and paints large-scale public work for communities and businesses.','exp','B','fine','B.F.A. is common. Proposals and finished walls count.',[]],
+ ['tattoo','TA','Tattoo Artist','Designs and applies tattoos in a registered body art studio.','first','A',null,'Apprenticeship under a working artist. You must be 18 or older.',['bbp']],
+ ['potter','CR','Ceramic Artist and Potter','Makes functional and sculptural ceramics.','first','N','craft','Long-term practice. Studio courses help.',[]],
+ ['jewel','CR','Jewelry and Metals Artist','Designs and makes jewelry and small metal objects.','first','N','jewel','Long-term on-the-job training.',[]],
+ ['maker','CR','Craft Business Owner','Sells handmade work online, at markets, and by commission.','exp','N','craft','No set path. Business skills help.',['ps']],
+ ['prep','MU','Museum and Gallery Preparator','Installs exhibitions and handles, packs, and moves artwork.','first','B','museumtech','Bachelor’s is typical, and gallery experience helps.',[]],
+ ['conserv','MU','Conservator','Examines and restores artwork and artifacts.','first','G','museumtech','Master’s in conservation.',[]],
+ ['exhibit','EX','Exhibit Designer','Designs museum, trade-show, and retail displays.','exp','B','exhibit','Bachelor’s is typical.',['id','ai']],
+ ['curator','MU','Curator','Plans exhibitions and cares for a museum’s collection.','exp','G','curator','Master’s degree is typical.',[]],
+ ['k12','ED','K–12 Art Teacher','Teaches art in elementary, middle, or high school.','first','B','hs','Bachelor’s in art education plus an Illinois teaching license.',['pel']],
+ ['comm','CO','Community and Studio Art Instructor','Teaches classes at art centers, camps, and park districts.','first','N','enrich','Skill in your medium and teaching experience. Many instructors have a bachelor’s.',[]],
+ ['prof','ED','College Art Instructor','Teaches art and design at a college or university.','exp','G','college','M.F.A. is typical.',[]],
+ ['info','IN','Information Designer','Turns data and complex ideas into infographics, maps, and documents that everyone can read, including people who use screen readers.','exp','B',null,'Bachelor’s in design is typical.',['ai','id']],
+ ['sign','PR','Sign and Vinyl Graphics Maker','Cuts, prints, and installs signs, decals, and vehicle graphics.','first','N',null,'High school diploma plus on-the-job training is typical.',['ai','wrap']],
+ ['scrn','PR','Commercial Screen Printer','Runs screen presses that print shirts, posters, and packaging.','first','N','press','High school diploma plus on-the-job training is typical.',['ai','ps']],
+ ['indus','PD','Industrial and Product Designer','Designs the form and feel of everyday products, from furniture to toys to tools.','first','B','indus','Bachelor’s is typical, along with a portfolio of sketches, 3D models, and prototypes.',['fusion']],
+ ['proto','PD','Prototype Fabricator and Model Maker','Builds working models and prototypes by hand and with digital tools.','first','N','model','High school diploma plus shop training is common. Hands-on skill matters most.',['fusion','laser','osha']],
+ ['print3d','PD','3D Print Technician','Prepares files, runs 3D printers, and finishes printed parts.','first','C',null,'Associate degree is typical for this group of technicians.',['camf','fusion']],
+ ['wayf','EX','Wayfinding and Environmental Graphic Designer','Designs the signs, maps, and wall graphics that guide people through buildings, parks, and campuses.','exp','B','gd','Bachelor’s is typical, along with a portfolio.',['ai','id']],
+ ['fashion','FS','Fashion Designer','Designs clothing, shoes, and accessories.','first','B','fashion','Bachelor’s is typical, along with a portfolio. Many start as interns or design assistants.',['ai','ps']],
+ ['pattern','FS','Patternmaker and Apparel Technician','Turns fashion designs into patterns and samples that can be sewn.','first','N','pattern','Preparation varies from a high school diploma to a bachelor’s degree.',['ai']],
+ ['textile','TX','Textile and Surface Pattern Designer','Creates patterns and prints for fabric, wallpaper, paper goods, and products.','first','B',null,'Bachelor’s is typical, along with a portfolio of repeating patterns.',['ai','ps']],
+ ['interior','IR','Interior Designer','Plans indoor spaces that are safe, useful, and good to look at.','first','B','interior','Bachelor’s is typical. Some states limit who can use the title.',[]],
+ ['visualm','IR','Visual Merchandiser','Creates store windows and displays that draw shoppers in.','first','N','display','High school diploma plus on-the-job training is typical.',['ps','ai']],
+ ['painter','FA','Painter','Makes and sells paintings through shows, galleries, commissions, and online.','first','B','fine','B.F.A. is common.',[]],
+ ['sculpt','FA','Sculptor','Creates three-dimensional art in clay, metal, wood, stone, or mixed materials.','first','B','fine','B.F.A. is common.',[]],
+ ['certech','CR','Ceramic Studio Technician','Mixes clay and glazes, loads and fires kilns, and keeps a shared studio running safely.','first','N',null,'No set path. Studio and kiln experience matter most.',[]],
+ ['mused','MU','Museum Educator','Plans tours, workshops, and programs that help visitors connect with art and history.','first','G','curator','Many positions ask for a master’s. Smaller museums may hire with a bachelor’s.',[]],
+ ['arthist','MU','Art Historian','Researches, writes, and teaches about art and the people who made it.','exp','G',null,'Master’s or doctorate is typical.',[]],
+ ['artsadmin','MU','Arts Administrator','Runs the budgets, staff, events, and fundraising behind arts organizations.','exp','B',null,'Bachelor’s plus related experience is typical.',[]],
+ ['teachart','CO','Teaching Artist','A working artist who leads projects in schools, museums, and community programs.','first','N','fine','Skill in your medium plus teaching experience. Many have a bachelor’s.',[]],
+ ['outreach','CO','Community Arts Outreach Coordinator','Organizes art programs and partnerships for neighborhoods, parks, and nonprofits.','exp','B',null,'Bachelor’s plus related experience is typical.',[]],
+ ['instr','IS','Instructional Designer','Designs lessons, training, and digital learning materials.','exp','G','instr','Master’s plus experience is typical. Some employers hire with a bachelor’s.',['id','pr']],
+ ['light','LI','Lighting Technician','Hangs, focuses, and runs lights for stage, film, and events.','first','C','light','Certificate or technical training plus on-the-job training.',['eset','etcp','osha']],
+ ['sound','LI','Sound Technician','Sets up microphones and mixes sound for shows, recordings, and events.','first','C','sound','Certificate or technical training plus on-the-job training.',['eset']],
+ ['avtech','AV','Audiovisual Technician','Sets up and runs projectors, screens, cameras, and sound for meetings and live events.','first','C','av','Certificate or technical training plus on-the-job training.',['eset']],
+ ['stage','AV','Stage Technician and Stagehand','Loads in, sets up, and runs the backstage side of concerts and theater.','first','C','av','Technical training or crew experience. Many learn on the job.',['eset','osha','etcp']],
+ ['vprod','VI','Video Producer','Plans a video from idea to delivery: budget, schedule, crew, and story.','exp','B','producer','Bachelor’s plus experience. Many start as production assistants.',['pr']],
+ ['prodasst','VI','Production Assistant','Helps the crew on set and in the office with whatever keeps the shoot moving.','first','N',null,'No set path. A common first step toward producing or directing.',['pr']],
+ ['multim','VI','Multimedia Specialist','Combines video, graphics, animation, and sound for training, marketing, and events.','first','B','anim','Bachelor’s is typical, along with a portfolio or reel.',['ae','pr','ps']],
+ ['vj','ES','Visual and Multimedia Journalist','Reports news with photos, video, graphics, and words.','first','B','news','Bachelor’s is typical. Internships and college media help.',['pr','ps']],
+ ['digpub','ES','Digital Publication Designer','Designs digital magazines, newsletters, e-books, and interactive reports.','first','B','gd','Bachelor’s is typical. Some start in page layout with an associate degree.',['id','ps']],
+ ['setdes','SS','Set Designer','Designs the scenery for plays, concerts, film, and TV.','exp','B','exhibit','Bachelor’s is typical. Some employers prefer a master’s.',['eset']],
+ ['scenic','SS','Scenic Artist','Paints and textures scenery so it reads as brick, wood, sky, or stone from the audience.','first','B','fine','Bachelor’s is common. Painting skill and shop experience matter most.',['eset','osha']],
+ ['props','SS','Props Artisan','Builds, finds, and repairs the objects actors use on stage and screen.','first','N',null,'No set path. Shop skills and a portfolio of builds matter most.',['eset','laser','osha']],
+ ['costume','TC','Costume Designer','Designs what performers wear on stage and screen.','exp','B','fashion','Bachelor’s is typical, along with a portfolio of drawings and finished costumes.',['eset']],
+ ['wardrobe','TC','Costume and Wardrobe Technician','Sews, fits, and repairs costumes and runs quick changes during shows.','first','N','wardrobe','High school diploma plus sewing skill and on-the-job training.',['eset']],
+ ['makeupa','TC','Theatrical Makeup Artist','Creates character, aging, and special effects makeup for performers.','first','C','makeup','Certificate or training program. Ask about Illinois license rules before you take paid work.',[]],
+ ['therapy','AT','Art Therapist','Uses art-making to support people’s mental health.','first','G',null,'Master’s in art therapy, after a bachelor’s with studio art and psychology classes.',[]]
+].map(([id,cat,name,desc,stage,prep,fig,edu,certs])=>({id,cat,name,desc,stage,prep,fig,edu,certs}));
+/* Careers that fit more than one field. The first field is in ROLES; these are the others. */
+const ALSO={prod:['PR'],pub:['ES'],pack:['PR','PD'],letter:['PR'],sciill:['IN'],story:['VI'],motion:['VI'],vfx:['VI'],archviz:['IR','PD'],info:['GB'],sign:['EX'],
+ portrait:['VI'],commph:['VI'],drone:['VI'],photoj:['ES'],exhibit:['MU','SS'],wayf:['GB'],indus:['IR'],jewel:['FS'],textile:['IL'],visualm:['EX'],interior:['EX'],sculpt:['PD'],
+ mused:['CO'],teachart:['CR'],comm:['CR'],light:['VI'],sound:['VI'],avtech:['VI'],stage:['SS'],multim:['AN'],digpub:['GB'],scenic:['FA'],props:['PD'],costume:['FS'],wardrobe:['FS'],makeupa:['VI']};
+/* Why some careers show no job figures */
+const NOFIG={therapy:'Illinois does not publish pay or openings for art therapists on their own.',print3d:'Counted with industrial engineering technicians, a much wider group, so no figures are shown.',
+ textile:'Counted partly with product designers and partly with fashion designers, so no figures are shown.',props:'Counted with carpenters, so no figures are shown.',artsadmin:'Counted with many other kinds of managers, so no figures are shown.',
+ outreach:'Counted with all social and community service managers, so no figures are shown.',sign:'Counted with many other kinds of assemblers and fabricators, so no figures are shown.',arthist:'Counted with all historians, so no figures are shown.',
+ prodasst:'Counted in more than one group, so no figures are shown.'};
+/* Careers whose technical side falls in the national Advanced Manufacturing cluster */
+const ADVMFG=['indus','proto','print3d'];
+/* Careers that use social media and digital content: shown as a skill on the card and found by search */
+const SOCIAL=['social','creator','motion','editor','videog','multim','digpub','vj','commph','vprod','retouch','gd'];
+const catsOf=r=>[r.cat,...(ALSO[r.id]||[])],pathOf=r=>CATS[r.cat].p,pathsOf=r=>[...new Set(catsOf(r).map(c=>CATS[c].p))];
+
+/* Courses: code -> [title, credits] */
+const COURSES={
+ 'ART-101':['Drawing I',3],'ART-104':['Drawing II',3],'ART-105':['Life Drawing',3],'ART-116':['Two-Dimensional Design',3],'ART-118':['Three-Dimensional Design',3],
+ 'ART-146':['Digital Art/Design: Introduction',3],'ART-165':['Digital Photography: Introduction',3],'ART-170':['Printmaking',3],'ART-182':['Digital Illustration',3],
+ 'ART-184':['Digital Imaging',3],'ART-186':['Design I: Layout',3],'ART-205':['Survey of Art I',3],'ART-206':['Survey of Art II',3],'ART-208':['Survey of Art III',3],
+ 'ART-229':['Digital Art/Design: Portfolio',3],'ART-230':['Digital Art/Design: Internship',3],'ART-246':['Digital Art/Design: Advanced',3],'ART-248':['Design II: Interface',3],
+ 'COM-101':['Composition I',3],'COM-102':['Composition II',3],'COM-103':['Speech Fundamentals',3],'PSY-101':['Introduction to Psychology',3],
+ 'PSY-104':['Life-Span Developmental Psychology',3],'HIS-201':['American History I',3],'EDU-100':['Introduction to Education',3],'EDU-110':['Technology for Educators',3],
+ 'MTH':['Mathematics course',3],'MTHT':['Mathematics (MTH-120 or MTH-122 suggested for future teachers)',3],
+ 'LIFE':['Life science with lab',4],'PHYS':['Physical science with lab',4],'PHYS3':['Physical science (AST-101 or EAS-135)',3],
+ 'HUMFA':['Humanities or fine arts elective (ART-205, 206, 208, or 209 suggested)',3],'HUM':['Humanities elective',3],'HUM2':['Humanities elective',3],
+ 'SBS':['Social or behavioral science elective',3],'SBS2':['Social or behavioral science elective (a different prefix)',3],
+ 'PSYX':['Psychology elective (ask about abnormal psychology)',3],'AEL3':['Studio art elective',3],
+ 'PEL1':['Program elective (for example ART-160 or ART-171)',3],'PEL2':['Program elective (for example ART-125, or ART-104 after ART-101)',3],
+ 'AEL1':['Studio elective (for example ART-120, ART-165, or ART-170)',3],'AEL2':['Studio elective',3]};
+const PRE={'ART-104':'after ART-101','ART-105':'after ART-101','ART-118':'after ART-101 or ART-116','ART-182':'with or after ART-146','ART-184':'with or after ART-146','ART-186':'with or after ART-146','ART-248':'after ART-146 and ART-186','ART-246':'after ART-146. It can come before or after ART-248','ART-229':'after ART-146, ART-165, and ART-182','ART-230':'after ART-229, with coordinator consent','COM-102':'after COM-101','EDU-100':'after COM-101'};
+/* When classes usually run. From the art department's projected schedule, plus the 2026-27 class search for ART-105, 206, and 208. */
+const WHEN={'ART-184':'F','ART-186':'F','ART-229':'F','ART-246':'F','ART-105':'F','ART-206':'F','ART-182':'S','ART-248':'S','ART-230':'S','ART-208':'S'};
+const WHENTXT={F:'Usually fall only',S:'Usually spring only'};
+
+/* Programs. Each has a suggested order for a fall start (F) and a spring start (S), because several classes run in only one term.
+   The three Digital Art/Design programs build on each other, so each certificate can be earned on the way. */
+const PROGS={
+ fund:{name:'Digital Art/Design Fundamentals Certificate',short:'Fundamentals',tag:'FUN',url:'https://www.morainevalley.edu/program/digital-design-fundamentals/',desc:'Six studio classes in design, printmaking, photography, illustration, and imaging. No experience needed.',
+   F:[['ART-116','ART-146','ART-184'],['ART-165','ART-170','ART-182']],
+   S:[['ART-116','ART-146','ART-182'],['ART-165','ART-170','ART-184']]},
+ prof:{name:'Digital Art/Design Professional Certificate',short:'Professional',tag:'PRO',url:'https://www.morainevalley.edu/program/digital-art-design-professional-certificate/',desc:'Adds layout, interface design, advanced production, and a portfolio capstone.',
+   F:[['ART-116','ART-146','ART-184','ART-186'],['ART-165','ART-170','ART-182','ART-248'],['ART-229','ART-246']],
+   S:[['ART-116','ART-146','ART-165','ART-182'],['ART-184','ART-186','ART-229','ART-246'],['ART-170','ART-248']]},
+ aas:{name:'Digital Art/Design A.A.S.',short:'A.A.S.',tag:'AAS',url:'https://www.morainevalley.edu/program/digital-art-design/',desc:'Both certificates plus drawing, 3D design, an internship, electives, and general education.',
+   F:[['COM-101','ART-116','ART-146','ART-184','ART-186'],['COM-103','ART-165','ART-170','ART-182','ART-248'],['ART-101','ART-229','ART-246','MTH','HUMFA'],['ART-118','ART-230','PEL1','PEL2','SBS']],
+   S:[['COM-101','ART-116','ART-146','ART-165','ART-182'],['COM-103','ART-170','ART-184','ART-186','ART-229'],['ART-118','ART-230','ART-248','PEL1','MTH'],['ART-101','ART-246','PEL2','HUMFA','SBS']]},
+ afa:{name:'Associate in Fine Arts – Art (A.F.A.)',short:'A.F.A.',tag:'AFA',url:'https://www.morainevalley.edu/program/a-f-a-associate-in-fine-arts/',desc:'Transfer degree for future art majors: drawing, design, art history, studio electives, and general education.',
+   F:[['ART-101','ART-116','ART-146','COM-101','MTH'],['ART-104','ART-118','ART-205','COM-102','LIFE'],['ART-105','ART-206','AEL1','PHYS','SBS'],['ART-208','AEL2','COM-103','HUM','HUM2','SBS2']],
+   S:[['ART-101','ART-116','ART-146','ART-205','COM-101'],['ART-104','ART-105','ART-206','COM-102','LIFE'],['ART-118','ART-208','AEL1','PHYS','MTH'],['AEL2','COM-103','HUM','HUM2','SBS','SBS2']]},
+ aaed:{name:'Associate in Arts (A.A.) for Art Education or Art Therapy',short:'A.A.',tag:'AA',url:'https://www.morainevalley.edu/program/a-a-associate-in-arts/',desc:'Statewide general education core plus art and education or psychology electives.',
+   F:[['COM-101','ART-101','ART-116','MTHT','PSY-101'],['COM-102','ART-104','ART-146','ART-205','LIFE'],['COM-103','ART-105','ART-206','EDU-100','PHYS3'],['HUM','HIS-201','PSY-104','ART-118','EDU-110']],
+   S:[['COM-101','ART-101','ART-116','MTHT','PSY-101'],['COM-102','ART-104','ART-146','ART-206','LIFE'],['COM-103','ART-118','ART-205','EDU-100','PHYS3'],['HUM','HIS-201','PSY-104','ART-105','EDU-110']]}};
+const DAD=['aas','prof','fund'];
+
+/* Track cards, in display order. The first three are the Digital Art/Design programs; each one includes the ones before it. */
+const STACK={fund:['fund'],prof:['prof','fund'],aas:['aas','prof','fund']};
+const TRACKS=[
+ ['fund','Certificate','Digital Art/Design Fundamentals Certificate','Six studio classes in design, printmaking, photography, illustration, and imaging. No experience needed. Every class counts toward the next two programs.'],
+ ['prof','Certificate','Digital Art/Design Professional Certificate','Adds layout, interface design, advanced production, and a portfolio class. Includes the Fundamentals Certificate, so you earn both.'],
+ ['aas','Career degree','Digital Art/Design A.A.S.','Adds drawing, 3D design, an internship, electives, and general education. Includes both certificates, so you earn all three.'],
+ ['afa','Transfer degree','Associate in Fine Arts – Art','For students who will major in art or design at a four-year school: studio art, graphic design, photography, animation, illustration, and more.'],
+ ['aa','Transfer degree','Associate in Arts for Art Education or Art Therapy','For students who plan to teach art or become an art therapist. Both start with a bachelor’s degree. If you plan to major in art itself, choose the Associate in Fine Arts.'],
+ ['cd','Skills','Career Development','For working adults and career changers who want one skill, one credit class, or a short certificate. Compare your options in section 4.']];
+/* Program page links, in the order the cards appear */
+const PAGES=()=>[...['fund','prof','aas','afa','aaed'].map(k=>[k==='aaed'?'Associate in Arts':PROGS[k].name,PROGS[k].url]),...PROGRAMS.map(p=>[p.name,p.url])];
+
+/* Other Moraine Valley programs near art and design. d = department area, learn = what the catalog says it teaches. */
+const PROGRAMS=[
+ {id:'gld',name:'Graphics Layout & Design Certificate',size:'12 credits',d:'Computer information systems',url:'https://www.morainevalley.edu/program/graphics-and-desktop-publishing/',learn:'Adobe Illustrator, Photoshop, and InDesign in four classes.',suits:'People who already have a degree or work experience and want to add design software. The catalog recommends strong computer skills first.',more:'',roles:['prod','pub','pre','social','digpub']},
+ {id:'webd',name:'Website Designer Certificate',size:'24 credits',d:'Computer information systems',url:'https://www.morainevalley.edu/program/website-designer/',learn:'HTML and CSS, website and interface design, WordPress, and Adobe software.',suits:'Designing and building websites.',more:'',roles:['web','ui','webdev']},
+ {id:'webv',name:'Website Developer Certificate',size:'36 credits',d:'Computer information systems',url:'https://www.morainevalley.edu/program/website-developer/',learn:'HTML, CSS, JavaScript, databases, and two programming languages.',suits:'Writing the code behind websites.',more:'',roles:['webdev']},
+ {id:'mmd',name:'Multimedia Designer Certificate',size:'30 credits',d:'Computer information systems',url:'https://www.morainevalley.edu/program/multimedia-designer/',learn:'Adobe Illustrator, Photoshop, InDesign, Premiere, and After Effects, plus web pages and beginning code.',suits:'A mix of video, web, and graphics software for content and marketing work.',more:'',roles:['editor','motion','social','creator','web','multim','vprod']},
+ {id:'cgi',name:'Computer Graphics Imagery A.A.S.',size:'61 credits',d:'Computer graphics',url:'https://www.morainevalley.edu/program/computer-graphics-imagery/',learn:'3D modeling, animation, visual effects, and rendering, with one required class in a game engine. Game design classes are electives.',suits:'3D animation, game art, visual effects, and building or product visualization.',more:'Also offered as four certificates: Associate (7 credits), Designer (12), Professional (9), and Master (28).',roles:['anim3d','gameart','envart','gamedes','archviz','anim2d','motion','vfx','story']}];
+
+/* Career development options. t = type, all earn college credit */
+const OPTIONS=[
+ {id:'o-146',t:'class',name:'ART-146 Digital Art/Design: Introduction',size:'3 credits',note:'No class needed first. The best single class to find out if design is for you.'},
+ {id:'o-165',t:'class',name:'ART-165 Digital Photography: Introduction',size:'3 credits',note:'No class needed first. You need a digital SLR camera, and Moraine Valley rents them.'},
+ {id:'o-182',t:'class',name:'ART-182 Digital Illustration',size:'3 credits',note:'Drawing with vector software. Usually spring. Take it with or after ART-146.'},
+ {id:'o-184',t:'class',name:'ART-184 Digital Imaging',size:'3 credits',note:'Photo editing and digital image-making. Usually fall. Take it with or after ART-146.'},
+ {id:'o-186',t:'class',name:'ART-186 Design I: Layout',size:'3 credits',note:'Page layout for print and screen. Usually fall. Take it with or after ART-146.'},
+ {id:'o-138',t:'class',name:'CIS-138 Video Editing: Adobe Premiere',size:'3 credits',note:'No class needed first.'},
+ {id:'o-151',t:'class',name:'CIS-151 Website Development: HTML & CSS',size:'3 credits',note:'No class needed first.'},
+ {id:'o-fund',t:'cert',name:'Digital Art/Design Fundamentals Certificate',size:'18 credits',note:'Six studio classes for beginners who want design skills and a starter portfolio. Every class counts toward the A.A.S.',url:'https://www.morainevalley.edu/program/digital-design-fundamentals/'},
+ {id:'o-prof',t:'cert',name:'Digital Art/Design Professional Certificate',size:'30 credits',note:'Adds layout, interface design, advanced production, and a portfolio class. The 30 credits include all 18 from Fundamentals.',url:'https://www.morainevalley.edu/program/digital-art-design-professional-certificate/'},
+ {id:'o-gld',t:'cert',name:'Graphics Layout & Design Certificate',size:'12 credits',note:'Adobe software for people who already have a degree or work experience.',url:'https://www.morainevalley.edu/program/graphics-and-desktop-publishing/'},
+ {id:'o-webd',t:'cert',name:'Website Designer Certificate',size:'24 credits',note:'Web pages, interface design, WordPress, and Adobe software.',url:'https://www.morainevalley.edu/program/website-designer/'},
+ {id:'o-webv',t:'cert',name:'Website Developer Certificate',size:'36 credits',note:'Mostly coding: HTML, CSS, JavaScript, databases, and two programming languages. Choose Website Designer instead if you want to focus on how sites look.',url:'https://www.morainevalley.edu/program/website-developer/'}];
+const OTYPES={class:['One credit class','You need one skill now, or want to try design before you commit. The credits can count toward a certificate or degree later.'],
+ cert:['A credit certificate','You want a college credential and a set of related classes. Programs of 16 credits or more may qualify for federal financial aid; ask the Financial Aid office.']};
+const progById=id=>PROGRAMS.find(p=>p.id===id),optById=id=>OPTIONS.find(o=>o.id===id);
+
+/* Certifications: [id, name, provider, group, Moraine Valley prep course, description, kind, more information] */
+const CERTS=[
+ ['ps','Adobe Certified Professional: Photoshop','Adobe via Certiport','Adobe software','ART-184','Image editing, retouching, and compositing.','Certification exam'],
+ ['ai','Adobe Certified Professional: Illustrator','Adobe via Certiport','Adobe software','ART-182','Vector illustration, logos, and graphics.','Certification exam'],
+ ['id','Adobe Certified Professional: InDesign','Adobe via Certiport','Adobe software','ART-186','Page layout for print and digital publications.','Certification exam'],
+ ['vd','Adobe Certified Professional in Visual Design','Adobe via Certiport','Adobe software',null,'Awarded automatically when you pass Photoshop plus Illustrator or InDesign.','Certification exam'],
+ ['dw','Adobe Certified Professional: Dreamweaver','Adobe via Certiport','Adobe software',null,'Web authoring. The exam uses the 2021 version of the software.','Certification exam'],
+ ['an','Adobe Certified Professional: Animate','Adobe via Certiport','Adobe software',null,'2D animation and interactive content. Adobe still fixes Animate but no longer adds features.','Certification exam'],
+ ['pr','Adobe Certified Professional: Premiere','Adobe via Certiport','Adobe software',null,'Video editing.','Certification exam'],
+ ['ae','Adobe Certified Professional: After Effects','Adobe via Certiport','Adobe software',null,'Motion graphics and visual effects.','Certification exam'],
+ ['gux','Google UX Design Certificate','Google on Coursera','Other software and design',null,'Online and self-paced: research, wireframes, prototypes, and a portfolio. $49 a month; many finish in 3 to 6 months.','Course certificate'],
+ ['maya','Autodesk Certified User: Maya','Autodesk via Certiport','Other software and design',null,'3D modeling and animation.','Certification exam'],
+ ['max','Autodesk Certified User: 3ds Max','Autodesk via Certiport','Other software and design',null,'3D modeling for games, film, and motion graphics.','Certification exam'],
+ ['unity','Unity Certified User: Artist','Unity','Other software and design',null,'2D and 3D art inside the Unity game engine.','Certification exam'],
+ ['fusion','Autodesk Certified User: Fusion','Autodesk via Certiport','3D printing, fabrication, and signs',null,'Designing 3D parts and products for printing, cutting, or manufacturing. A 50-minute entry-level exam.','Certification exam','https://www.autodesk.com/certification/design-manufacturing-certification'],
+ ['camf','Certified Additive Manufacturing Fundamentals','SME','3D printing, fabrication, and signs',null,'The basics of 3D printing for industry. Open-book online exam, $75 for college students.','Certification exam','https://www.sme.org/training/additive-manufacturing-certification/certified-additive-manufacturing-fundamentals-certification/'],
+ ['laser','Laser Safety Awareness Training','Laser Institute of America','3D printing, fabrication, and signs',null,'A two-hour online class for people who work with or near laser cutters. About $80.','Course certificate','https://lia.org/node/31010'],
+ ['wrap','PDAA Vehicle and Fleet Wraps Certification','PRINTING United Alliance','3D printing, fabrication, and signs',null,'For vinyl installers with practice: online work, then a three-day workshop with a hands-on test.','Certification exam, later in your career','https://printing.org/library/technical-excellence/certifications/vehicle-fleet-wraps-certification'],
+ ['eset','Essential Skills for Entertainment Technicians (eSET)','United States Institute for Theatre Technology','Theater and entertainment',null,'Start with the online Basic Terms and Safety test, then choose audio, costuming, lighting and electrics, projections, rigging, or wardrobe.','Certificate by test','https://www.usitt.org/education-training/eset'],
+ ['osha','OSHA 10-Hour General Industry Card','OSHA-authorized trainers','Theater and entertainment',null,'Basic workplace safety for scene shops, sign shops, and fabrication. OSHA says the card is a training record, not a certification.','Safety card','https://www.osha.gov/training/outreach/faq'],
+ ['etcp','ETCP Certified Rigger or Entertainment Electrician','Entertainment Technician Certification Program','Theater and entertainment',null,'For experienced technicians age 21 or older. It takes about 3,000 hours of work or other approved experience.','Certification exam, later in your career','https://etcp.esta.org/certify/certify.html'],
+ ['cpf','Certified Picture Framer','Professional Picture Framers Association','Fine arts',null,'For framers with at least one year of hands-on work.','Certification exam, later in your career','https://ppfa.com/certification'],
+ ['cpp','Certified Professional Photographer (CPP)','Professional Photographers of America','Photo and video',null,'Online exam plus a technical review of your images. PPA membership required; renew every 3 years.','Certification exam'],
+ ['p107','FAA Part 107 Remote Pilot Certificate','Federal Aviation Administration','Photo and video',null,'Required to fly a drone commercially for photo or video work.','License'],
+ ['pel','Illinois Professional Educator License, Visual Arts','Illinois State Board of Education','Licenses and required training',null,'Needed to teach in Illinois public schools: bachelor’s degree, approved teacher program with student teaching, and state tests.','License'],
+ ['bbp','Bloodborne Pathogens Training (OSHA)','OSHA-compliant training provider','Licenses and required training',null,'Required in Illinois for every tattoo artist and apprentice, who must also work in a state-registered body art studio.','Required training']
+].map(([id,name,vendor,group,course,desc,kind,url])=>({id,name,vendor,group,course,desc,kind,url}));
+const CGROUPS=['Adobe software','Other software and design','3D printing, fabrication, and signs','Fine arts','Photo and video','Licenses and required training','Theater and entertainment'];
+
+/* Industries, A to Z: [id, name, examples of creative work, what portfolios should show, careers commonly hired] */
+const INDUSTRIES=[
+ ['adv','Advertising & Marketing','Branding, campaigns, and social graphics.','Campaign ideas carried across many formats, with sketches that show your process.',['gd','brand','ad','social','motion','illus','web','prod','pack','type','creator','commph','vprod','info']],
+ ['arch','Architecture & Built Environments','Wayfinding, environmental graphics, and architectural visualization.','3D renderings, sign and map systems, clear drawings, and photos of interiors and buildings.',['archviz','wayf','interior','drone','commph','anim3d','mural']],
+ ['studio','Art, Craft, Design, & Tattoo Studios','Ceramics, sculpture, illustration, artisan products, and tattoo art.','A focused body of work with a clear style, photographed well. For tattoo, flash sheets with clean linework.',['tattoo','painter','sculpt','studio','potter','jewel','maker','printm','illus','comic','certech','letter','textile','teachart']],
+ ['edu','Education & Learning','Art teaching, instructional graphics, and educational resources.','Your own work across many media, plus lesson ideas and teaching or camp experience.',['k12','comm','prof','teachart','instr','outreach','illus','multim','certech']],
+ ['fash','Fashion & Textiles','Surface patterns, apparel graphics, and merchandise.','Repeating patterns, garment or apparel graphics, and fabric or sewn samples.',['fashion','textile','pattern','visualm','scrn','jewel','commph','gd']],
+ ['film','Film, Animation & Games','Concept art, characters, motion, and storyboards.','A demo reel up front, plus life drawing, characters, and environments.',['anim2d','anim3d','vfx','gameart','envart','gamedes','concept','story','motion','editor','videog','vprod','prodasst','sound','light','props','makeupa','costume','setdes']],
+ ['museum','Galleries, Museums & Cultural Institutions','Exhibitions, interpretive graphics, collections, and art handling.','Installation photos, exhibit design, writing about art, and art-handling experience.',['prep','exhibit','curator','conserv','mused','arthist','artsadmin','studio','painter','sculpt','info','mural']],
+ ['gov','Government & Community Organizations','Public art, civic campaigns, and community engagement.','Finished large-scale work, proposals with mockups on photos of the site, and clear public information.',['mural','outreach','comm','teachart','artsadmin','gd','info','wayf','letter']],
+ ['health','Healthcare, Science & Wellness','Patient education, scientific illustration, and health communications.','Sustained personal artwork, community experience, and clear visual explanations.',['therapy','sciill','info','instr','gd','multim']],
+ ['hosp','Hospitality, Events & Tourism','Festival identities, menus, event signage, and tourism campaigns.','Event branding, menus, signs, and photos of the finished pieces in use.',['gd','portrait','avtech','stage','light','sound','sign','videog','social','interior','exhibit']],
+ ['photo','Photography & Video Services','Portraits, commercial photography, and event documentation.','Your strongest 20 to 30 images in one specialty, edited consistently.',['portrait','commph','retouch','videog','drone','editor','vprod','prodasst']],
+ ['print','Print, Packaging & Sign Production','Prepress, screen printing, labels, and signage.','Print-ready files, packaging dielines, finished signs or prints, and an understanding of color.',['prod','pre','pack','sign','scrn','printm','letter','gd']],
+ ['product','Product & Manufacturing Design','Product visualization, packaging, prototyping, and fabrication.','Sketches, 3D models, prototypes, product photos, and packaging.',['indus','proto','print3d','pack','archviz','commph','jewel','textile']],
+ ['pub','Publishing & Digital Media','Books, editorial illustration, comics, journalism, and online content.','Publication layouts, editorial illustration, comics, photo essays, and platform-ready posts.',['pub','digpub','illus','comic','photoj','vj','sciill','info','editor','creator','social','type','motion','multim']],
+ ['retail','Retail & E-commerce','Product photography, storefronts, merchandising, and online shops.','Product photos, web store pages, displays, and packaging.',['visualm','commph','retouch','web','social','maker','interior','ui','exhibit','gd']],
+ ['sports','Sports & Recreation','Team branding, merchandise, promotions, and venue graphics.','Team marks, apparel graphics, action photos, and motion graphics.',['gd','brand','motion','scrn','sign','portrait','videog','social','wayf','comm']],
+ ['tech','Technology & Software','App interfaces, websites, and UX design.','Case studies: the problem, your research, wireframes, prototypes, and results.',['ux','ui','web','webdev','motion','instr','info']],
+ ['theater','Theater & Live Entertainment','Sets, props, costumes, and production graphics.','Models, drawings, renderings, and photos of finished sets, props, costumes, or lighting.',['setdes','costume','scenic','props','light','sound','stage','wardrobe','makeupa','avtech','letter']],
+ ['other','Other / Still Exploring','Your own interest, or you’re not sure yet.','A mix of your strongest work, so you can see what you enjoy most.',[]]
+].map(([id,name,desc,pf,roles])=>({id,name,desc,pf,roles}));
+
+/* How would you like to work? */
+const WORK=[['agency','Agency or creative studio'],['inhouse','In-house creative team'],['inst','Educational, cultural or nonprofit institution'],['own','Creative entrepreneur (freelance, self-employed artist, independent maker or business owner)'],['combo','Combination of employment and independent creative work'],['explore','Still exploring']].map(([id,name])=>({id,name}));
+
+/* Transfer schools. Agreement notes from Moraine Valley transfer pages. */
+const SCHOOLS=[
+ ['aurora','Aurora University','Aurora',''],['benedictine','Benedictine University','Lisle',''],['bradley','Bradley University','Peoria',''],
+ ['columbia','Columbia College Chicago','Chicago','Guaranteed admission agreement that includes the A.A.S. and A.F.A.'],
+ ['concordia','Concordia University Chicago','River Forest',''],['depaul','DePaul University','Chicago',''],['dominican','Dominican University','River Forest',''],
+ ['eiu','Eastern Illinois University','Charleston',''],['elmhurst','Elmhurst University','Elmhurst',''],
+ ['gsu','Governors State University','University Park','A.A. to B.F.A. in Art agreement.'],['isu','Illinois State University','Normal',''],
+ ['lewis','Lewis University','Romeoville',''],['loyola','Loyola University Chicago','Chicago',''],['northcentral','North Central College','Naperville',''],
+ ['neiu','Northeastern Illinois University','Chicago',''],['niu','Northern Illinois University','DeKalb',''],
+ ['pnw','Purdue University Northwest','Hammond, Indiana',''],
+ ['sxu','Saint Xavier University','Chicago','Guaranteed admission agreement for associate degrees. The B.A. in Applied Graphic Design takes the Digital Art/Design A.A.S.; confirm the admission and general education rules with Saint Xavier.'],
+ ['saic','School of the Art Institute of Chicago','Chicago','Transfer agreement with Moraine Valley. Not in the 2021 guide.'],
+ ['siuc','Southern Illinois University Carbondale','Carbondale',''],['uic','University of Illinois Chicago','Chicago',''],
+ ['uiuc','University of Illinois Urbana-Champaign','Urbana-Champaign',''],['wiu','Western Illinois University','Macomb','2+2 agreement listed on the Moraine Valley art page.']
+].map(([id,name,loc,note])=>({id,name,loc,note}));
+
+/* Transfer guide grid (summer 2021). One letter per course, in TG_COURSES order.
+   D direct transfer, H humanities/fine arts credit, E art elective, G general elective, Y may transfer with review, R not accepted, N not listed */
+const TG_COURSES=['ART-110','ART-205','ART-206','ART-208','ART-125','ART-126','ART-150','ART-282','ART-116','ART-118','ART-146','ART-165','ART-182','ART-184','ART-186','ART-230','ART-229','ART-246','ART-248','ART-251','ART-284','ART-101','ART-104','ART-105','ART-280','ART-120','ART-121','ART-122','ART-281','ART-160','ART-165b','ART-283','ART-170','ART-171'];
+const TG={aurora:'DDDEEEDRDDRDREERRRRRRDEERDDDREDREE',benedictine:'DDDEEEEYDEDDEEGYNGGYYDDDYDDDYEDYEE',bradley:'DDDEDDDEDDEDEEEDDDEREDDDEDDDEDDEDD',columbia:'HDHDDGDNDDDDDDDGGDDNNDDDNDGRNGDNDD',concordia:'DDGEDDDEDDENDEDEEEEEEEEEEDEDEENEEN',depaul:'DDDGDEDNDDDDEEDNEEERNDDDNDDDNDDDDE',dominican:'GDDDDDDNGDDNGGGNNNNNNEGDNGGGNDNNDN',eiu:'DDDEDDDNDDGGGGGNNNNNNDDDNDDDNDGNDG',elmhurst:'DDDEEGDGDGDNGDDGGGENGDEGGDEEGDNGDN',gsu:'NDDNNNDNDDNDNNNNNNNNNDDNNDNNNDDNDN',isu:'EDDDDEDEDDENEEEREEGNEDEDEDEEEDNEEN',loyola:'DDDDDDDNDDDDNNNNNNNNNDDDNDDNNDDNDN',northcentral:'HDDDDDDEDDDEGDGGREEGEDDDEDDDEEEEDD',neiu:'EEEEDEDEDDDEEEEEDEENEEEEEEDEEEEEEN',niu:'DEEGEGDGDDEGEEEENEENEDDDGDDDGEGEEN',sxu:'DDDDEDDEDDEDDDDDEDDNEDDDEDDDEEDEDN',siuc:'DDDDDGDDDDDNGGGGGGGGGDGGGGGGGGNGDG',uic:'DDDGGGDGGGGEGGGGGGGNGDDDGDGGGEEGDE',uiuc:'HDDHDDERDDEDERREEEENRDDERDEERDDREN',wiu:'DDDDDEDEDDEDEEEEEEEYEDDDEDDEEDDGEY'};
+const TGS={D:'Direct transfer',H:'Humanities/fine arts credit',E:'Art elective',G:'General elective',Y:'May transfer with review',R:'Not accepted',N:'Not listed'};
+
+const PF_FORMATS=['Personal website','PDF portfolio','Printed book or physical work','Demo reel (video)','Social media','Sketchbook'];
+const PF_MEDIUMS=['Ceramics/sculpture','Design','Digital art','Drawing','Painting','Photography','Printmaking','Time-based (animation, comics, game design, video)','Tattoo flash'];
+const PF_STEPS=['Document your work (photograph or scan it)','Write statements for your work','Organize your work (by course or medium)','Portfolio reviews or National Portfolio Day','Design an online portfolio','Design a print portfolio','Take Digital Art/Design: Portfolio (ART-229)','Prepare your hiring packet (cover letter, résumé, and LinkedIn)'];
+const HOURS=['10 to 12','13 to 16','17 to 20'];
+const SUPPORT=['Finding internship or professional experience opportunities','Preparing a résumé and cover letter','Developing or refining a portfolio','Preparing for an interview','Contacting potential employers or clients','Understanding paid and unpaid internship options','Balancing an internship with classes, work and personal commitments','Other / Not sure yet'];
+
+/* Plans saved by earlier versions: old answer -> new answer. Answers with no match are kept in the notes box. */
+const OLD={ind:{agency:['adv'],print:['print','pub'],mfg:['product'],tech:['tech'],games:['film'],arch:['arch'],media:['pub'],studios:['photo'],news:['pub'],museum:['museum'],schools:['edu'],health:['health'],tattoo:['studio'],public:['gov'],inhouse:[],free:[]},
+ work:{inhouse:'inhouse',free:'own'},
+ formats:{'Behance or Dribbble':'Personal website','Instagram or other social':'Social media'},
+ mediums:{'Observational drawing':'Drawing','Figure drawing':'Drawing','Ceramics or sculpture':'Ceramics/sculpture','Branding and logos':'Design','Layout and publications':'Design','Web and UI':'Design','Typography and lettering':'Design','Illustration':'Digital art','Animation and motion':PF_MEDIUMS[7],'Video':PF_MEDIUMS[7]},
+ steps:{'Keep a folder of my best work starting now':PF_STEPS[2],'Photograph or scan work as I finish it':PF_STEPS[0],'Faculty portfolio review each semester':PF_STEPS[3],'National Portfolio Day or a college portfolio review':PF_STEPS[3],'Build a website or online portfolio':PF_STEPS[4],'Portfolio course (ART-229 or ART-231)':PF_STEPS[6]}};
+
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+let toastT;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||2600);}
+const roleById=id=>ROLES.find(r=>r.id===id),certById=id=>CERTS.find(c=>c.id===id),schoolById=id=>SCHOOLS.find(s=>s.id===id),indById=id=>INDUSTRIES.find(i=>i.id===id);
+const usd=v=>'$'+v.toLocaleString('en-US'),pct=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+'%';
+const shareCount=k=>ROLES.filter(r=>r.fig===k).length;
+function figs(r){const f=FIG[r.fig];
+  if(!f)return`<span class="src">${NOFIG[r.id]||'No separate job figures are published for this career.'}</span>`;
+  const n=shareCount(r.fig);
+  return`<span class="figs"><span>Illinois pay</span><span>${f.m?`<b>${usd(f.m)}</b> median, ${usd(f.e)} entry-level`:'Not published'}</span><span>Cook County pay</span><span>${f.c?usd(f.c)+' median':f.m?'Not confirmed':'Not published'}</span><span>Illinois outlook</span><span>${f.gx?f.gx:f.g===null?'Not published':`${f.g===0?'No change':pct(f.g)} from 2024 to 2034, about ${f.o.toLocaleString('en-US')} openings a year`}</span><span>U.S. outlook</span><span>${pct(f.u)} from 2025 to 2035</span></span><span class="src">Figures for: ${esc(f.n)}${n>1?`, shared by ${n} careers here`:''}${r.id==='gamedes'?'. Game designers are counted in this group':''}.</span>`;}
+/* which industries hire a career */
+const indsOf=id=>INDUSTRIES.filter(i=>i.roles.includes(id));
+const indLabel=i=>i.id==='other'&&S.industryOther.trim()?'Other: '+S.industryOther.trim():i.name;
+const workName=id=>WORK.find(w=>w.id===id).name,workShort=id=>workName(id).replace(/ \(.*/,'');
+/* true when the chosen industries can narrow the career list */
+const canNarrow=()=>S.industries.length>0&&!S.industries.includes('other');
+const inMyInds=id=>S.industries.some(i=>{const x=indById(i);return x&&x.roles.includes(id);});
+
+/* theme */
+const root=document.documentElement,tb=$('#themeBtn');
+function setTheme(t){root.dataset.theme=t;$('.tl',tb).textContent=t==='dark'?'Light mode':'Dark mode';store.set('adpp-theme',t);}
+setTheme(store.get('adpp-theme','light'));
+tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+
+/* terms */
+const TERMS=[];for(let y=2026;y<=2030;y++){TERMS.push('Spring '+y,'Fall '+y);}
+function termsFrom(start,n){let i=TERMS.indexOf(start);if(i<0)i=0;const out=[];let [s,y]=TERMS[i].split(' ');y=+y;
+  for(let k=0;k<n;k++){out.push(s+' '+y);if(s==='Fall'){s='Spring';y++;}else s='Fall';}return out;}
+
+/* ================= state ================= */
+const KEY='adpp-plan-v1';
+const blank=()=>({v:3,student:{name:'',email:'',start:'Fall 2027',load:'full'},track:'',programs:[],roles:[],creds:[],done:[],
+  portfolio:{purpose:'',pieces:'',link:'',formats:[],mediums:[],steps:[],notes:''},certs:[],certNone:false,industries:[],industryOther:'',work:[],
+  transfer:{plan:'',level:'',timing:'',major:'',schools:[],other:''},intern:{plan:'',term:'',mode:'',hours:'',drive:'',support:[],notes:''},savedAt:null});
+let S=openPlan(store.get(KEY,null));
+function persist(){store.set(KEY,S);}
+function openPlan(raw){const p=Object.assign(blank(),raw||{});['student','portfolio','transfer','intern'].forEach(k=>p[k]=Object.assign(blank()[k],p[k]||{}));
+  if(raw&&!(raw.v>=3))fromOlder(p);cleanLists(p);return p;}
+/* bring a plan from an earlier version up to date */
+function fromOlder(p){const uniq=a=>[...new Set(a)],arr=a=>Array.isArray(a)?a:[],olds=arr(p.industries);
+  p.industries=uniq(olds.flatMap(id=>OLD.ind[id]||[]));p.work=uniq([...arr(p.work),...olds.map(id=>OLD.work[id]).filter(Boolean)]);
+  const keep=[];[['formats',PF_FORMATS],['mediums',PF_MEDIUMS],['steps',PF_STEPS]].forEach(([k,L])=>{p.portfolio[k]=uniq(arr(p.portfolio[k]).map(x=>{const n=OLD[k][x]||x;if(L.includes(n))return n;keep.push(x);return'';}).filter(Boolean));});
+  const note=(o,a)=>{if(a.length)o.notes=(o.notes?o.notes+' ':'')+'From your earlier plan: '+a.join(', ')+'.';};
+  note(p.portfolio,keep);note(p.intern,arr(p.intern.goals));delete p.intern.goals;
+  if(!['10 to 20'].includes(p.intern.hours))p.intern.hours='';}
+/* drop ids this version doesn't know, so older plans always open */
+function cleanLists(S){const ok=(a,fn)=>(Array.isArray(a)?a:[]).filter(fn);
+  S.v=3;S.work=ok(S.work,id=>WORK.some(w=>w.id===id));S.industryOther=typeof S.industryOther==='string'?S.industryOther:'';S.roles=ok(S.roles,roleById).slice(0,8);S.certs=ok(S.certs,certById);S.industries=ok(S.industries,indById);S.creds=ok(S.creds,p=>PROGS[p]);S.done=ok(S.done,c=>COURSES[c]);
+  S.programs=ok(S.programs,id=>progById(id)||optById(id));S.transfer.schools=ok(S.transfer.schools,schoolById);
+  [['formats',PF_FORMATS],['mediums',PF_MEDIUMS],['steps',PF_STEPS]].forEach(([k,L])=>S.portfolio[k]=ok(S.portfolio[k],x=>L.includes(x)));S.intern.support=ok(S.intern.support,x=>SUPPORT.includes(x));if(S.certs.length)S.certNone=false;
+  if(S.track==='dad'){const m=DAD.find(p=>S.creds.includes(p));S.creds=m?STACK[m].slice():[];if(!m)S.track='';}
+  else if(['afa','aa','cd'].includes(S.track))S.creds=S.track==='afa'?['afa']:S.track==='aa'?['aaed']:[];
+  else{S.track='';S.creds=[];}}
+/* keep keyboard focus on the same control after the page redraws */
+function focusKey(){const a=document.activeElement;if(!a||a===document.body||a.id)return null;const box=a.closest('[id]');if(!box)return null;
+  const at=[...a.attributes].filter(x=>x.name.startsWith('data-'));return at.length?{box:box.id,sel:at.map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('')}:null;}
+function changed(){persist();const k=focusKey();renderAll();if(k){const b=document.getElementById(k.box),e=b&&b.querySelector(k.sel);if(e)e.focus({preventScroll:true});}}
+const toggle=(arr,v)=>{const i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);};
+
+/* k is a track card: fund, prof, or aas (Digital Art/Design), afa, aa, or cd */
+const trackKey=()=>S.track==='dad'?master():S.track;
+function setTrack(k){if(trackKey()===k){S.track='';S.creds=[];return;}
+  S.track=STACK[k]?'dad':k;S.creds=STACK[k]?STACK[k].slice():k==='afa'?['afa']:k==='aa'?['aaed']:[];
+  if((k==='afa'||k==='aa')&&!S.transfer.plan)S.transfer.plan='yes';}
+const internRequired=()=>S.track==='dad'&&S.creds.includes('aas');
+const trackName=()=>S.track==='dad'?PROGS[master()].name:({afa:'A.F.A. in Art',aa:'A.A. for Art Education or Art Therapy',cd:'Career Development'})[S.track]||'';
+const otherProgs=()=>S.programs.map(progById).filter(Boolean),cdOpts=()=>S.programs.map(optById).filter(Boolean);
+
+/* ================= plan model ================= */
+function master(){return S.track==='dad'?DAD.find(p=>S.creds.includes(p)):S.creds[0];}
+const therapyOnly=()=>S.track==='aa'&&S.roles.includes('therapy')&&!S.roles.includes('k12');
+/* the suggested order for a program, for this student's starting term */
+function progSems(p){let s=PROGS[p][S.student.start.startsWith('Spring')?'S':'F'];
+  if(p==='aaed'&&therapyOnly())s=s.map(t=>t.map(c=>c==='EDU-100'?'PSYX':c==='EDU-110'?'AEL3':c==='MTHT'?'MTH':c));return s;}
+function planModel(){
+  const m=master();if(!m||!PROGS[m])return null;const ps=progSems(m),terms=termsFrom(S.student.start,ps.length);
+  const sems=ps.map((codes,i)=>({term:terms[i],courses:codes.map(c=>({code:c,title:COURSES[c][0]+(m==="aas"&&c==="ART-118"?" (or ART-150 Sculpture)":""),cr:COURSES[c][1],in:S.creds.filter(p=>progSems(p).flat().includes(c))}))}));
+  const semOf=c=>sems.findIndex(s=>s.courses.some(x=>x.code===c));
+  const milestones={};S.creds.slice().reverse().forEach(p=>{const last=Math.max(...progSems(p).flat().map(semOf));(milestones[last]=milestones[last]||[]).push(p);});
+  return{m,sems,semOf,milestones};}
+function progCredits(p){const all=progSems(p).flat();const tot=all.reduce((t,c)=>t+COURSES[c][1],0);const done=all.filter(c=>S.done.includes(c)).reduce((t,c)=>t+COURSES[c][1],0);return{tot,done};}
+const semCr=t=>t.reduce((a,c)=>a+COURSES[c][1],0),fullTime=p=>progSems(p).every(t=>semCr(t)>=12);
+const isReal=c=>/^[A-Z]{3}-\d{3}$/.test(c);
+
+/* transfer: how the plan's art courses transferred to a school */
+function tgSummary(sid){const g=TG[sid];const pm=planModel();if(!g||!pm)return null;
+  const codes=pm.sems.flatMap(s=>s.courses.map(c=>c.code)).filter(c=>c.startsWith('ART-'));
+  const rows=codes.map(c=>{const i=TG_COURSES.indexOf(c);return{code:c,s:i<0?'N':g[i]};});
+  const counts={};rows.forEach(r=>counts[r.s]=(counts[r.s]||0)+1);return{rows,counts,n:rows.length};}
+
+/* recommendations */
+function certScores(){const sc={};S.roles.forEach(id=>{const r=roleById(id);r&&r.certs.forEach(c=>sc[c]=(sc[c]||0)+1);});return sc;}
+function certTiming(c){if(c.id==='pel')return'During your bachelor’s program';if(c.id==='bbp')return'Before you start an apprenticeship';
+  const pm=planModel();if(!c.course||!pm)return'';const i=pm.semOf(c.course);if(i<0)return'';return S.done.includes(c.course)?'Class already passed':'After '+COURSES[c.course][0]+(S.student.load==='part'?'':' ('+pm.sems[i].term+')');}
+
+/* ================= conflicts ================= */
+/* Answers that can't both be true. k = the section to fix it in, at = the sections that show it, el = the fields to mark. */
+const termNo=s=>{const m=/(Spring|Fall) (\d{4})/.exec(s||'');return m?+m[2]*2+(m[1]==='Fall'?1:0):null;};
+function clashes(){
+  const C=[],t=S.transfer,n=S.intern,p=S.portfolio,req=internRequired(),inOn=req||(n.plan&&n.plan!=='no'),go=(k,x)=>`<a href="#${k}">${x}</a>`;
+  if(t.plan==='no'){
+    const w=[];if(S.track==='afa')w.push(['track','the A.F.A. is a transfer degree','your track']);if(S.track==='aa')w.push(['track','the A.A. for Art Education or Art Therapy leads to careers that need a bachelor’s degree','your track']);
+    if(S.certs.includes('pel'))w.push(['certs','the Illinois Professional Educator License needs a bachelor’s degree','that license']);
+    if(w.length)C.push({k:'transfer',at:['transfer',...w.map(x=>x[0])],m:`You chose No to a 4-year degree, but ${w.map(x=>x[1]).join(', and ')}.`,fix:`Change your ${go('transfer','4-year degree answer')} or ${w.map(x=>go(x[0],x[2])).join(' and ')}.`});
+    if(['transfer','both'].includes(p.purpose))C.push({k:'portfolio',at:['portfolio','transfer'],m:`You chose No to a 4-year degree, but your portfolio is for ${p.purpose==='both'?'jobs and transfer admission':'transfer admission'}.`,fix:`Change what your ${go('portfolio','portfolio is for')} or your ${go('transfer','4-year degree answer')}.`});}
+  if(S.track==='aa'&&therapyOnly()&&['yes','maybe'].includes(t.plan)&&t.level.startsWith('Bachelor'))C.push({k:'transfer',at:['transfer'],el:['trLevel'],m:'You plan to become an art therapist, which needs a master’s degree, but the highest degree you chose is a bachelor’s.',fix:'Choose a master’s degree, or change your '+go('roles','careers')+'.'});
+  if(S.done.includes('ART-229')&&p.steps.includes(PF_STEPS[6]))C.push({k:'portfolio',at:['portfolio'],m:'You plan to take ART-229 Portfolio, but you checked it as already passed.',fix:`Uncheck it in the milestones below or in ${go('credentials','your classes')}.`});
+  if(inOn&&n.drive==='Remote only'&&['On-site','Hybrid','Any'].includes(n.mode))C.push({k:'internship',at:['internship'],el:['inMode','inDrive'],
+    m:`You chose ${n.mode} for work setting, but Remote only for travel. ${{'On-site':'On-site work means going to a workplace.','Hybrid':'Hybrid work means going to a workplace some of the time.','Any':'Any includes jobs where you go to a workplace.'}[n.mode]}`,fix:'Change one of them: choose Remote as the work setting, or choose how far you can travel.'});
+  if(inOn&&n.term){
+    const at=termNo(n.term),sm=n.term.startsWith('Summer');
+    if(req&&S.done.includes('ART-230'))C.push({k:'internship',at:['internship'],el:['inTerm'],m:'You chose a semester for your internship, but you checked ART-230 as already passed.',fix:`Set the semester back to “Choose one,” or uncheck ART-230 in ${go('credentials','your classes')}.`});
+    else if(req){const pm=planModel(),when=pm.sems[pm.semOf('ART-230')].term;if(sm||at===null||at<termNo(when)||at%2)C.push({k:'internship',at:['internship'],el:['inTerm'],m:`You chose ${esc(n.term.replace(/ \(.*/,''))} for your internship, but your class plan has ART-230 in ${when}, and it usually runs only in spring.`,fix:`Choose one of the first two semesters in the list, or change your ${go('top','first semester')}.`});}
+    else if(/ART-230/.test(n.term))C.push({k:'internship',at:['internship'],el:['inTerm'],m:'The semester you chose is for ART-230, but that class isn’t in your track now.',fix:`Choose a new semester, or change ${go('track','your track')}.`});
+    else if(!sm&&!internOpts().includes(n.term))C.push({k:'internship',at:['internship'],el:['inTerm'],m:`You chose ${esc(n.term.replace(/ \(.*/,''))} for your internship, but that doesn’t match your first semester, ${esc(S.student.start)}.`,fix:'Choose a new semester from the list.'});}
+  return C;}
+const clashText=c=>c.m+' '+c.fix.replace(/<[^>]+>/g,'');
+let clashSaid=null;
+function renderClashes(){
+  const C=clashes(),html=(L)=>L.map(c=>`<p><b>These answers conflict.</b> ${c.m} ${c.fix}</p>`).join('');
+  ['track','certs','transfer','portfolio','internship','review'].forEach(k=>{const L=k==='review'?C:C.filter(c=>c.at.includes(k)),b=$('#clash-'+k);b.hidden=!L.length;b.innerHTML=html(L);});
+  const own={trLevel:'clash-transfer',inTerm:'clash-internship',inMode:'clash-internship',inDrive:'clash-internship'};
+  Object.entries(own).forEach(([id,d])=>{const on=C.some(c=>(c.el||[]).includes(id)),e=$('#'+id);if(on){e.setAttribute('aria-invalid','true');e.setAttribute('aria-describedby',d);}else{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby');}});
+  const now=C.map(clashText),fresh=clashSaid===null?[]:now.filter(x=>!clashSaid.includes(x));if(fresh.length)$('#clashLive').textContent='These answers conflict. '+fresh.join(' ');else if(!now.length)$('#clashLive').textContent='';clashSaid=now;}
+const FIXPILL='<span class="pill fix">Needs a change</span>';
+
+/* ================= completion ================= */
+function steps(){const t=S.transfer,n=S.intern,p=S.portfolio,op=otherProgs().length>0,bad=clashes().map(c=>c.k),st={
+  industry:S.industries.length>0&&S.work.length>0,
+  roles:S.roles.length>=3&&S.roles.length<=8,
+  track:!!S.track||op,
+  credentials:S.creds.length>0||(S.track==='cd'?S.programs.length>0:!S.track&&op),
+  certs:S.certs.length>0||S.certNone,
+  transfer:!!t.plan&&(t.plan!=='yes'||(t.schools.length>0||!!t.other.trim())),
+  portfolio:!!p.purpose&&p.formats.length>0,
+  internship:internRequired()?!!n.term||S.done.includes('ART-230'):(!!n.plan&&(n.plan==='no'||!!n.term))};
+  bad.forEach(k=>st[k]=false);return st;}
+const clashIn=k=>clashes().some(c=>c.k===k);
+const STEPS=[['industry','Industries','var(--teal)'],['roles','Careers','var(--rose)'],['track','Track','var(--navy)'],['credentials','Classes','var(--green)'],['certs','Certifications','var(--violet)'],['transfer','4-year degree','var(--navy)'],['portfolio','Portfolio','var(--amber)'],['internship','Experience','var(--red)'],['review','Review and print','var(--ink)']];
+const STEPNAMES=Object.fromEntries(STEPS.map(s=>[s[0],s[1]]));
+$('#sideNav').innerHTML=STEPS.map(([k,n,c],i)=>`<li><a href="#${k}" data-k="${k}" style="--sk:${c}"><span class="n">${String(i+1).padStart(2,'0')}</span>${n}<span class="c"></span></a></li>`).join('');
+
+/* ================= render: rail ================= */
+function railSummary(){
+  const st=steps(),t=S.transfer,n=S.intern,p=S.portfolio;const list=(a,f,max=2)=>a.length?a.slice(0,max).map(f).join(', ')+(a.length>max?` and ${a.length-max} more`:''):'';
+  const pm=planModel();const workRail=()=>`<br>${S.work.length?`<em>How you’d like to work</em>: ${esc(list(S.work,workShort))}`:'Next: how would you like to work?'}`;
+  return[
+   ['industry','Industries','var(--teal)',S.industries.length?`<em>${S.industries.length} selected</em>: ${esc(list(S.industries,id=>indLabel(indById(id))))}`+workRail():S.work.length?workRail().slice(4):'Pick where and how you could see yourself working'],
+   ['roles','Careers','var(--rose)',S.roles.length?`<em>${S.roles.length} selected</em>: ${esc(list(S.roles,id=>roleById(id).name))}`:'Choose 3 to 8 careers'],
+   ['track','Track','var(--navy)',S.track?`<em>${esc(trackName())}</em>${otherProgs().length?`, plus ${otherProgs().length} program${otherProgs().length>1?'s':''} to ask about`:''}`:otherProgs().length?`<em>${esc(list(otherProgs(),x=>x.name))}</em>`:'Career, transfer, or one skill?'],
+   ['credentials','Classes','var(--green-b)',S.creds.length?`<em>${esc(S.creds.map(c=>PROGS[c].short).reverse().join(', '))}</em>`+(pm?S.student.load==='part'?`, finishing after ${esc(pm.sems.at(-1).term)} at part-time`:`, finishing ${esc(pm.sems.at(-1).term)}`:''):S.track==='cd'&&cdOpts().length?`<em>${esc(list(cdOpts(),x=>x.name))}</em>`:'See your classes'],
+   ['certs','Certifications','var(--violet)',S.certs.length?`<em>${S.certs.length} planned</em>: ${esc(list(S.certs,id=>certById(id).name.replace(/^Adobe Certified Professional:? (in )?/,'Adobe ')))}`:S.certNone?'None for now':'Decide if you need any'],
+   ['transfer','4-year degree','var(--navy)',t.plan==='yes'?`<em>${esc(t.level||'Transfer planned')}</em>${t.schools.length?': '+esc(list(t.schools,id=>schoolById(id).name)):''}`:t.plan==='maybe'?'Undecided for now':t.plan==='no'?'Not planning one':'Decide if you’ll continue'],
+   ['portfolio','Portfolio','var(--amber)',p.purpose?`<em>${esc({job:'For jobs',transfer:'For transfer',both:'For jobs and transfer'}[p.purpose])}</em>${p.formats.length?': '+esc(list(p.formats,x=>x)):''}`:'Plan your best work'],
+   ['internship','Real-world experience','var(--red)',internRequired()?`<em>Required (ART-230)</em>${n.term?', '+esc(n.term):''}`:n.plan==='yes'?`<em>Yes</em>${n.term?', '+esc(n.term):''}`:n.plan==='maybe'?`<em>Maybe</em>${n.term?', '+esc(n.term):''}`:n.plan==='no'?'Not planning one':'Plan an internship or project']
+  ].map(([k,title,c,sv])=>({k,title,c,sv:clashIn(k)?sv+'<br><em>Two answers conflict</em>':sv,ok:st[k]}));}
+function renderRail(){
+  const items=railSummary(),all=items.every(x=>x.ok);
+  const goal=S.track==='afa'?'Transfer as an art major':S.track==='aa'?(therapyOnly()?'Become an art therapist':S.roles.includes('therapy')||!S.roles.includes('k12')?'Work in art education or art therapy':'Become an art teacher'):S.track==='cd'?'Use your new skills':'First creative job';
+  $('#railList').innerHTML=items.map((it,i)=>`<li class="stop${it.ok?' ok':''}"><span class="node">${it.ok?'✓':i+1}</span><a href="#${it.k}"><b>${it.title}</b><span class="sv">${it.sv}</span></a></li>`).join('')+
+   `<li class="stop goal${all?' ok':''}"><span class="node">★</span><a href="#review"><b>${goal}</b><span class="sv">${all?'Your plan is ready for advising.':'Finish the steps to complete your plan.'}</span></a></li>`;
+  $('#railName').textContent=S.student.name?'for '+S.student.name:'';
+  $('#railSaved').textContent=S.savedAt?'Saved '+new Date(S.savedAt).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'Autosaves as you go';}
+
+/* ================= render: track ================= */
+/* which careers each track lines up with */
+const artDesign=r=>['GB','UX','IL','TY','PH','PR','IN'].includes(r.cat)&&!['webdev','sciill','sign'].includes(r.id)||['motion','creator','wayf','digpub','multim'].includes(r.id);
+const TRACKFIT={fund:()=>false,prof:r=>artDesign(r)&&r.prep!=='B'&&r.prep!=='G',aas:artDesign,
+  afa:r=>r.prep==='B'&&['DD','FA'].includes(pathOf(r))&&!['webdev','artsadmin'].includes(r.id)||['conserv','curator','arthist','prof','sciill','potter','jewel','printm','teachart','textile','scenic','setdes','costume'].includes(r.id),
+  aa:r=>['k12','therapy'].includes(r.id),cd:()=>false};
+const fitTag=n=>n?`<span class="tagc match">Fits ${n} of your careers</span>`:'';
+function renderTrack(){
+  const sel=S.roles.map(roleById).filter(Boolean);
+  $('#trackGrid').innerHTML=TRACKS.map(([id,kind,name,desc])=>{const k=id==='aa'?'aaed':id,P=PROGS[k];return`<button class="pick" data-t="${id}" aria-pressed="${trackKey()===id}"><span class="tick" aria-hidden="true">✓</span><span class="kind">${kind}</span><h4>${name}</h4>${P?`<span class="big">${progCredits(k).tot} <small>credit hours, ${progSems(k).length} semesters${fullTime(k)?' full-time':''}</small></span>`:''}<p>${desc}</p><span class="meta">${fitTag(sel.filter(TRACKFIT[id]).length)}</span></button>`;}).join('');
+  $$('#trackGrid .pick').forEach(b=>b.onclick=()=>{setTrack(b.dataset.t);changed();});
+  $('#trackStatus').innerHTML=S.track||otherProgs().length?`<b>${esc(trackName()||otherProgs()[0].name)}</b> <span class="pill ok">Ready</span>`:'Choose a track <span class="pill">Not started</span>';
+  const note=$('#trackNote');
+  const txt={dad:'<strong>How the three programs stack:</strong> all six Fundamentals classes count toward the Professional Certificate, and all of those count toward the A.A.S. You can stop at any credential, or keep going later, with nothing wasted.',
+   afa:'<strong>A.F.A. in Art:</strong> transfer admission to art programs is competitive, and most schools review a portfolio. The A.F.A. does not complete the statewide general education core, so expect more general education at your transfer school.',
+   aa:'<strong>A.A. for Art Education or Art Therapy:</strong> this degree completes the statewide general education core and leaves room for art plus education or psychology classes. Art teachers need a bachelor’s degree and an Illinois teaching license. Art therapists need a bachelor’s degree and then a master’s in art therapy; graduate programs ask for studio art and about 12 credits of psychology, including developmental and abnormal psychology.',
+   cd:'<strong>Career Development:</strong> credit classes and certificates can count toward a degree later. Choose your options in section 4.'}[S.track];
+  note.hidden=!txt;note.innerHTML=txt||'';
+  $('#progGrid').innerHTML=PROGRAMS.map(p=>`<button class="pick" data-id="${p.id}" aria-pressed="${S.programs.includes(p.id)}"><span class="tick" aria-hidden="true">✓</span><span class="id">${esc(p.d)}, ${esc(p.size)}</span><h4>${esc(p.name)}</h4><p><b>You learn:</b> ${esc(p.learn)}</p><p><b>Good fit for:</b> ${esc(p.suits)}</p>${p.more?`<p>${esc(p.more)}</p>`:''}<span class="meta">${fitTag(sel.filter(r=>p.roles.includes(r.id)).length)}</span></button>`).join('');
+  $('#progLinks').innerHTML=PAGES().map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('');
+  $$('#progGrid .pick').forEach(b=>b.onclick=()=>{toggle(S.programs,b.dataset.id);changed();});}
+
+/* ================= render: roles ================= */
+let rolePath='ALL',roleCat='ALL',roleQ='',roleStage='',roleInd=true,roleMine=false;const openPaths=new Set(),FIRST=6;
+function renderRoleFilters(){
+  const opt=(v,on,n)=>`<option value="${v}"${on?' selected':''}>${n}</option>`,count=f=>ROLES.filter(f).length;
+  const chip=(k,on,n)=>`<button class="chipf" data-${k}="1" aria-pressed="${on}">${n}</button>`;
+  const fieldsOf=p=>Object.entries(CATS).filter(([,v])=>v.p===p).map(([k,v])=>opt(k,roleCat===k,`${v.n} (${count(r=>catsOf(r).includes(k))})`)).join('');
+  const paths=Object.entries(PATHS);
+  $('#roleFilters').innerHTML=`<div class="fsel"><label for="rolePathSel">Pathway</label><select class="sel" id="rolePathSel">${opt('ALL',rolePath==='ALL','All pathways')}${paths.map(([k,v])=>opt(k,rolePath===k,`${esc(v.n)} (${count(r=>pathsOf(r).includes(k))})`)).join('')}</select></div>
+   <div class="fsel"><label for="roleCatSel">Career field</label><select class="sel" id="roleCatSel">${opt('ALL',roleCat==='ALL','All fields')}${rolePath==='ALL'?paths.map(([k,v])=>`<optgroup label="${esc(v.n)}">${fieldsOf(k)}</optgroup>`).join(''):fieldsOf(rolePath)}</select></div>
+   <div class="fsel"><label for="roleStage">Career stage</label><select class="sel" id="roleStage">${opt('',!roleStage,'Any stage')}${Object.entries(STAGES).map(([k,v])=>opt(k,roleStage===k,v)).join('')}</select></div>
+   <div class="fsel"><label for="roleQ">Search</label><input class="search" id="roleQ" type="search" value="${esc(roleQ)}"></div>
+   ${canNarrow()||S.roles.length?`<div class="frow" role="group" aria-label="Narrow the list">${canNarrow()?chip('ind',roleInd,'Only careers in my industries'):''}${S.roles.length?chip('mine',roleMine,'My picks'):''}</div>`:''}`;
+  const redraw=sel=>{renderRoleFilters();renderRoles();const e=$(sel,$('#roleFilters'));if(e)e.focus({preventScroll:true});};
+  $('#rolePathSel').onchange=e=>{rolePath=e.target.value;if(roleCat!=='ALL'&&rolePath!=='ALL'&&CATS[roleCat].p!==rolePath)roleCat='ALL';redraw('#rolePathSel');};
+  $('#roleCatSel').onchange=e=>{roleCat=e.target.value;redraw('#roleCatSel');};
+  $('#roleStage').onchange=e=>{roleStage=e.target.value;renderRoles();};
+  $('#roleQ').oninput=e=>{roleQ=e.target.value;renderRoles();};
+  const on=(k,f)=>{const b=$(`#roleFilters [data-${k}]`);if(b)b.onclick=()=>{f();redraw(`[data-${k}]`);};};
+  on('ind',()=>roleInd=!roleInd);on('mine',()=>roleMine=!roleMine);}
+function roleCard(r,shown){const m=indsOf(r.id).filter(i=>S.industries.includes(i.id)).length,also=pathsOf(r).filter(p=>p!==shown);
+  return`<button class="pick" data-id="${r.id}" aria-pressed="${S.roles.includes(r.id)}"><span class="tick" aria-hidden="true">✓</span><span class="id"><i style="--catc:${CATS[r.cat].c}"></i>${CATS[r.cat].n}</span><h4>${esc(r.name)}</h4><p>${esc(r.desc)}</p><span class="edu"><b>Usual preparation:</b> ${esc(r.edu)}</span>${also.length?`<span class="edu"><b>Also fits:</b> ${also.map(p=>esc(PATHS[p].n)).join('; ')}</span>`:''}${ADVMFG.includes(r.id)?'<span class="edu"><b>Technical side:</b> Advanced Manufacturing (national cluster)</span>':''}<span class="meta"><span class="tagc st">Stage: ${STAGES[r.stage]}</span><span class="tagc">${PREPS[r.prep]}</span>${SOCIAL.includes(r.id)?'<span class="tagc">Skill: social media and digital content</span>':''}${m?`<span class="tagc match">In ${m} of your industries</span>`:''}</span>${figs(r)}</button>`;}
+function renderRoles(){
+  if(!S.roles.length)roleMine=false;
+  const q=roleQ.trim().toLowerCase(),limit=roleInd&&canNarrow()&&!roleMine;
+  const base=ROLES.filter(r=>(rolePath==='ALL'||pathsOf(r).includes(rolePath))&&(roleCat==='ALL'||catsOf(r).includes(roleCat))&&(!roleMine||S.roles.includes(r.id))&&(!roleStage||r.stage===roleStage)&&(!q||(r.name+' '+r.desc+' '+catsOf(r).map(c=>CATS[c].n).join(' ')+' '+pathsOf(r).map(p=>PATHS[p].n).join(' ')+(SOCIAL.includes(r.id)?' social media and digital content':'')).toLowerCase().includes(q)));
+  const list=limit?base.filter(r=>inMyInds(r.id)):base,hid=base.length-list.length;
+  /* one pathway or field chosen: show it as one group. Otherwise each career shows once, under its main pathway. */
+  const one=roleCat!=='ALL'?CATS[roleCat].p:rolePath!=='ALL'?rolePath:null;
+  const short=!one&&!q&&!roleMine&&!roleStage;
+  $('#roleGrid').innerHTML=(list.length?Object.entries(PATHS).map(([k,v])=>{const L=list.filter(r=>one?one===k:pathOf(r)===k);if(!L.length)return'';
+    const cut=short&&!openPaths.has(k)&&L.length>FIRST+1?L.filter((r,i)=>i<FIRST||S.roles.includes(r.id)):L;
+    return`<h3 class="path-h">${esc(v.n)}<small>Official name: ${esc(v.cl)} cluster, ${esc(v.sub)} sub-cluster. ${L.length} career${L.length>1?'s':''}.</small></h3>${v.mv?`<p class="mv"><b>At Moraine Valley:</b> ${v.mv}</p>`:''}${v.labs?LABS:''}<div class="grid">${cut.map(r=>roleCard(r,k)).join('')}</div>${cut.length<L.length?`<p class="plinks"><button class="btn ghost small" data-open="${k}">Show ${L.length-cut.length} more in ${esc(v.n)}</button></p>`:''}`;}).join(''):hid?`<div class="empty">${hid>1?`These ${hid} careers aren’t`:'This career isn’t'} common in the industries you chose, but you can still pick ${hid>1?'them':'it'}. <button class="btn ghost small" id="roleAll">${hid>1?`Show all ${hid}`:'Show it'}</button></div>`:`<div class="empty">No careers match. Clear the search or change the filters.</div>`)+
+    (hid&&list.length?`<p class="plinks">${hid} more career${hid>1?'s are':' is'} hidden because ${hid>1?'they aren’t':'it isn’t'} common in your industries. <button class="btn ghost small" id="roleAll">Show all careers</button></p>`:'');
+  $('#roleCount').textContent=`${list.length} of ${ROLES.length} careers match.`;
+  $$('#roleGrid [data-open]').forEach(b=>b.onclick=()=>{const k=b.dataset.open,had=new Set($$('#roleGrid .pick').map(x=>x.dataset.id));openPaths.add(k);renderRoles();const e=$$('#roleGrid .pick').find(x=>!had.has(x.dataset.id));if(e)e.focus({preventScroll:true});});
+  $$('#roleGrid .pick').forEach(b=>b.onclick=()=>{const id=b.dataset.id;
+    if(!S.roles.includes(id)&&S.roles.length>=8){toast('You’ve picked 8. Remove one to add another.');return;}
+    toggle(S.roles,id);changed();});
+  if($('#roleAll'))$('#roleAll').onclick=()=>{const had=new Set($$('#roleGrid .pick').map(x=>x.dataset.id));roleInd=false;renderRoleFilters();renderRoles();const e=$$('#roleGrid .pick').find(x=>!had.has(x.dataset.id));if(e)e.focus({preventScroll:true});};
+  const n=S.roles.length;
+  $('#roleStatus').innerHTML=`<b>${n}</b> of 3 to 8 careers selected <span class="pill ${n>=3?'ok':''}">${n<3?`Pick ${3-n} more`:n===8?'Maximum reached':'Ready'}</span>`;}
+
+/* ================= render: credentials ================= */
+function renderCreds(){
+  const dad=S.track==='dad';
+  const cd=S.track==='cd',op=otherProgs();
+  $('#credTitle').textContent=S.creds.length?`Your ${PROGS[S.creds[0]].short} classes`:'Your classes';
+  $('#credIntro').textContent=cd?'Compare one class with a short certificate, then add the ones you want to ask about. All of these earn college credit.':!S.track?(op.length?'Your main program is outside the art department, so its advisor will build your class schedule.':'Choose a track in section 3 to see your classes.'):dad?{fund:'Six studio classes, 18 credits. Every one counts toward the Professional Certificate and the A.A.S. if you keep going.',prof:'The Fundamentals Certificate is built in, so you can earn it on the way.',aas:'Both certificates are built in, so you can earn them on the way to the degree.'}[master()]:S.track==='afa'?'The A.F.A. requires 65 credits: 32 of general education, 27 of required art, and 6 of studio electives.':'The A.A. requires at least 60 credits, and this plan comes to 61 because of a 4-credit science class. It covers the 37-credit statewide general education core, and fills the electives with art plus education or psychology classes.';
+  $('#credStack').hidden=S.creds.length<2;$('#planH').hidden=$('#regNote').hidden=!S.creds.length;
+  $('#credStack').innerHTML='You earn, in order: '+S.creds.slice().reverse().map(p=>`<span>${PROGS[p].short}, ${progCredits(p).tot} credits</span>`).join(' then ');
+  const ps=S.creds.slice().reverse();
+  $('#credLinks').innerHTML=ps.length?`Program page${ps.length>1?'s':''}: `+ps.map(p=>`<a href="${PROGS[p].url}" target="_blank" rel="noopener">${PROGS[p].name}</a>`).join(', '):'';
+  $('#credStatus').innerHTML=S.creds.length?`<b>${S.creds.length}</b> credential${S.creds.length>1?'s':''} in this plan <span class="pill ok">Ready</span>`:cd?(S.programs.length?`<b>${S.programs.length}</b> option${S.programs.length>1?'s':''} to ask about <span class="pill ok">Ready</span>`:'Choose at least one option <span class="pill">Not started</span>'):!S.track&&op.length?`<b>${esc(op[0].name)}</b> <span class="pill ok">Ready</span>`:'Choose a track first <span class="pill">Not started</span>';
+  const pm=planModel();
+  if(!pm){
+    $('#planBox').innerHTML=cd?Object.entries(OTYPES).map(([k,[h,w]])=>`<h3 class="path-h">${h}<small><b>Choose this when:</b> ${w}</small></h3><div class="grid">${OPTIONS.filter(o=>o.t===k).map(o=>`<button class="pick" data-o="${o.id}" aria-pressed="${S.programs.includes(o.id)}"><span class="tick" aria-hidden="true">✓</span><span class="id">${esc(o.size)}</span><h4>${esc(o.name)}</h4><p>${esc(o.note)}</p></button>`).join('')}</div>`).join('')+`<p class="plinks">Certificate pages: ${OPTIONS.filter(o=>o.url).map(o=>`<a href="${o.url}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(', ')}.</p>`
+     :!S.track&&op.length?`<div class="empty">Ask the program’s advisor for the class order. ${op.map(p=>`<a href="${p.url}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join(', ')}</div>`
+     :`<div class="empty">Choose a track in section 3 to see your classes by semester.</div>`;
+    $$('#planBox [data-o]').forEach(b=>b.onclick=()=>{toggle(S.programs,b.dataset.o);changed();});$('#credBars').innerHTML='';$('#partNote').textContent='';return;}
+  $('#planBox').innerHTML=`<div class="plan n${pm.sems.length}">${pm.sems.map((s,i)=>{const cr=s.courses.reduce((t,c)=>t+c.cr,0);
+    return`<div class="sem"><div class="sem-h"><h4>${esc(s.term)}</h4><span>${cr} cr</span></div>${s.courses.map(c=>`<label class="course${S.done.includes(c.code)?' done':''}"><input type="checkbox" data-c="${c.code}" ${S.done.includes(c.code)?'checked':''}><span>${isReal(c.code)?`<span class="cc">${c.code}</span>`:''}<span class="ct">${esc(c.title)}</span>${PRE[c.code]?`<span class="pre">Take it ${PRE[c.code]}.</span>`:''}${WHEN[c.code]?`<span class="pre">${WHENTXT[WHEN[c.code]]}.</span>`:''}${S.creds.length>1?`<span class="bd">${c.in.map(p=>`<i title="${PROGS[p].name}">${PROGS[p].tag}</i>`).join('')}</span>`:''}</span><span class="cr">${c.cr}</span></label>`).join('')}
+      ${pm.milestones[i]?`<div class="milestone">Earn: ${pm.milestones[i].map(p=>PROGS[p].name).join(' and ')}</div>`:''}</div>`;}).join('')}</div>`;
+  $$('#planBox input[type=checkbox]').forEach(c=>c.onchange=()=>{toggle(S.done,c.dataset.c);changed();});
+  $('#credBars').innerHTML=S.creds.slice().sort((a,b)=>progCredits(a).tot-progCredits(b).tot).map(p=>{const{tot,done}=progCredits(p);return`<div class="pbar"><span>${PROGS[p].name}</span><span class="tr"><span style="width:${tot?done/tot*100:0}%"></span></span><span class="nums">${done} / ${tot} cr</span></div>`;}).join('');
+  const n=[];
+  if(S.creds.includes('prof')&&!S.creds.includes('aas')&&S.student.start.startsWith('Spring'))n.push('With a spring start, you take ART-246 in fall and ART-248 the next spring. The catalog still lists ART-248 with ART-246, so if registration stops you, ask the Digital Art/Design program for consent.');
+  if(S.student.load==='part')n.push('You chose part-time, so this order will take more terms. Plan around the classes that run once a year, since missing one can add a year. ART-101, ART-146, and ART-165 usually run in summer too.');
+  else{const left=pm.sems.map(s=>[s.term,s.courses.reduce((a,c)=>a+(S.done.includes(c.code)?0:c.cr),0)]).filter(x=>x[1]>0&&x[1]<12);
+    if(left.length)n.push(`You chose full-time, which is 12 or more credits. In this order, ${left.map(x=>`${x[0]} has ${x[1]}`).join(' and ')}, so ask your advisor what to add if you need full-time status.`);}
+  $('#partNote').textContent=n.length?' '+n.join(' '):'';}
+
+/* ================= render: portfolio ================= */
+function checksInto(el,items,arr){el.innerHTML=items.map(g=>`<label class="ck"><input type="checkbox" data-v="${esc(g)}" ${arr.includes(g)?'checked':''}>${esc(g)}</label>`).join('');
+  $$('input',el).forEach(c=>c.onchange=()=>{toggle(arr,c.dataset.v);changed();});}
+function choiceBtns(el,opts,val,set){el.innerHTML=opts.map(([v,l,s])=>`<button class="opt" data-v="${v}" aria-pressed="${val===v}">${l}<small>${s}</small></button>`).join('');
+  $$('.opt',el).forEach(b=>b.onclick=()=>{set(b.dataset.v);changed();});}
+function renderPortfolio(){
+  const p=S.portfolio;
+  $('#pfTrackNote').innerHTML=trackKey()==='fund'?'<strong>For the Fundamentals Certificate:</strong> it has no portfolio class, so save your best work from all six classes. ART-229 Digital Art/Design: Portfolio comes with the Professional Certificate and the A.A.S.':{dad:'<strong>Your portfolio class:</strong> ART-229 Digital Art/Design: Portfolio builds your professional portfolio and usually runs in fall. Take it after ART-146, ART-165, and ART-182. It is required before the ART-230 internship.',
+    afa:'<strong>For transfer:</strong> most B.F.A. programs review a portfolio for admission, placement, and scholarships. ART-231 Art Seminar (2 credits, with department chair permission) helps transfer students prepare one. It is not required for the A.F.A.',
+    aa:'<strong>For art education and art therapy:</strong> many programs also review a portfolio of your own artwork. Check the requirements of each school you’re considering.',
+    cd:'<strong>For career development:</strong> add finished projects from each class or training to one portfolio, even if you already have a job.'}[S.track]||'<strong>Tip:</strong> choose a track in section 3 to see which portfolio class fits your plan.';
+  choiceBtns($('#pfPurpose'),[['job','Getting hired','Internships, jobs, and freelance clients'],['transfer','Transfer admission','B.F.A., art education, or art therapy programs'],['both','Both','Keep both doors open']],p.purpose,v=>p.purpose=v);
+  $('#pfPieces').value=p.pieces;if(document.activeElement!==$('#pfLink'))$('#pfLink').value=p.link;if(document.activeElement!==$('#pfNotes'))$('#pfNotes').value=p.notes;
+  checksInto($('#pfFormats'),PF_FORMATS,p.formats);checksInto($('#pfMediums'),PF_MEDIUMS,p.mediums);checksInto($('#pfSteps'),PF_STEPS,p.steps);
+  $('#pfStatus').innerHTML=clashIn('portfolio')?`Two of your answers conflict ${FIXPILL}`:steps().portfolio?`<b>${p.formats.length}</b> format${p.formats.length>1?'s':''}, ${p.mediums.length} kind${p.mediums.length===1?'':'s'} of work <span class="pill ok">Ready</span>`:p.purpose?'Choose at least one format <span class="pill">In progress</span>':'Choose what your portfolio is for <span class="pill">Not started</span>';}
+$('#pfPieces').onchange=e=>{S.portfolio.pieces=e.target.value;changed();};
+$('#pfLink').oninput=e=>{S.portfolio.link=e.target.value;changed();};
+$('#pfNotes').oninput=e=>{S.portfolio.notes=e.target.value;changed();};
+
+/* ================= render: certs ================= */
+function renderCerts(){
+  const sc=certScores();const recs=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+  $('#certRecs').innerHTML=recs.length?recs.map(([id,n])=>`<button class="rec" data-id="${id}" aria-pressed="${S.certs.includes(id)}">${esc(certById(id).name)}<span class="ct" title="Listed for ${n} of your careers">${n}</span></button>`).join(''):'<div class="empty" style="width:100%">Pick careers in section 2 to see recommendations. Some careers, such as painter and curator, have no common certification.</div>';
+  $('#certGroups').innerHTML=CGROUPS.map(L=>`<div class="lvl-h">${L}</div><div class="grid">${CERTS.filter(c=>c.group===L).map(c=>{const t=certTiming(c);
+    return`<button class="pick" data-id="${c.id}" aria-pressed="${S.certs.includes(c.id)}"><span class="tick" aria-hidden="true">✓</span><span class="id">${esc(c.vendor)}</span><h4>${esc(c.name)}</h4><p>${esc(c.desc)}</p><span class="meta"><span class="tagc st">${esc(c.kind)}</span>${sc[c.id]?`<span class="tagc match">Fits ${sc[c.id]} of your careers</span>`:''}${c.course?`<span class="tagc">Prep: ${c.course}</span>`:''}${t?`<span class="tagc">${esc(t)}</span>`:''}</span></button>`;}).join('')}</div>`).join('');
+  $('#certLinks').innerHTML='Learn more: '+CERTS.filter(c=>c.url).map(c=>`<a href="${c.url}" target="_blank" rel="noopener">${esc(c.name)}</a>`).join(', ')+'.';
+  $$('#certRecs .rec,#certGroups .pick').forEach(b=>b.onclick=()=>{toggle(S.certs,b.dataset.id);if(S.certs.length)S.certNone=false;changed();});
+  $('#certNone').checked=S.certNone;
+  const n=S.certs.length;
+  $('#certStatus').innerHTML=n?`<b>${n}</b> planned <span class="pill ok">Ready</span>`:S.certNone?'<b>None for now</b> <span class="pill ok">Ready</span>':'Choose a certification, or check the box below <span class="pill">Not started</span>';}
+$('#certNone').onchange=e=>{S.certNone=e.target.checked;if(S.certNone)S.certs=[];changed();};
+
+/* ================= render: industries ================= */
+function renderInd(){
+  $('#indGrid').innerHTML=INDUSTRIES.map(ind=>{const m=ind.roles.filter(r=>S.roles.includes(r));
+    return`<button class="pick" data-id="${ind.id}" aria-pressed="${S.industries.includes(ind.id)}"><span class="tick" aria-hidden="true">✓</span><h4>${esc(ind.name)}</h4><p>${esc(ind.desc)}</p><p><b>Portfolio focus:</b> ${esc(ind.pf)}</p><p><b>Careers here:</b> ${ind.roles.length?`${ind.roles.slice(0,3).map(r=>esc(roleById(r).name)).join(', ')}, and ${ind.roles.length-3} more`:'The next section will show every career.'}</p>${m.length?`<span class="meta"><span class="tagc match">Hires for ${m.length} of your careers</span></span>`:''}</button>`;}).join('');
+  $('#indOtherBox').hidden=!S.industries.includes('other');if(document.activeElement!==$('#indOther'))$('#indOther').value=S.industryOther;
+  $('#workGrid').innerHTML=WORK.map(w=>`<button class="opt" data-w="${w.id}" aria-pressed="${S.work.includes(w.id)}">${esc(workShort(w.id))}${w.name.includes('(')?`<small>${esc(w.name.replace(/^.*?\((.*)\)$/,'$1').replace(/^./,c=>c.toUpperCase()))}</small>`:''}</button>`).join('');
+  $$('#workGrid .opt').forEach(b=>b.onclick=()=>{toggle(S.work,b.dataset.w);changed();});
+  $$('#indGrid .pick').forEach(b=>b.onclick=()=>{toggle(S.industries,b.dataset.id);changed();});
+  const n=S.industries.length;
+  $('#indStatus').innerHTML=n?`<b>${n}</b> industr${n>1?'ies':'y'} selected${S.work.length?' <span class="pill ok">Ready</span>':'. Now choose how you’d like to work, below <span class="pill">In progress</span>'}`:'Choose at least one industry <span class="pill">Not started</span>';}
+$('#indOther').oninput=e=>{S.industryOther=e.target.value;changed();};
+
+/* ================= render: transfer ================= */
+function renderTransfer(){
+  const t=S.transfer,xfer=S.track==='afa'||S.track==='aa';
+  $('#trTitle').textContent='Will you continue to a 4-year degree?';
+  $('#trIntro').textContent=xfer?'Your track is a transfer degree. Choose the schools you’re considering so your advisor can check portfolio requirements and course equivalencies.':'Many design careers ask for a bachelor’s degree. If you plan to transfer, choose the schools you’re considering.';
+  choiceBtns($('#trPlan'),[['yes','Yes, I plan to transfer','Bachelor’s degree or higher'],['maybe','Maybe later','I want to keep the option open'],['no','No','I’m heading straight to work']],t.plan,v=>t.plan=v);
+  $('#trMore').hidden=!t.plan||t.plan==='no';
+  $('#trLevel').value=t.level;$('#trTiming').value=t.timing;if(document.activeElement!==$('#trMajor'))$('#trMajor').value=t.major;if(document.activeElement!==$('#trOther'))$('#trOther').value=t.other;
+  $('#tgKey').innerHTML=Object.entries(TGS).map(([k,v])=>`<span class="tg"><span class="s${k}">${v}</span></span>`).join('');
+  $('#schoolGrid').innerHTML=SCHOOLS.map(s=>{const sm=tgSummary(s.id);
+    const tg=sm?`<span class="tg">${Object.keys(TGS).filter(k=>sm.counts[k]).map(k=>`<span class="s${k}">${sm.counts[k]} ${TGS[k].toLowerCase()}</span>`).join('')}</span><span class="il">How the ${sm.n} art classes in your plan transferred in 2021</span>`:TG[s.id]?'<span class="il">Choose your classes in section 4 to see how they transfer.</span>':'<span class="il">Not in the 2021 transfer guide. Check the school’s current guide.</span>';
+    return`<button class="pick" data-id="${s.id}" aria-pressed="${t.schools.includes(s.id)}"><span class="tick" aria-hidden="true">✓</span><h4>${esc(s.name)}</h4><p>${esc(s.loc)}${s.note?'. '+esc(s.note):''}</p>${tg}</button>`;}).join('');
+  $$('#schoolGrid .pick').forEach(b=>b.onclick=()=>{toggle(t.schools,b.dataset.id);changed();});
+  const k=t.schools.length+(t.other.trim()?1:0);
+  $('#trStatus').innerHTML=clashIn('transfer')?`Two of your answers conflict ${FIXPILL}`:steps().transfer?`<b>${t.plan==='yes'?'Transfer planned':t.plan==='maybe'?'Keeping options open':'Career first'}</b>${t.plan==='yes'?`, ${k} school${k===1?'':'s'}`:''} <span class="pill ok">Ready</span>`:t.plan==='yes'?'Choose at least one school <span class="pill">In progress</span>':'Choose an option <span class="pill">Not started</span>';}
+['trLevel','trTiming'].forEach(id=>$('#'+id).onchange=e=>{S.transfer[id==='trLevel'?'level':'timing']=e.target.value;changed();});
+$('#trMajor').oninput=e=>{S.transfer.major=e.target.value;changed();};
+$('#trOther').oninput=e=>{S.transfer.other=e.target.value;changed();};
+
+/* ================= render: internship ================= */
+function internOpts(){const tl=termsFrom(S.student.start,8);
+  if(!internRequired())return[`Summer after year one`,`${tl[2]} (year two, first semester)`,`${tl[3]} (year two, second semester)`];
+  const i=planModel().semOf('ART-230');return[`${tl[i]} (ART-230 in your plan)`,`${tl[i+2]} (the next time it usually runs)`];}
+function renderIntern(){
+  const n=S.intern,req=internRequired();
+  $('#inTitle').textContent=req?'Plan your required internship':'Plan real-world experience';
+  $('#inIntro').textContent=req?'The A.A.S. includes ART-230 Digital Art/Design: Internship. You work with experienced designers, or freelance with the coordinator’s approval, and meet in a weekly seminar. ART-229 Portfolio comes first.':S.track==='cd'?'A freelance project, a volunteer job for a nonprofit, or a new task at your current job can all count as experience.':S.track==='dad'?'The certificates don’t include an internship class, but real-world experience makes your portfolio stronger. The A.A.S. includes one.':S.track?'Your degree has no internship class, but gallery, studio, camp, or design experience makes your transfer portfolio and résumé stronger.':'An internship lets you work on real projects. It is often what turns a portfolio into a job offer.';
+  if(req){$('#inPlan').innerHTML='';n.plan='yes';}else choiceBtns($('#inPlan'),[['yes','Yes','I want real-world experience'],['maybe','Maybe','Tell me more first'],['no','No','Not this time']],n.plan,v=>n.plan=v);
+  $('#inMore').hidden=!req&&(!n.plan||n.plan==='no');
+  const opts=internOpts();
+  $('#inTerm').innerHTML='<option value="">Choose one</option>'+opts.map(o=>`<option${o===n.term?' selected':''}>${o}</option>`).join('')+(n.term&&!opts.includes(n.term)?`<option selected>${esc(n.term)}</option>`:'');
+  $('#inMode').value=n.mode;$('#inHours').innerHTML='<option value="">Choose one</option>'+[...HOURS,...(n.hours&&!HOURS.includes(n.hours)?[n.hours]:[])].map(o=>`<option value="${esc(o)}"${o===n.hours?' selected':''}>${esc(o)} hours</option>`).join('');$('#inDrive').value=n.drive;if(document.activeElement!==$('#inNotes'))$('#inNotes').value=n.notes;
+  checksInto($('#inSupport'),SUPPORT,n.support);
+  $('#inStatus').innerHTML=clashIn('internship')?`Two of your answers conflict ${FIXPILL}`:req&&S.done.includes('ART-230')?'<b>Internship completed</b> <span class="pill ok">Ready</span>':steps().internship?`<b>${req?'Internship required':n.plan==='yes'?'Experience planned':n.plan==='maybe'?'Considering it':'Not planned'}</b>${n.term?', '+esc(n.term):''} <span class="pill ok">Ready</span>`:(req||n.plan)?'Choose a preferred semester <span class="pill">In progress</span>':'Choose an option <span class="pill">Not started</span>';}
+$('#inTerm').onchange=e=>{S.intern.term=e.target.value;changed();};
+$('#inMode').onchange=e=>{S.intern.mode=e.target.value;changed();};
+$('#inHours').onchange=e=>{S.intern.hours=e.target.value;changed();};
+$('#inDrive').onchange=e=>{S.intern.drive=e.target.value;changed();};
+$('#inNotes').oninput=e=>{S.intern.notes=e.target.value;changed();};
+
+/* ================= student ================= */
+$('#stStart').innerHTML=TERMS.map(t=>`<option>${t}</option>`).join('');
+function renderStudent(){if(document.activeElement!==$('#stName'))$('#stName').value=S.student.name;if(document.activeElement!==$('#stEmail'))$('#stEmail').value=S.student.email;$('#stStart').value=S.student.start;$('#stLoad').value=S.student.load;}
+$('#stName').oninput=e=>{S.student.name=e.target.value;changed();};
+$('#stEmail').oninput=e=>{S.student.email=e.target.value;changed();};
+$('#stStart').onchange=e=>{S.student.start=e.target.value;changed();};
+$('#stLoad').onchange=e=>{S.student.load=e.target.value;changed();};
+
+/* ================= advisor notes ================= */
+function advisorNotes(){
+  const N=[],sel=S.roles.map(roleById).filter(Boolean),inP=(...p)=>sel.some(r=>pathsOf(r).some(x=>p.includes(x))),st=l=>sel.filter(r=>r.stage===l).length,pr=l=>sel.filter(r=>r.prep===l).length,t=S.transfer,hasR=id=>S.roles.includes(id);
+  if(S.track==='aa'&&sel.length&&!inP('ED','TH'))N.push(['warn','The A.A. track is meant for future art teachers and art therapists, but none of your careers is in those fields. If you plan to major in art, the A.F.A. is the better fit.']);
+  if(hasR('therapy'))N.push(['info','Art therapists need a bachelor’s degree and a master’s in art therapy. Graduate programs ask for studio art credits and about 12 credits of psychology, including developmental and abnormal psychology. The School of the Art Institute of Chicago asks for 18 studio credits and Southern Illinois University Edwardsville asks for 8, so check each school.']);
+  if(S.track==='afa'&&hasR('k12'))N.push(['warn','You picked K–12 art teacher. The catalog recommends the A.A. rather than the A.F.A. for students heading into art education. Ask your advisor which fits your transfer school.']);
+  if(S.track==='dad'&&sel.some(r=>['FA','ED','MU'].includes(r.cat)))N.push(['info','Some of your careers (fine arts, teaching, or museums) usually start with a bachelor’s degree in art. Ask whether the A.F.A. or a transfer plan fits better.']);
+  if(sel.length&&st('first')===0)N.push(['warn','None of your careers is a typical first job. Add at least one, such as graphic designer, production artist, or photographer, so you have a realistic first job to aim for.']);
+  if(t.plan==='no'&&(hasR('k12')||hasR('therapy')))N.push(['warn',`You chose No to a 4-year degree, but ${hasR('k12')&&hasR('therapy')?'art teachers in public schools need a bachelor’s degree and art therapists need a master’s':hasR('k12')?'art teachers in public schools need a bachelor’s degree':'art therapists need a master’s degree'}. If that career is still one you want, change your 4-year degree answer.`]);
+  if(pr('G')>0&&t.plan!=='no'&&t.level.startsWith('Bachelor'))N.push(['warn',`Your highest degree goal is a bachelor’s, but ${pr('G')} of your careers usually need${pr('G')>1?'':'s'} a graduate degree. Ask whether to plan for a master’s.`]);
+  else if(pr('G')>0&&t.plan!=='yes'&&!(t.plan==='no'&&(hasR('k12')||hasR('therapy'))))N.push(['warn',`${pr('G')} of your careers usually need${pr('G')>1?'':'s'} a graduate degree. Consider keeping a transfer option open.`]);
+  if(st('lead')>0)N.push(['info','You picked a leadership career. People usually reach it after several years in a design job, so plan for the first job too.']);
+  if(['dad','cd'].includes(S.track)&&pr('B')>0&&t.plan==='no')N.push(['info',`${pr('B')} of your careers usually list${pr('B')>1?'':'s'} a bachelor’s degree, even for a first job. A strong portfolio can stand in for it with some employers, but keep a transfer option in mind.`]);
+  if(canNarrow()&&sel.length){const out=sel.filter(r=>!inMyInds(r.id));if(out.length)N.push(['','These careers aren’t common in the industries you picked: '+out.map(r=>r.name).join(', ')+'. Add an industry that hires for them, or talk through the fit.']);}
+  if(sel.some(r=>pathOf(r)==='TP'))N.push(['info','You picked a theater career. Theater is a transfer major under the Associate in Arts, and THE-125 Stagecraft is the class to ask about first.']);
+  if(sel.some(r=>pathOf(r)==='LS'))N.push(['info','You picked a lighting, sound, or live event career. Moraine Valley has no credit program for it. Ask about THE-125 Stagecraft and MUS-113 Music Technology I.']);
+  if(sel.some(r=>pathOf(r)==='FT'))N.push(['info','You picked a fashion, textile, or interiors career. Moraine Valley has no credit program for it, so ask which transfer schools offer that major. BUS-155 Display & Visual Merchandising is the closest class here.']);
+  if(sel.some(r=>r.cat==='PD'))N.push(['info','You picked a product design or fabrication career. Ask about ART-118 Three-Dimensional Design, ART-150 Sculpture, and the Additive Manufacturing Specialist certificate. For laser cutting and 3D printing, students in a design class can use the design lab, and all students can use the library’s Student Maker Studio.']);
+  if(S.work.includes('own')||S.work.includes('combo'))N.push(['','You’d like to work for yourself, at least part of the time. Ask which business classes would help you price, sell, and keep records.']);
+  if(sel.some(r=>r.cat==='GA')&&S.track==='dad'&&!S.programs.includes('cgi'))N.push(['info','You picked a game or 3D career. Ask about Computer Graphics Imagery, which teaches 3D modeling, animation, and a game engine.']);
+  if(otherProgs().length)N.push(['','Ask the program’s advisor about: '+otherProgs().map(p=>p.name).join(', ').replace(/\.$/,'')+'. If you combine it with an art track, check which classes count toward both.']);
+  if(S.track==='cd')N.push(['','Ask whether your classes can count toward a certificate or degree later, whether your employer will help pay, and which software you’ll need at home.']);
+  if(trackKey()==='fund'&&st('exp')+st('lead')>0)N.push(['warn','The Fundamentals Certificate is a great start. The careers you picked line up better with the Professional Certificate or the A.A.S., which add layout, interface design, and a portfolio class.']);
+  if(S.track==='afa')N.push(['info','The A.F.A. totals 65 credits, so one semester runs 18 credits. Taking a general education class in summer can lighten that load. Your transfer school will also add its own general education requirements.']);
+  if(S.certs.includes('vd')&&!(S.certs.includes('ps')&&(S.certs.includes('ai')||S.certs.includes('id'))))N.push(['','The Adobe Visual Design credential comes from passing Photoshop plus Illustrator or InDesign. Add those exams to your plan.']);
+  if(S.certs.some(c=>['ps','ai','id','pr','ae','an','dw','vd','maya','max','fusion'].includes(c)))N.push(['','Certiport exams are not offered on campus right now. Plan to test online or at a local testing center, and ask about student discounts.']);
+  if(hasR('tattoo'))N.push(['','Tattoo artists in Illinois train through an apprenticeship, must be 18 or older, need bloodborne pathogens training, and must work in a studio registered with the Illinois Department of Public Health. Drawing, printmaking, and digital illustration classes build a strong flash portfolio.']);
+  if(hasR('drone')&&!S.certs.includes('p107'))N.push(['','Commercial drone photography requires the FAA Part 107 certificate. Consider adding it.']);
+  if(hasR('k12')&&!S.certs.includes('pel'))N.push(['','Teaching art in Illinois public schools requires a Professional Educator License, earned through a bachelor’s program in art education.']);
+  if((internRequired()||['yes','maybe'].includes(S.intern.plan))&&S.intern.support.some(x=>[SUPPORT[1],SUPPORT[3]].includes(x))||S.portfolio.steps.includes(PF_STEPS[7]))N.push(['','For help with your résumé, cover letter, or interviews, book time with the campus Job Resource Center in Building S, Room S202.']);
+  if(S.intern.plan==='no'&&!internRequired())N.push(['warn','Employers often ask for experience even for entry jobs. If an internship won’t fit, ask about freelance, volunteer, or part-time creative work.']);
+  if(t.plan==='yes'&&t.schools.some(id=>!TG[id]))N.push(['','Some of your schools are not in the 2021 transfer guide. Check their current transfer guides before you register.']);
+  if(t.plan==='yes'&&S.creds.includes('aas'))N.push(['','Ask the Transfer Center which A.A.S. classes transfer to your chosen schools. Saint Xavier’s B.A. in Applied Graphic Design takes the Digital Art/Design A.A.S.; confirm its admission and general education rules. Columbia College Chicago’s guaranteed admission includes the A.A.S.']);
+  if(S.student.load==='part'&&S.creds.length)N.push(['','You plan to attend part-time. Map out each class by term, since several run once a year. Take ART-186 before ART-248, and ART-229 before ART-230.']);
+  if(!N.length&&Object.values(steps()).every(Boolean))N.push(['good','Your track, careers, classes, and plans line up well. Bring this plan to your advisor to confirm your class schedule.']);
+  return N;}
+
+/* ================= report ================= */
+function reportHTML(){
+  const pm=planModel(),t=S.transfer,n=S.intern,p=S.portfolio,now=new Date().toLocaleDateString([], {dateStyle:'long'});
+  const none='<p class="none">Not answered yet.</p>';
+  const roles=S.roles.length?`<div class="tbl"><table><thead><tr><th>Career</th><th>Pathway</th><th>Stage</th><th>Usual preparation</th><th>Illinois median pay, 2025</th></tr></thead><tbody>${S.roles.map(roleById).filter(Boolean).map(r=>{const d=FIG[r.fig];return`<tr><td>${esc(r.name)}</td><td>${esc(PATHS[pathOf(r)].n)}</td><td>${STAGES[r.stage]}</td><td>${esc(r.edu)}</td><td>${d&&d.m?`${usd(d.m)} (${esc(d.n)})`:'Not published'}</td></tr>`;}).join('')}</tbody></table></div>`:none;
+  const track=S.track||S.programs.length?`<p><b>${esc(trackName()||'No art track chosen')}</b>${S.creds.length>1?', which includes the smaller certificates in the same series':''}</p>`+(otherProgs().length?`<p>Other programs to ask about: ${otherProgs().map(p=>`${esc(p.name)} (${esc(p.size)})`).join(', ')}</p>`:''):none;
+  const creds=S.creds.length?`<p>${S.creds.slice().sort((a,b)=>progCredits(a).tot-progCredits(b).tot).map(c=>{const{tot,done}=progCredits(c);return`<b>${PROGS[c].name}</b> (${tot} credit hours, ${done} completed)`;}).join('<br>')}</p>`+
+    (pm&&S.student.load==='part'?'<p>This order is for full-time students. At part-time it takes more semesters, so set the dates with your advisor.</p>':'')+
+    (pm?`<div class="rp-terms">${pm.sems.map((s,i)=>`<div><h5>${esc(s.term)}, ${s.courses.reduce((a,c)=>a+c.cr,0)} credits</h5><table><tbody>${s.courses.map(c=>`<tr><td style="width:84px">${isReal(c.code)?c.code:''}</td><td>${esc(c.title)}${S.done.includes(c.code)?' (completed)':''}</td><td style="width:30px">${c.cr}</td></tr>`).join('')}</tbody></table>${pm.milestones[i]?`<p style="margin:4px 0 0;font-weight:700;color:#0B7A55">Earn: ${pm.milestones[i].map(x=>PROGS[x].name).join(' and ')}</p>`:''}</div>`).join('')}</div>`:''):S.track==='cd'&&cdOpts().length?`<table><thead><tr><th>Option</th><th>Type</th><th>Credits</th></tr></thead><tbody>${cdOpts().map(o=>`<tr><td>${esc(o.name)}</td><td>${{class:'Credit class',cert:'Credit certificate'}[o.t]}</td><td>${esc(o.size)}${o.id==='o-fund'&&S.programs.includes('o-prof')?' (counted in the Professional Certificate)':''}</td></tr>`).join('')}</tbody></table>`:!S.track&&otherProgs().length?'<p>Class order to be set with the program’s advisor.</p>':none;
+  const pf=p.purpose?`<dl class="kv"><dt>Purpose</dt><dd>${{job:'Getting hired',transfer:'Transfer admission',both:'Getting hired and transfer admission'}[p.purpose]}</dd><dt>Pieces</dt><dd>${esc(p.pieces||'Not set')}</dd><dt>Formats</dt><dd>${p.formats.length?p.formats.map(esc).join(', '):'Not set'}</dd><dt>Work to show</dt><dd>${p.mediums.length?p.mediums.map(esc).join('; '):'Not set'}</dd><dt>Milestones</dt><dd>${p.steps.length?p.steps.map(esc).join('; '):'Not set'}</dd>${p.link.trim()?`<dt>Link</dt><dd>${esc(p.link)}</dd>`:''}${p.notes.trim()?`<dt>Notes</dt><dd>${esc(p.notes)}</dd>`:''}</dl>`:none;
+  const sc=certScores();
+  const certs=S.certs.length?`<div class="tbl"><table><thead><tr><th>Certification or license</th><th>Type</th><th>Provider</th><th>Prepared by</th><th>Target</th></tr></thead><tbody>${S.certs.map(certById).map(c=>`<tr><td>${esc(c.name)}${sc[c.id]?` <span style="color:#B8246E">(fits ${sc[c.id]} career${sc[c.id]>1?'s':''})</span>`:''}</td><td>${esc(c.kind)}</td><td>${esc(c.vendor)}</td><td>${c.course||'Self-study'}</td><td>${esc(certTiming(c)||'Set with advisor')}</td></tr>`).join('')}</tbody></table></div>`:S.certNone?'<p>No certifications planned for now.</p>':none;
+  const ind=S.industries.length?`<div class="tbl"><table><thead><tr><th>Industry</th><th>Portfolio focus</th></tr></thead><tbody>${S.industries.map(indById).map(i=>`<tr><td>${esc(indLabel(i))}</td><td>${esc(i.pf)}</td></tr>`).join('')}</tbody></table></div>`:none;
+  const work=`<p style="margin:10px 0 0"><b>How you’d like to work:</b> ${S.work.length?S.work.map(w=>esc(workName(w))).join('; '):'Not answered yet.'}</p>`;
+  const schools=[...t.schools.map(id=>schoolById(id).name),...(t.other.trim()?[t.other.trim()]:[])];
+  const tgRows=t.schools.map(id=>{const s=schoolById(id),sm=tgSummary(id);
+    if(!sm)return`<tr><td>${esc(s.name)}</td><td>${TG[id]?'Choose classes to see equivalencies':'Not in the 2021 guide'}</td><td>${esc(s.note||'')}</td></tr>`;
+    const odd=sm.rows.filter(r=>r.s!=='D');
+    return`<tr><td>${esc(s.name)}</td><td>${sm.counts.D||0} of ${sm.n} direct${odd.length?'; '+odd.map(r=>`${r.code} ${TGS[r.s].toLowerCase()}`).join(', '):''}</td><td>${esc(s.note||'')}</td></tr>`;}).join('');
+  const tr=t.plan?`<dl class="kv"><dt>Plan</dt><dd>${t.plan==='yes'?'Yes, I plan to transfer':t.plan==='maybe'?'Maybe later':'No, heading straight to work'}</dd>${t.plan!=='no'?`<dt>Degree goal</dt><dd>${esc(t.level||'Not set')}</dd><dt>Timing</dt><dd>${esc(t.timing||'Not set')}</dd><dt>Intended major</dt><dd>${esc(t.major||'Not set')}</dd><dt>Schools</dt><dd>${schools.length?schools.map(esc).join(', '):'Not set'}</dd>`:''}</dl>`+(tgRows&&t.plan!=='no'?`<div class="tbl"><table><thead><tr><th>School</th><th>Art classes in this plan (2021 transfer guide)</th><th>Agreement</th></tr></thead><tbody>${tgRows}</tbody></table></div>`:''):none;
+  const it=(n.plan||internRequired())?`<dl class="kv"><dt>Internship</dt><dd>${internRequired()?S.done.includes('ART-230')?'Completed: ART-230':'Required: ART-230':n.plan==='yes'?'Yes':n.plan==='maybe'?'Maybe':'No'}</dd>${(internRequired()||n.plan!=='no')?`<dt>Preferred semester</dt><dd>${esc(n.term||'Not set')}</dd><dt>Setting</dt><dd>${esc(n.mode||'Not set')}</dd><dt>Hours per week</dt><dd>${esc(n.hours||'Not set')}</dd><dt>Travel</dt><dd>${esc(n.drive||'Not set')}</dd><dt>Support wanted</dt><dd>${n.support.length?n.support.map(esc).join('; '):'None chosen'}</dd>${n.notes.trim()?`<dt>Notes</dt><dd>${esc(n.notes)}</dd>`:''}`:''}</dl>`:none;
+  const notes=advisorNotes(),C=clashes();
+  return`<h3>Academic and Career Plan</h3><p class="sub">${esc(S.student.name||'Student name')}${S.student.email?', '+esc(S.student.email):''}. Art and design programs, Moraine Valley Community College. ${S.track?'Track: '+esc(trackName()).replace(/\.$/,'')+'. ':''}Starting ${esc(S.student.start)}, ${S.student.load==='part'?'part-time':'full-time'}. Prepared ${now}.</p>
+   ${C.length?`<h4>Answers to change</h4><ul>${C.map(c=>`<li>${clashText(c)}</li>`).join('')}</ul>`:''}
+   <h4>1. Industries and work style</h4>${ind}${work}
+   <h4>2. Careers</h4>${roles}
+   <h4>3. Track</h4>${track}
+   <h4>4. Classes</h4>${creds}
+   <h4>5. Additional certifications and licenses</h4>${certs}
+   <h4>6. 4-year degree</h4>${tr}
+   <h4>7. Portfolio</h4>${pf}
+   <h4>8. Real-world experience</h4>${it}
+   ${notes.length?`<h4>Advisor notes</h4><ul>${notes.map(x=>`<li>${esc(x[1])}</li>`).join('')}</ul>`:''}
+   <div class="sig"><div>Student signature</div><div>Advisor signature</div><div>Date</div></div>
+   <p class="disc">Course numbers, credit hours, and sequences follow the Moraine Valley Catalog 2026–2027 and are a planning aid. Illinois pay is the 2025 median for each occupation from the Illinois Department of Employment Security, not a promised salary. Transfer equivalencies were collected in summer 2021; receiving schools decide what transfers. Confirm everything with your advisor before registering.</p>`;}
+function renderReview(){
+  const st=steps();const miss=Object.keys(st).filter(k=>!st[k]);
+  $('#missing').innerHTML=miss.map(k=>`<a href="#${k}">${clashIn(k)?'Fix':'Finish'}: ${STEPNAMES[k]}</a>`).join('');
+  $('#notes').innerHTML=advisorNotes().map(([c,txt])=>`<li class="${c}">${esc(txt)}</li>`).join('')||'<li>Notes appear here as you complete the steps.</li>';
+  $('#report').innerHTML=reportHTML();}
+
+/* ================= progress ================= */
+function renderProgress(){const st=steps();const keys=Object.keys(st);const done=keys.filter(k=>st[k]).length;const pct=Math.round(done/keys.length*100);
+  $('#meterFill').style.width=pct+'%';$('#meterPct').textContent=pct+'%';
+  keys.forEach(k=>{const a=$(`#sideNav a[data-k="${k}"]`);a.classList.toggle('done',st[k]);
+    $('.c',a).textContent=k==='roles'?`${S.roles.length}/8`:k==='certs'?(S.certs.length||(st[k]?'✓':'')):k==='industry'?(S.industries.length||''):st[k]?'✓':'';});
+  $('#sideNav a[data-k="review"] .c').textContent=pct+'%';}
+
+function renderAll(){renderStudent();renderRail();renderInd();renderRoleFilters();renderRoles();renderTrack();renderCreds();renderCerts();renderTransfer();renderPortfolio();renderIntern();renderClashes();renderReview();renderProgress();}
+renderAll();
+
+/* ================= actions ================= */
+$('#saveBtn').onclick=()=>{S.savedAt=Date.now();if(store.set(KEY,S)){renderRail();toast('Plan saved in this browser');}else toast('This browser blocked saving. Download the plan file instead.');};
+$('#printBtn').onclick=()=>{renderReview();if(window.claude)toast('If no print window opens, download the PDF and print that.');try{window.print();}catch(e){toast('Printing isn’t available here. Download the PDF instead.');}};
+function slug(){return(S.student.name||'my').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'my';}
+async function offerFile(filename,data,mime,more){const done=()=>toast('Downloaded '+filename+(more?'. '+more:''),more?7000:0);
+  try{if(window.claude&&typeof window.claude.use==='function'){const d=await window.claude.use('downloads');
+    if(d){try{await d.save({filename,data});done();}catch(e){if(e&&e.code==='declined')toast('Download canceled');else if(e&&e.code==='rate_limited')toast('A download is already waiting for you to confirm');else toast('Downloads aren’t available here. Use Print instead.');}return;}}}catch(e){}
+  try{const url=URL.createObjectURL(new Blob([data],{type:mime}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);done();}
+  catch(e){toast('Downloads aren’t available here. Use Print instead.');}}
+$('#dlJson').onclick=()=>offerFile(`${slug()}-art-design-plan.json`,JSON.stringify(Object.assign({},S,{exportedAt:new Date().toISOString(),app:'art-design-pathway-planner'}),null,2),'application/json');
+/* ================= PDF ================= */
+/* Turns the printed plan into a PDF, with real text, tagged headings, lists, and tables. Written for this page, no library. */
+const PDFW=['278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584',
+ '278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584'].map(s=>s.split(',').map(Number));
+/* typographic characters: [byte in the PDF's encoding, width, bold width] */
+const PDFC={'‘':[145,222,278],'’':[146,222,278],'“':[147,333,500],'”':[148,333,500],'•':[149,350,350],'–':[150,556,556],'—':[151,1000,1000],'…':[133,1000,1000],'™':[153,1000,1000],'€':[128,556,556],'Š':[138,667,667],'š':[154,500,556],'Ž':[142,611,611],'ž':[158,500,500],'Œ':[140,1000,1000],'œ':[156,944,944],'Ÿ':[159,667,667]};
+const PDFX={'¡':[333,333],'©':[737,737],'®':[737,737],'°':[400,400],'·':[278,278],'¿':[611,611],'Æ':[1000,1000],'æ':[889,889],'Ø':[778,778],'ø':[611,611],'ß':[611,611],'×':[584,584],'÷':[584,584],'Ð':[722,722],'ð':[556,611],'Þ':[667,667],'þ':[556,611],'ı':[278,278]};
+function pdfChar(ch,b){const c=ch.charCodeAt(0);if(ch.length===1){if(c>=32&&c<127)return[c,PDFW[b][c-32]];if(PDFC[ch])return[PDFC[ch][0],PDFC[ch][1+b]];
+  if(c>160&&c<256){const x=PDFX[ch];if(x)return[c,x[b]];const n=ch.normalize('NFD').charCodeAt(0);return[c,n<127?PDFW[b][n-32]:556];}}return null;}
+const pdfClean=s=>String(s).normalize('NFC').replace(/[\u200b-\u200d\u2060\ufeff]/g,m=>m==='\u200d'?m:'').replace(/[\s\u00a0\u202f]+/g,' ').replace(/\u2212|\u2010|\u2011/g,'-').replace(/[\u0000-\u001f]/g,'');
+const pdfWidth=(s,b,z)=>[...s].reduce((t,ch)=>t+(pdfChar(ch,b)||[0,600])[1],0)*z/1000;
+const pdfHex=s=>[...s].reduce((o,ch)=>{const e=pdfChar(ch,0);return e?o+e[0].toString(16).padStart(2,'0'):o;},'');
+const pdfU=s=>{let o='FEFF';for(let i=0;i<s.length;i++)o+=s.charCodeAt(i).toString(16).padStart(4,'0');return'<'+o+'>';};
+function planPdf(html,title){
+  const W=612,H=792,M=50,CW=W-2*M,INK='0.114 0.086 0.188',SOFT='0.33 0.294 0.42',PURPLE='0.357 0.169 0.769',GREEN='0.043 0.478 0.333',RULE='0.72 0.68 0.8';
+  const pages=[],imgs=[],doc={tag:'Document',kids:[]};let P,y;
+  const newPage=()=>{P={ops:[],refs:[],imgs:[]};pages.push(P);y=H-M;};newPage();
+  const need=h=>{if(y-h<M+14)newPage();};
+  const node=(parent,tag,attr)=>{const e={tag,kids:[],attr};parent.kids.push(e);return e;};
+  const mark=(e,ops,actual)=>{if(e){const id=P.refs.length;P.refs.push(e);e.kids.push({p:P,id});P.ops.push(`/${e.tag} <</MCID ${id}${actual?' /ActualText '+pdfU(actual):''}>> BDC\n${ops}\nEMC`);}else P.ops.push(`/Artifact BMC\n${ops}\nEMC`);};
+  const rule=(x1,x2,yy,c,w)=>mark(null,`${c} RG ${w} w ${x1.toFixed(1)} ${yy.toFixed(1)} m ${x2.toFixed(1)} ${yy.toFixed(1)} l S`);
+  /* text runs -> lines. A block with characters the built-in PDF fonts lack (Polish, Arabic, emoji) is drawn as pictures of its lines, with the real text attached for screen readers. */
+  const runsOf=(el,st={})=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3)out.push({t:n.nodeValue,...st});else if(n.nodeName==='BR')out.push({br:1});else if(n.nodeType===1){const col=/0B7A55|11, ?122, ?85/i.test(n.getAttribute('style')||'')?GREEN:st.c;out.push(...runsOf(n,{b:st.b||/^(B|STRONG)$/.test(n.nodeName)?1:0,c:col}));}});return out;};
+  const lay=(runs,w,z,base={})=>{
+    const plain=runs.map(r=>r.br?'\n':pdfClean(r.t)).join('');
+    if([...plain].some(ch=>ch!=='\n'&&!pdfChar(ch,0))){const L=layImg(plain,w,z,base);if(L)return L;runs=runs.map(r=>r.br?r:{...r,t:[...pdfClean(r.t)].map(ch=>pdfChar(ch,0)?ch:(x=>pdfChar(x,0)?x:'?')(ch.normalize('NFD')[0])).join('')});}
+    const lines=[];let cur=[],cw=0;const push=()=>{while(cur.length&&cur.at(-1).t===' '){cw-=cur.pop().w;}lines.push({run:cur,w:cw});cur=[];cw=0;};
+    runs.forEach(r=>{if(r.br){push();return;}const b=r.b||base.b?1:0,c=r.c||base.c||INK;
+      pdfClean(r.t).split(/( )/).forEach(t=>{if(!t)return;let tw=pdfWidth(t,b,z);if(t===' '){if(cur.length){cur.push({t,b,c,w:tw});cw+=tw;}return;}
+        if(cw+tw>w+.01&&cur.length)push();
+        while(tw>w){let k=t.length-1;while(k>1&&pdfWidth(t.slice(0,k),b,z)>w)k--;lines.push({run:[{t:t.slice(0,k),b,c,w:pdfWidth(t.slice(0,k),b,z)}],w});t=t.slice(k);tw=pdfWidth(t,b,z);}
+        cur.push({t,b,c,w:tw});cw+=tw;});});
+    if(cur.length||!lines.length)push();return lines;};
+  const layImg=(text,w,z,base)=>{try{const k=4,cv=document.createElement('canvas'),g=cv.getContext('2d');if(!g)return null;const font=`${base.b?'700 ':''}${z*k}px Helvetica, Arial, "Segoe UI", sans-serif`;g.font=font;
+      const rtl=/^[^A-Za-z]*[\u0590-\u08ff\ufb1d-\ufefc]/.test(text),out=[];
+      text.split('\n').forEach(par=>{let ln='';const flush=()=>{if(ln.trim())out.push(ln.trim());ln='';};
+        par.split(' ').forEach(t=>{if(ln&&g.measureText(ln+t).width>w*k)flush();while(g.measureText(t).width>w*k&&t.length>1){let n=t.length-1;while(n>1&&g.measureText(t.slice(0,n)).width>w*k)n--;out.push(t.slice(0,n));t=t.slice(n);}ln+=t+' ';});flush();});
+      return out.map(t=>{g.font=font;const iw=Math.min(w,g.measureText(t).width/k+2),ih=z*1.35;cv.width=Math.ceil(iw*k);cv.height=Math.ceil(ih*k);g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.font=font;g.fillStyle=base.b?'#1D1630':'#2A2240';g.textBaseline='alphabetic';g.direction=rtl?'rtl':'ltr';g.textAlign=rtl?'right':'left';g.fillText(t,rtl?cv.width-k:0,z*k);
+        const url=cv.toDataURL('image/jpeg',.92);if(!url.startsWith('data:image/jpeg'))throw 0;imgs.push({w:cv.width,h:cv.height,d:atob(url.split(',')[1])});return{img:imgs.length,t,w:iw,h:ih};});}catch(e){return null;}};
+  const draw=(ln,x,yy,z,e)=>{ /* yy = baseline */
+    if(ln.img){if(!P.imgs.includes(ln.img))P.imgs.push(ln.img);mark(e,`q ${ln.w.toFixed(2)} 0 0 ${ln.h.toFixed(2)} ${x.toFixed(2)} ${(yy-z*.35).toFixed(2)} cm /I${ln.img} Do Q`,ln.t+' ');return;}
+    if(!ln.run.length)return;const g=[];ln.run.forEach(r=>{const p=g.at(-1);if(p&&p.b===r.b&&p.c===r.c){p.t+=r.t;p.w+=r.w;}else g.push({...r});});g.at(-1).t+=' ';
+    let xx=x;mark(e,'BT\n'+g.map(r=>{const s=`/F${r.b+1} ${z} Tf ${r.c} rg 1 0 0 1 ${xx.toFixed(2)} ${yy.toFixed(2)} Tm <${pdfHex(r.t)}> Tj`;xx+=r.w;return s;}).join('\n')+'\nET');};
+  const para=(runs,o={})=>{const z=o.z||10,ld=o.ld||z*1.42,x=o.x||M,w=o.w||M+CW-x,L=lay(runs,w,z,o);const e=o.e||node(o.parent||doc,o.tag||'P');
+    if(o.keep)need(L.length*ld+o.keep);L.forEach(ln=>{need(ld);y-=ld;draw(ln,x,y+ld-z,z,e);});y-=o.after??4;return e;};
+  /* rows: [{cells:[runs],head}] */
+  const table=(rows,o={})=>{const z=o.z||9,ld=z*1.38,pad=5,n=Math.max(...rows.map(r=>r.cells.length)),txt=c=>c.map(r=>r.t||' ').join('');
+    const b=(r,i)=>r.head||(o.th&&i===0);const mx=[],mn=[];
+    for(let i=0;i<n;i++){mx[i]=Math.max(...rows.map(r=>pdfWidth(pdfClean(txt(r.cells[i]||[])),b(r,i)?1:0,z)))+2*pad+1;mn[i]=Math.min(mx[i],Math.max(...rows.flatMap(r=>pdfClean(txt(r.cells[i]||[])).split(' ').map(t=>Math.min(170,pdfWidth(t,1,z)))))+2*pad+1);}
+    let ws;const sx=mx.reduce((a,c)=>a+c,0),sn=mn.reduce((a,c)=>a+c,0);
+    if(o.ws)ws=o.ws;else if(sx<=CW){const big=mx.indexOf(Math.max(...mx));ws=mx.map((v,i)=>i===big?v+CW-sx:v);}else{const cap=mx.map(v=>Math.min(v,CW*.55)),q=cap.reduce((a,v,i)=>a+Math.max(0,v-mn[i]),0)||1;ws=mn.map((v,i)=>v+(CW-sn)*Math.max(0,cap[i]-v)/q);}
+    const T=node(o.parent||doc,'Table'),xs=ws.map((_,i)=>M+ws.slice(0,i).reduce((a,c)=>a+c,0));
+    rows.forEach(r=>{r.L=r.cells.map((c,i)=>lay(c,ws[i]-2*pad,z,{b:b(r,i)?1:0,c:r.head||(o.th&&i===0)?SOFT:undefined}));r.n=Math.max(...r.L.map(l=>l.length));r.h=r.n*ld+7;});
+    const head=rows[0].head?rows[0]:null;
+    const row=(r,art)=>{const tr=art?null:node(T,'TR'),es=art?[]:r.cells.map((c,i)=>node(tr,b(r,i)?'TH':'TD',b(r,i)?`/A <</O /Table /Scope /${r.head?'Column':'Row'}>>`:''));
+      y-=3;for(let k=0;k<r.n;k++){if(y-ld<M+14){newPage();if(head&&!art&&r!==head)row(head,1);y-=3;}y-=ld;r.L.forEach((l,i)=>{if(l[k])draw(l[k],xs[i]+pad,y+ld-z,z,es[i]);});}
+      y-=4;rule(M,M+CW,y,r.head?PURPLE:RULE,r.head?.9:.5);};
+    rows.forEach((r,i)=>{const h=r.h+(i===0&&rows[1]?Math.min(rows[1].h,90):0);if(y-h<M+14&&h<H-2*M-60){newPage();if(head&&r!==head)row(head,1);}row(r);});y-=o.after??8;};
+  const box=document.createElement('div');box.innerHTML=html;
+  const kids=el=>[...el.children];
+  const tr=el=>[...el.querySelectorAll('tr')].map(r=>({head:r.children[0].nodeName==='TH',cells:kids(r).map(c=>runsOf(c))}));
+  const walk=el=>kids(el).forEach(n=>{const k=n.nodeName,cl=n.className||'';
+    if(k==='H3')para(runsOf(n),{tag:'H1',z:21,b:1,after:3});
+    else if(k==='H4'){y-=8;const nx=n.nextElementSibling;para(runsOf(n),{tag:'H2',z:13,b:1,c:PURPLE,after:2,keep:nx&&nx.className==='sig'?0:62});rule(M,M+CW,y+1,PURPLE,1.4);y-=6;}
+    else if(k==='H5')para(runsOf(n),{tag:'H3',z:10.5,b:1,after:1,keep:0});
+    else if(k==='P')para(runsOf(n),cl==='disc'?{z:8.5,c:SOFT,after:0}:cl==='sub'||cl==='none'?{c:SOFT}:{after:5,b:/font-weight:\s?700/.test(n.getAttribute('style')||'')?1:0,c:/0B7A55/i.test(n.getAttribute('style')||'')?GREEN:undefined});
+    else if(k==='TABLE')table(tr(n),el.parentNode&&el.parentNode.className==='rp-terms'?{ws:[72,CW-112,40],after:3}:{});
+    else if(k==='DL'){const c=kids(n),rows=[];for(let i=0;i<c.length;i+=2)rows.push({cells:[runsOf(c[i]),runsOf(c[i+1])]});table(rows,{th:1,ws:[130,CW-130],z:9.5});}
+    else if(k==='UL'){const L=node(doc,'L');kids(n).forEach(li=>{const I=node(L,'LI'),z=10,lb=node(I,'Lbl'),bd=node(I,'LBody');need(z*1.42);const y0=y,p0=P;draw({run:[{t:'•',b:0,c:PURPLE,w:4}]},M+4,y0-z,z,lb);para(runsOf(li),{x:M+16,z,e:bd,after:4});});y-=2;}
+    else if(cl==='sig'){need(70);y-=44;const w=[200,190,82],ls=kids(n);let x=M;ls.forEach((d,i)=>{rule(x,x+w[i],y,INK,.8);draw(lay(runsOf(d),w[i],9,{c:SOFT})[0],x,y-12,9,node(doc,'P'));x+=w[i]+20;});y-=28;}
+    else if(cl==='rp-terms')kids(n).forEach(d=>{const h=24+[...d.querySelectorAll('tr')].length*19.5+22;if(y-h<M+14&&h<H-2*M)newPage();walk(d);y-=5;});
+    else walk(n);});
+  walk(box);
+  pages.forEach((p,i)=>{P=p;const s=`Page ${i+1} of ${pages.length}`,t=pdfClean(title);const one=(v,x)=>{const L=lay([{t:v}],380,8,{c:SOFT})[0];const xx=x??W-M-L.w;if(L.img)draw(L,xx,M-16,8,null);else mark(null,`BT /F1 8 Tf ${SOFT} rg 1 0 0 1 ${xx.toFixed(2)} ${M-16} Tm <${pdfHex(v)}> Tj ET`);};one(t,M);one(s);});
+  /* write the file */
+  const ob=[null];const add=s=>ob.push(s)-1,hold=()=>ob.push('')-1;
+  const cat=add(''),tree=hold(),f1=hold(),f2=hold(),info=hold(),root=hold();
+  [f1,f2].forEach((f,i)=>ob[f]=`<</Type /Font /Subtype /Type1 /BaseFont /Helvetica${i?'-Bold':''} /Encoding /WinAnsiEncoding>>`);
+  const io=imgs.map(m=>add(`<</Type /XObject /Subtype /Image /Width ${m.w} /Height ${m.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${m.d.length}>>\nstream\n${m.d}\nendstream`));
+  pages.forEach(p=>{p.o=hold();});
+  pages.forEach((p,i)=>{const s=p.ops.join('\n'),c=add(`<</Length ${s.length}>>\nstream\n${s}\nendstream`);
+    ob[p.o]=`<</Type /Page /Parent ${tree} 0 R /MediaBox [0 0 ${W} ${H}] /Contents ${c} 0 R /StructParents ${i} /Tabs /S /Resources <</Font <</F1 ${f1} 0 R /F2 ${f2} 0 R>>${p.imgs.length?` /XObject <<${p.imgs.map(k=>`/I${k} ${io[k-1]} 0 R`).join(' ')}>>`:''}>>>>`;});
+  const put=(e,par)=>{e.o=hold();const ks=e.kids.map(k=>k.tag?`${put(k,e.o)} 0 R`:`<</Type /MCR /Pg ${k.p.o} 0 R /MCID ${k.id}>>`);ob[e.o]=`<</Type /StructElem /S /${e.tag} /P ${par} 0 R ${e.attr||''} /K [${ks.join(' ')}]>>`;return e.o;};
+  put(doc,root);
+  ob[root]=`<</Type /StructTreeRoot /K [${doc.o} 0 R] /ParentTree <</Nums [${pages.map((p,i)=>`${i} [${p.refs.map(e=>e.o+' 0 R').join(' ')}]`).join(' ')}]>> /ParentTreeNextKey ${pages.length}>>`;
+  ob[tree]=`<</Type /Pages /Count ${pages.length} /Kids [${pages.map(p=>p.o+' 0 R').join(' ')}]>>`;
+  ob[info]=`<</Title ${pdfU(title)} /Creator ${pdfU('Art and Design Pathway Planner')}>>`;
+  ob[cat]=`<</Type /Catalog /Pages ${tree} 0 R /Lang (en-US) /MarkInfo <</Marked true>> /StructTreeRoot ${root} 0 R /ViewerPreferences <</DisplayDocTitle true>>>>`;
+  let s='%PDF-1.7\n%\xe2\xe3\xcf\xd3\n';const at=[];for(let i=1;i<ob.length;i++){at[i]=s.length;s+=`${i} 0 obj\n${ob[i]}\nendobj\n`;}
+  const xr=s.length;s+=`xref\n0 ${ob.length}\n0000000000 65535 f \n`+at.slice(1).map(a=>String(a).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${ob.length} /Root ${cat} 0 R /Info ${info} 0 R>>\nstartxref\n${xr}\n%%EOF`;
+  return Uint8Array.from(s,c=>c.charCodeAt(0));}
+$('#dlPdf').onclick=async()=>{let f;try{f=new Blob([planPdf(reportHTML(),'Academic and Career Plan: '+(S.student.name.trim()||'Student'))],{type:'application/pdf'});}catch(e){toast('The PDF didn’t work here. Use Print, then choose Save as PDF.');return;}
+  await offerFile(`${slug()}-art-design-plan.pdf`,f,'application/pdf','To change this plan later, also download the plan file.');};
+$('#dlHtml').onclick=()=>{
+  const css=[...document.styleSheets].flatMap(sh=>{try{return[...sh.cssRules].map(r=>r.cssText).filter(t=>t.startsWith('.report'));}catch(e){return[];}}).join('\n');
+  const doc=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Academic and Career Plan: ${esc(S.student.name||'Student')}</title><style>body{margin:0;background:#F7F5FB;font:15px/1.5 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color:#1D1630}.wrapr{max-width:900px;margin:30px auto;padding:0 16px}:root{--display:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}.report{border:1px solid #DAD3E8;border-radius:16px;padding:34px 38px;background:#fff}${css}@media print{body{background:#fff}.wrapr{margin:0}.report{border:0;padding:0}}</style></head><body><div class="wrapr"><div class="report">${reportHTML()}</div></div></body></html>`;
+  offerFile(`${slug()}-art-design-plan.html`,doc,'text/html');};
+$('#loadBtn').onclick=()=>$('#loadFile').click();
+$('#loadFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader(),kind=/\.pdf$/i.test(f.name)?'PDF':/\.html?$/i.test(f.name)?'web page':'';
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.roles)||!Array.isArray(d.creds))throw 0;
+    S=openPlan(d);
+    persist();renderAll();toast('Plan opened');}catch(err){toast(kind?`A ${kind} can’t be opened here. Choose the plan file you downloaded, which ends in .json.`:'That file isn’t a plan from this planner. Choose the plan file, which ends in .json.',6000);}
+    e.target.value='';};r.readAsText(f);};
+let armed=false;$('#resetAll').onclick=e=>{if(!armed){armed=true;e.target.textContent='Select again to erase this plan';setTimeout(()=>{armed=false;e.target.textContent='Start a new plan';},4000);return;}
+  S=blank();store.del(KEY);armed=false;e.target.textContent='Start a new plan';renderAll();toast('Started a new plan');location.hash='#top';};
+
+/* nav highlight */
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)$$('#sideNav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-40% 0px -55% 0px'});
+$$('section.mod').forEach(s=>io.observe(s));
+})();
+</script>
+</body>
+</html>
